@@ -7,7 +7,7 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 | quests with a gap | 97 |
 | npcs with a gap | 68 |
 | objects with a gap | 6 |
-| items without a name that turn up | 20 |
+| items without a name that turn up | 22 |
 
 ## Where players stood vs the database (ihz)
 
@@ -32,7 +32,7 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 
 WoW Forever doesn't tell the client about an item until you meet it, so these have no name here. Seeing one with ForeverDB_Collector on (in a bag, a loot window, a vendor, a chat link) is enough: its name is recorded by itself.
 
-20 that turn up somewhere:
+22 that turn up somewhere:
 
 | Item | Where | Name in another language |
 | --- | --- | --- |
@@ -46,6 +46,7 @@ WoW Forever doesn't tell the client about an item until you meet it, so these ha
 | 278475 | drops from Nythus the Dreambound (250078) |  |
 | 278476 | drops from Nythus the Dreambound (250078) |  |
 | 278495 | drops from Valdrus Blackthorne (250079) |  |
+| 278506 | drops from Mave Whisperwind (250085), Basaltus (250080) |  |
 | 279499 | in Del'lynar's Effects (665113) |  |
 | 279851 | reward of Krol'dok No More! (94969) |  |
 | 279861 | reward of Krol'dok No More! (95056) |  |
@@ -55,6 +56,7 @@ WoW Forever doesn't tell the client about an item until you meet it, so these ha
 | 280213 | drops from Valdrus Blackthorne (250079) |  |
 | 280603 | drops from Valdrus Blackthorne (250079) |  |
 | 282291 | drops from Altairus (251461) |  |
+| 286203 | inside A Winter Veil Gift (286210); reward of A Winter Veil Gift (99145) |  |
 | 291869 | drops from Valdrus Blackthorne (250079) |  |
 
 306 of Forever's own item ids that turn up nowhere yet: 250089, 250098, 250326, 250362, 250390-250401, 251647-251652, 251692-251718, 251769-251771, 252438, 252454, 252464, 252489, 252683, 252785, 252813, 252835, 252943-252946, 252949, 253232, 253248, 254982, 255661, 256363, 256528, 257279, 260912, 262345, 262767, 263187, 263189-263190, 263505, 263507, 267248-267251, 269760, 269833, 270179, 270299-270300, 270341, 270344, 271090, 271813, 271824-271825, 272044, 272123, 272583-272588, 272590, 272687, 272696-272697, 272826-272827, 272829, 272831, 272833, 272837, 272860, 272939-272940, 272942, 273090-273091, 273093-273095, 273100, 273104, 273107-273108, 273110-273111, 273114, 273123, 273376, 273660, 273662, 273764-273765, 273770, 274040, 274173-274175, 274191, 274243, 274375-274378, 274382, 274409, 274448, 274477, 274762, 274960, 275896, 275987, 275990, 276209-276215, 276217-276228, 276277, 276454, 276466, 277249, 277251-277252, 277313, 277563-277565, 277797, 277846, 277984, 278498, 278672, 278913, 278969, 278980-278981, 278990, 279498, 279827, 279830, 279832, 279834, 279856, 279858, 279871-279873, 279890, 279907, 279909, 279911, 279942, 279946, 279953-279954, 279958, 279963, 279971, 279975, 279977, 279980, 279983-279984, 279986, 280030, 280046, 280094, 280280, 280309, 280470, 280573, 280577-280578, 280580, 280583-280587, 280600-280602, 280618-280622, 280671-280676, 281237, 281255, 281332, 281472, 281589, 281601, 281603, 281616, 281623, 281625, 281642, 281679, 282546, 282701, 283257, 283364, 284035, 284198, 284200, 284269, 284281, 284284, 284336, 284609-284612, 284660, 284662-284663, 284703, 284865, 285874, 286014, 286413, 286542-286546, 286559, 286599, 286669, 286736, 286738-286739, 286747, 287027, 287065, 287423, 288506, 288619, 288998, 289291, 289293, 289555
