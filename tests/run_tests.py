@@ -1233,6 +1233,10 @@ def suggestion_checks(tmp, check):
              ("dbc-relay-dddddddddddd", "DBCollectorData", {"npc": {"8": ["Kobold Worker", 6, 7, 0, 2]}, "build": None})]
     c = _comb.Comb(db, {})
     c.files = files
+    ru = _comb.Comb({"quest": {"97235": ["Песнь", 5, 1], "7": ["Kobolds", 5, 1]}, "qx": {}}, {})
+    ru.files = []
+    o3, _, _ = _comb_run(ru, [("dbc-u555555555555xeeeeee-e1", "DBCollectorData", {"build": "1.60.1-1", "qst": {"97235": {"n": "Песнь", "lv": 5}, "7": {"n": "Kobolds", "lv": 5}}})])
+    check("a quest title in another alphabet doesn't keep itself in the database", o3["dbc-u555555555555xeeeeee-e1"]["qst"] == {"97235": {"lv": 5}, "7": {"n": "Kobolds", "lv": 5}})
     dup = _comb.Comb(db, {})
     own, rel = {"id": "eeeeeeeeeeee", "npc": {"8": ["Kobold Worker", 6, 7, 0, 2]}}, {"npc": {"8": ["Kobold Worker", 6, 7, 0, 2]}}
     dup.files = []

@@ -989,7 +989,8 @@ class Comb:
                     self.note("removed", s, "qst", k, "bad quest title %s" % shown(e["n"]), st)
                     continue
                 row = self.dbrow("quest", qid)
-                if (self.foreign or FOREIGN.search(e["n"]) and not self.trusted(s)) and not (isinstance(row, list) and row and row[0] == e["n"]):
+                # (Cyrillic, Korean, Chinese ...: also when the published title is that very one - it came in this way)
+                if (FOREIGN.search(e["n"]) and not self.trusted(s)) or (self.foreign and not (isinstance(row, list) and row and row[0] == e["n"])):
                     self.note("held", s, "qst", k, "a title from a client in another language", st)
                 elif isinstance(row, list) and row and row[0] and row[0] != e["n"]:
                     vk = self.unusual("qst", qid, e["n"], s)
