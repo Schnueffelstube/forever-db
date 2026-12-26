@@ -232,6 +232,12 @@ do
   loot = { { link = link(25, "x"), guid = "GameObject-0-1-2-3-4242-77" } }; fire("LOOT_READY"); loot = {}; fire("LOOT_OPENED"); fire("LOOT_CLOSED")
   reset(); kill(); loot = one(773); fire("LOOT_READY"); fire("LOOT_OPENED"); fire("LOOT_CLOSED"); advance(2)
   check("a chest a loot addon emptied doesn't stop the counting", is(4, 2, 11, 1))
+  advance(5); reset(); fire("UNIT_SPELLCAST_SUCCEEDED", "player", nil, 8613); loot = one(2318); fire("LOOT_READY"); loot = {}; fire("LOOT_OPENED"); fire("LOOT_CLOSED")
+  kill(); loot = one(773); fire("LOOT_READY"); loot = {}; fire("LOOT_OPENED"); fire("LOOT_CLOSED"); advance(2)
+  check("a loot addon: the kill right after skinning is a kill", is(4, 2, 11, 1))
+  reset(); kill(); loot = one(773); fire("LOOT_READY"); loot = {}; fire("LOOT_CLOSED"); fire("LOOT_OPENED"); fire("LOOT_CLOSED")
+  kill(); loot = one(773); fire("LOOT_READY"); fire("LOOT_OPENED"); fire("LOOT_CLOSED"); advance(2)
+  check("LOOT_CLOSED before an empty LOOT_OPENED doesn't stop the counting", is(5, 3, 12, 1))
   DBCollectorData.loot["c:6"].n = loots + 1
   DBCollectorData.loot["c:6"].n = DBCollectorData.loot["c:6"].n - 1
   q()[773].n = 3
@@ -251,6 +257,7 @@ do
   DBCollectorData.loot["c:6"].n = DBCollectorData.loot["c:6"].n - 1
   q()[773].n, q()[775], ForeverDB.item[779] = 3, nil, nil
   -- (last: it lasts for the session) nothing to see even at LOOT_READY
+  advance(5)
   reset(); kill(); loot = {}; fire("LOOT_READY"); fire("LOOT_OPENED"); fire("LOOT_CLOSED"); kill(true); advance(2)
   check("looted corpses can't be seen at all: the empty ones aren't counted either", is(3, 1, 10, 1))
   loot = one(773); fire("LOOT_READY"); fire("LOOT_OPENED"); fire("LOOT_CLOSED")

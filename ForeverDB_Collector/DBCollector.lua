@@ -726,13 +726,13 @@ end
 -- Loot addons can empty the window before LOOT_OPENED: what LOOT_READY showed is kept (ready) and used then. When even that is
 -- empty, looted corpses can't be seen at all: counting only the misses would be worse than nothing, so it stops for the session
 local killed, killedN = {}, 0
-local ready, readyNeed, readyShown, blind = {}, nil, false, false      -- (readyNeed: what was needed before anything was taken)
+local ready, readyNeed, readyShown, blind = {}, nil, -10, false      -- (readyNeed: what was needed before anything was taken)
 local lootFromReady
 local function gathering() return lastSpell ~= nil and GetTime() - lastSpellAt < 4 end      -- a skinning / mining window, not a kill's
 local function lootReady()
   local ok, n = pcall(GetNumLootItems)
   n = ok and tonumber(clean(n)) or 0
-  if n > 0 then lootFromReady(); readyShown = true end
+  if n > 0 then lootFromReady(); readyShown = GetTime() end
   if gathering() or blind then return end
   for slot = 1, n do
     local link = GetLootSlotLink and clean(GetLootSlotLink(slot))
@@ -759,7 +759,7 @@ lootFromReady = function()
       killed[guid] = "done"
     end
   end
-  ready, readyNeed, readyShown = {}, nil, false
+  ready, readyNeed = {}, nil
 end
 C.LootClosed = function() lootFromReady() end
 local function onKill(attacker, target)
@@ -794,8 +794,9 @@ local function onLoot()
   local core, extra = coreOn(), extraOn()
   if not (core or extra) or not GetNumLootItems then return end
   local n = GetNumLootItems() or 0
-  if n == 0 and core and not gathering() then
-    if next(ready) then lootFromReady() elseif next(killed) and not readyShown then blind = true end
+  if n == 0 and gathering() then lastSpell = nil          -- (a loot addon emptied the skinning window: the next one is a kill's)
+  elseif n == 0 and core then
+    if next(ready) then lootFromReady() elseif next(killed) and GetTime() - readyShown > 1 then blind = true end
   end
   if n == 0 or (IsFishingLoot and IsFishingLoot()) then return end
   local spell = (GetTime() - lastSpellAt < 4) and lastSpell or nil
