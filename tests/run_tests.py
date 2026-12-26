@@ -1233,6 +1233,11 @@ def suggestion_checks(tmp, check):
              ("dbc-relay-dddddddddddd", "DBCollectorData", {"npc": {"8": ["Kobold Worker", 6, 7, 0, 2]}, "build": None})]
     c = _comb.Comb(db, {})
     c.files = files
+    dup = _comb.Comb(db, {})
+    own, rel = {"id": "eeeeeeeeeeee", "npc": {"8": ["Kobold Worker", 6, 7, 0, 2]}}, {"npc": {"8": ["Kobold Worker", 6, 7, 0, 2]}}
+    dup.files = []
+    o2, _, _ = _comb_run(dup, [("dbc-u444444444444xeeeeee-e1", "DBCollectorData", dict(own, build="1.15.7-1")), ("dbc-relay-eeeeeeeeeeee", "DBCollectorData", rel)])
+    check("an upload from another game doesn't push out the collector's relayed copy", o2["dbc-relay-eeeeeeeeeeee"] is not None and o2["dbc-u444444444444xeeeeee-e1"] is None)
     out, stats, blocked = _comb_run(c, files)
     one = out["dbc-u111111111111xaaaaaa-e1"]
     check("one player on a Forever client is enough; the same upload from another game, or without a version, is left out",
@@ -1242,9 +1247,10 @@ def suggestion_checks(tmp, check):
     check("the checkup keeps quest items a quest asks for, no others, no impossible counts",
           one["lootq"] == {"c:6": {"900": {"n": 30, "c": 12}}, "o:9": {"901": {"n": 4, "c": 4}}} and one["corpse"] == {"6": {"n": 50, "e": 10}})
     rec = [("combed/dbc-u111111111111xaaaaaa-e1.json", "DBCollectorData",
-            {"loot": {"c:6": {"n": 300, "i": {"900": 12}}}, "lootq": {"c:6": {"900": {"n": 30, "c": 12}, "901": {"n": 10, "c": 9}}, "c:7": {"901": {"n": 25, "c": 0}}}, "corpse": {"6": {"n": 50, "e": 10}, "7": {"n": 5, "e": 5}}})]
-    o = B.build({"npc": {6: ["Kobold Vermin", None, 1, 2, 0], 7: ["Kobold Miner"]}, "item": {900: ["Candle", 1, 0, 1, 12, 0], 901: ["Dust", 1, 0, 1, 12, 0]},
-                 "drop": {900: [[6, 100], [8, 3000]], 901: [[7, 500]]}}, B.merge_recordings(rec))
+            {"loot": {"c:6": {"n": 300, "i": {"900": 12}}}, "lootq": {"c:6": {"900": {"n": 30, "c": 12}, "901": {"n": 10, "c": 9}}, "c:7": {"901": {"n": 25, "c": 0}}, "c:8": {"902": {"n": 20, "c": 1}}}, "corpse": {"6": {"n": 50, "e": 10}, "7": {"n": 5, "e": 5}}})]
+    o = B.build({"npc": {6: ["Kobold Vermin", None, 1, 2, 0], 7: ["Kobold Miner"]}, "item": {900: ["Candle", 1, 0, 1, 12, 0], 901: ["Dust", 1, 0, 1, 12, 0], 902: ["Boar Meat", 1, 0, 1, 7, 8]},
+                 "drop": {900: [[6, 100], [8, 3000]], 901: [[7, 500]], 902: [[8, 4000]]}}, B.merge_recordings(rec))
+    check("what drops for everybody keeps its own rate", o["drop"][902] == [[8, 4000]])
     check("a quest item's rate comes from the corpses of players who needed it, once there are enough",
           o["drop"][900] == [[6, 4000], [8, 3000]] and o["seenq"] == {"c6": {900: [12, 30]}, "c7": {901: [0, 25]}} and o["seen"]["c6"][900] == [12, 300])
     check("empty corpses are published beside the rates, not mixed into them", o["empty"] == {6: [10, 50]})
@@ -1281,6 +1287,9 @@ def suggestion_checks_2(tmp, check):
           d["n"] == "The Deadmines" and [b["n"] for b in d["b"]] == [[644], [642, 643]] and d["b"][0]["i"] == [5, 6] and d["q"] == [166, 168] and d["r"] == [599]
           and d["x"] == [1436, 425, 717] and d["lv"] == 10 and "raid" not in d)
     # R-21 / R-22
+    idb = {"ind": {"c1": [5]}, "indx": {"c1": [9], "c2": [9], "c3": [9], "c4": [9]}, "spw": {"c2": [[0, 1, 1]], "c3": [[0, 1, 1], [36, 1, 1]]}}
+    B.inside(idb)
+    check("who is inside a dungeon: QuestieDB first, not who only stands in the open", idb["ind"] == {"c1": [5], "c3": [9], "c4": [9]} and "indx" not in idb)
     ld = {"npc": {1: ["A"]}, "seen": {"c3": {}}, "item": {10: ["Cloth", 1, 0, 1, 7, 5], 11: ["Hide", 1, 0, 1, 7, 6]},
           "drop": {5: [[1, 0], [2, 0], [2, 100], [3, 0]], 6: [[2, 0]]}, "skin": {10: [[1, 5000]], 11: [[1, 5000]]}}
     n = B.loose_drops(ld)

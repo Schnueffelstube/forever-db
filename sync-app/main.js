@@ -226,7 +226,7 @@ async function checkUpdate(manual) {
     if (!manual && !settings.autoUpdate) { update = { state: "available", version: found.version }; push(); return; }
     update = { state: "downloading", version: found.version, progress: 0 }; push();
     let last = 0;
-    const file = await updater.download(found, path.join(app.getPath("temp"), "ForeverDB-Sync-update"), (p) => {
+    const file = await updater.download(found, process.platform === "linux" ? path.join(dataDir(), "update") : path.join(app.getPath("temp"), "ForeverDB-Sync-update"), (p) => {
       if (p - last >= 0.05) { last = p; update.progress = p; push(); }
     });
     update = { state: "ready", version: found.version, file, checked: !!found.sha256 }; push();
@@ -282,7 +282,7 @@ function installUpdate() {
     // the new AppImage takes this one's place and is started
     try {
       const exe = linux.replaceAppImage(process.env.APPIMAGE, update.file);
-      spawn(exe, [], { detached: true, stdio: "ignore", env: cleanEnv() }).unref();
+      spawn(exe, linux.startFlags(), { detached: true, stdio: "ignore", env: cleanEnv() }).unref();
     } catch (e) { update = { state: "error", error: String(e.message || e) }; push(); return false; }
     quitting = true;
     app.releaseSingleInstanceLock();
@@ -311,7 +311,7 @@ function schedule() {
       });
     } catch (e) { watcher = null; }
   }
-  if (app.isPackaged && process.platform === "linux") linux.autostart(!!settings.startWithWindows, process.env.APPIMAGE || process.execPath);
+  if (app.isPackaged && process.platform === "linux") linux.autostart(!!settings.startWithWindows, process.env.APPIMAGE || process.execPath, undefined, undefined, linux.startFlags());
   else if (app.isPackaged) app.setLoginItemSettings({ openAtLogin: !!settings.startWithWindows, args: ["--hidden"] });
 }
 

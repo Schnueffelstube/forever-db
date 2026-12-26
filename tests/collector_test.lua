@@ -201,6 +201,34 @@ do
   fire("UNIT_SPELLCAST_SUCCEEDED", "player", nil, 8613)
   corpse(773)
   check("skinning isn't counted", q()[773].n == 3)
+  -- (independent review 2026-12-26) a loot addon that empties the window first leaves nothing known, not an empty corpse
+  advance(3)
+  empty = {}
+  q()[773].n, cp.e = 3, 1
+  local before = cp.n
+  kill(true); loot = {}; fire("LOOT_OPENED"); fire("LOOT_CLOSED"); advance(2)
+  check("a window that was empty already: nobody knows, nothing counted", cp.n == before and q()[773].n == 3)
+  advance(5); kill(true)
+  loot = { { link = link(773, "x"), guid = cguid(6, "Q" .. n) } }; fire("LOOT_READY"); loot = {}; advance(2)
+  check("... also when the window was seen before it was emptied", cp.n == before and q()[773].n == 3)
+  advance(5); kill(true); advance(2)
+  check("a real empty one still counts", cp.n == before + 1 and q()[773].n == 4 and q()[773].c == 1)
+  loot = { { link = link(773, "x"), guid = cguid(6, "Q" .. n) } }; fire("LOOT_OPENED"); fire("LOOT_CLOSED")
+  check("the game said empty too early: the corpse is one kill, not two, and not empty", q()[773].n == 4 and q()[773].c == 2 and cp.n == before + 1 and cp.e == 1)
+  DBCollectorData.loot["c:6"].n = DBCollectorData.loot["c:6"].n - 1
+  q()[773].n = 3
+  -- names inside names, two items of one name, items everybody gets
+  objs[62] = { { type = "item", text = "Large Rock: 0/3", finished = true }, { type = "item", text = "Rock: 1/3", finished = false }, { type = "item", text = "Pebble: 0/1", finished = false },
+    { type = "item", text = "Murloc Eye: 0/8", finished = false } }
+  ForeverDB.qx[62] = { [10] = { 775, 776, 777, 778, 779 } }
+  C_Item.GetItemNameByID = function(id) return ({ [773] = "Gold Dust", [775] = "Rock", [776] = "Large Rock", [777] = "Pebble", [778] = "Pebble", [779] = "Murloc Eye" })[id] end
+  ForeverDB.item[779] = { "Murloc Eye", 1, 0, 5, 7, 11 }
+  corpse(775, 776, 777, 779)
+  check("each objective belongs to the item it names; two of one name and things everybody gets aren't counted",
+    q()[775] and q()[776] == nil and q()[777] == nil and q()[778] == nil and q()[779] == nil)
+  q()[773].n, q()[775], ForeverDB.item[779] = 3, nil, nil
+  DBCollectorData.loot["c:6"].n = DBCollectorData.loot["c:6"].n - 1
+  for _, i in ipairs({ 776, 777, 779 }) do DBCollectorData.item[i], DBCollectorData.pend["i|" .. i] = nil, nil end
   C_QuestLog.GetInfo = function() error("secret") end
   corpse(25)
   check("a quest log that can't be read stops nothing", q()[773].n == 3 and DBCollectorData.loot["c:6"].n == 8)

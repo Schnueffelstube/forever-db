@@ -12,7 +12,7 @@ body:
     id: kind
     attributes:
       label: What is it about?
-      options: [NPC or creature, Item, Quest, Object (chest, herb, ore ...), Vendor or price, Trainer or recipe, Drop chance, Place on the map, Dungeon, Something else]
+      options: [NPC or creature, Item, Quest, "Object (chest, herb, ore ...)", Vendor or price, Trainer or recipe, Drop chance, Place on the map, Dungeon, Something else]
     validations:
       required: true
   - type: input

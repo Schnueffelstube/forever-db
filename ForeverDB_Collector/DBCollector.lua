@@ -665,25 +665,36 @@ local function neededItems()
       for _, o in ipairs(okO and type(objs) == "table" and objs or {}) do
         if type(o) == "table" and clean(o.type) == "item" then open[#open + 1] = o end
       end
-      for _, id in ipairs(items) do
-        id = tonumber(id)
-        local hit = #items == 1 and #open == 1 and open[1] or nil
-        if id and not hit then                 -- several: the objective that names the item; none does = not counted
-          local okI, name = pcall(function() return C_Item.GetItemNameByID(id) end)
-          name = okI and clean(name) or nil
-          for _, o in ipairs(open) do
-            local text = clean(o.text)
-            if type(name) == "string" and name ~= "" and type(text) == "string" and text:find(name, 1, true) then hit = o; break end
+      if #items == 1 and #open == 1 then
+        local id = tonumber(items[1])
+        if id and clean(open[1].finished) == false then out[id] = true end
+      else
+        -- several: each objective belongs to the item it names, the longest name first ("Large Soran'ruk Fragment" isn't the
+        -- "Soran'ruk Fragment"); two items of one name can't be told apart: not counted
+        for _, o in ipairs(open) do
+          local text, best, bestId, twice = clean(o.text), 0, nil, false
+          for _, id in ipairs(items) do
+            local okI, name = pcall(function() return C_Item.GetItemNameByID(tonumber(id)) end)
+            name = okI and clean(name) or nil
+            if type(name) == "string" and name ~= "" and type(text) == "string" and text:find(name, 1, true) and #name >= best then
+              twice = #name == best
+              best, bestId = #name, tonumber(id)
+            end
           end
+          if bestId and not twice and clean(o.finished) == false then out[bestId] = true end
         end
-        if id and hit and clean(hit.finished) == false then out[id] = true end
       end
     end
   end
+  -- (only real quest items: Murloc Eyes and boar meat drop for everybody, their ordinary count says more)
+  for id in pairs(out) do
+    local row = type(f.item) == "table" and f.item[id]
+    if type(row) == "table" and row[5] and row[5] ~= 12 then out[id] = nil end
+  end
   return out
 end
--- one corpse / object looted while these quest items were needed
-local function noteQuestLoot(d, kind, sid, key, needed, got)
+-- one corpse / object looted while these quest items were needed (again: the corpse was counted as empty before)
+local function noteQuestLoot(d, kind, sid, key, needed, got, again)
   local f = FDB()
   for item in pairs(needed) do
     local e = d.lootq[key] and d.lootq[key][item]
@@ -698,13 +709,25 @@ local function noteQuestLoot(d, kind, sid, key, needed, got)
         d.lootq[key][item] = known and { n = 1, c = got[item] and 1 or 0 } or { n = 0, c = 0 }
       end
     else
-      e.n = e.n + 1
-      if got[item] then e.c = e.c + 1 end
+      if not again then e.n = e.n + 1 end
+      if got[item] then e.c = min(e.n, e.c + 1) end
     end
   end
 end
 -- your own kills: a corpse with nothing on it opens no loot window, so it is looked at a moment after the kill
+-- killed[guid] = when; "window" = a loot window showed it; "empty" / "emptyg" = counted as empty (alone / in a group)
 local killed, killedN = {}, 0
+local blindAt = -1              -- when a loot window opened that was empty already: a loot addon was faster, whose corpse is unknown
+local function lootReady()
+  local ok, n = pcall(GetNumLootItems)
+  for slot = 1, ok and tonumber(clean(n)) or 0 do
+    local src = GetLootSourceInfo and { pcall(GetLootSourceInfo, slot) } or { false }
+    for k = 2, src[1] and #src or 0, 2 do
+      local guid = clean(src[k])
+      if type(guid) == "string" and killed[guid] then killed[guid] = "window" end
+    end
+  end
+end
 local function onKill(attacker, target)
   attacker, target = clean(attacker), clean(target)
   local me, pet = UnitGUID and clean(UnitGUID("player")), UnitGUID and clean(UnitGUID("pet"))
@@ -714,15 +737,19 @@ local function onKill(attacker, target)
   if killedN >= 200 then
     killed, killedN = {}, 0
   end
-  killed[target], killedN = true, killedN + 1
+  local at = GetTime()
+  killed[target], killedN = at, killedN + 1
   C_Timer.After(1.5, function()
     if not coreOn() then return end
     local d = D()
     local ok, has = pcall(CanLootUnit, target)
     has = ok and clean(has)
     local looted = d.recent[target] ~= nil
-    if not looted and has ~= true and has ~= false then return end      -- out of sight: nobody knows
-    if not (IsInGroup and IsInGroup()) then                             -- (in a group somebody else may have emptied it)
+    -- out of sight, or a loot addon emptied it before anybody could look: nobody knows
+    if not looted and (has ~= true and has ~= false or killed[target] == "window" or not has and blindAt >= at) then return end
+    local alone = not (IsInGroup and IsInGroup())
+    if not looted and not has then killed[target] = alone and "empty" or "emptyg" end
+    if alone then                             -- (in a group somebody else may have emptied it)
       local e = d.corpse[sid] or { n = 0, e = 0 }
       e.n = e.n + 1
       if not looted and not has then e.e = e.e + 1 end
@@ -735,6 +762,7 @@ local function onLoot()
   local core, extra = coreOn(), extraOn()
   if not (core or extra) or not GetNumLootItems then return end
   local n = GetNumLootItems() or 0
+  if n == 0 then blindAt = GetTime() end
   if n == 0 or (IsFishingLoot and IsFishingLoot()) then return end
   local spell = (GetTime() - lastSpellAt < 4) and lastSpell or nil
   lastSpell = nil      -- (audit 2026-12-13) one gather cast = one loot window, not every corpse looted in the next 4 s
@@ -831,7 +859,12 @@ local function onLoot()
           d.lootw[wk][key] = w
           if kind == "c" and killed[guid] or kind == "o" then       -- (only kills whose empty corpses count as well)
             needed = needed or neededItems()
-            noteQuestLoot(d, kind, sid, key, needed, items[guid] or {})
+            -- the game said "nothing on it" a moment too early: that corpse is counted already
+            local again = killed[guid] == "empty" or killed[guid] == "emptyg"
+            local ce = killed[guid] == "empty" and d.corpse[sid]
+            if ce then ce.e = max(0, ce.e - 1) end
+            if again then killed[guid] = "window" end
+            noteQuestLoot(d, kind, sid, key, needed, items[guid] or {}, again)
           end
           if kind ~= "i" then noteSpot(kind, sid) end
           if kind == "o" then
@@ -2096,6 +2129,7 @@ C.NoteSoftObject = noteSoftObject
 local lootDone, lastMo = false, 0
 local H = {}
 H.PARTY_KILL = onKill
+H.LOOT_READY = lootReady
 H.LOOT_OPENED = function() gossipClear(); pcall(runLoot); if lootDone then return end lootDone = true; onLoot() end
 H.LOOT_CLOSED = function() lootDone = false end
 H.PLAYER_ENTERING_WORLD = function() lootDone = false; runTick() end

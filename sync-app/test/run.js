@@ -103,13 +103,17 @@ if (process.platform !== "win32") {
   const entry = fs.readFileSync(lx.autostartFile(home, env), "utf8");
   check("Linux: start with the computer writes an autostart entry (hidden, quoted), off takes it away", entry.includes('Exec="' + home + '/My \\\\"apps\\\\"/100%%/Sync.AppImage" --hidden')
     && lx.autostart(false, exe, home, env) === false && !fs.existsSync(lx.autostartFile(home, env)));
+  const fl = (argv, env) => lx.startFlags(argv, env).join(" ");
+  check("Linux: how this copy had to be started is kept for the next start", fl(["x", "--no-sandbox", "--hidden"], { APPIMAGE: "a", APPDIR: "/tmp/.mount_abc" }) === "--no-sandbox"
+    && fl(["x"], { APPIMAGE: "a", APPDIR: "/tmp/appimage_extracted_1" }) === "--appimage-extract-and-run" && fl(["x"], {}) === ""
+    && (lx.autostart(true, exe, home, env, ["--no-sandbox"]), /AppImage" --no-sandbox --hidden\n/.test(fs.readFileSync(lx.autostartFile(home, env), "utf8"))));
   const cur = path.join(home, "Sync.AppImage"), dl = path.join(home, "new.bin");
   fs.writeFileSync(cur, "old"); fs.writeFileSync(dl, "new");
   lx.replaceAppImage(cur, dl);
   let refused = "";
   try { lx.replaceAppImage("", dl); } catch (e) { refused = e.message; }
   check("Linux: the update takes the old AppImage's place, can be run, nothing left behind", fs.readFileSync(cur, "utf8") === "new" && (process.platform === "win32" || (fs.statSync(cur).mode & 0o111))
-    && !fs.existsSync(cur + ".new") && /download the new AppImage/.test(refused));
+    && !fs.existsSync(cur + ".new") && !fs.existsSync(dl) && /download the new AppImage/.test(refused));
   check("presence still answers", typeof pr.gameRunning().then === "function");
   fs.rmSync(home, { recursive: true, force: true });
 }

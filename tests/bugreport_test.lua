@@ -126,12 +126,13 @@ ForeverDBFull = { src = { _names = { [3] = "questie", [5] = "vmangos" }, npc = {
 SlashCmdList.FDBBUG("data npc 5288")
 check("/bug data: the form with the entry, what ForeverDB says and where from", win.addonBtn.text == "ForeverDB" and win.titleBox.text == "Wrong data: Rabid Longtooth (NPC 5288)"
   and win.textBox.text:find("ForeverDB says: level 8-48, both sides, 2 places", 1, true) and win.textBox.text:find("[c5288, data of 2026-12-26, from questie, vmangos]", 1, true))
+local form0 = win.textBox.text
 B:Submit()
 check("it isn't sent without what the game says", #ForeverDBBugs.reports == 0 and win.status.text:find("game shows"))
 win.textBox:SetText(win.textBox.text .. "\nplease fix")
 B:Submit()
 check("... also when only something else was added", #ForeverDBBugs.reports == 0)
-win.textBox:SetText((win.textBox.text:gsub("The game says: ", "The game says: level 47-48")))
+win.textBox:SetText((form0:gsub("The game says: ", "The game says:\nlevel 47-48, seen today")))
 B:Submit()
 check("filled in it is saved, with the entry in it", #ForeverDBBugs.reports == 1 and ForeverDBBugs.reports[1].addon == "ForeverDB" and ForeverDBBugs.reports[1].text:find("[c5288,", 1, true))
 ForeverDBBugs.reports = {}

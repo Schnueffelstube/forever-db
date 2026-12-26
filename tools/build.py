@@ -1619,7 +1619,7 @@ def build(base, agg):
         kind, sid = who(key)
         f = field.get(kind)
         for it, (c, n) in items.items():
-            if not f or n < QUEST_LOOT_MIN:
+            if not f or n < QUEST_LOOT_MIN or not quest_item(db, it):      # (what drops for everybody keeps its own count)
                 continue
             db["seenq"].setdefault(kind + str(sid), {})[it] = [c, n]
             lst = db[f].setdefault(it, []) if c or it in db[f] else []
@@ -2277,6 +2277,16 @@ def _most(names, db):
                 other.setdefault(n, area[str(k)])
     names = [n if n in en else other.get(n, n) for n in names]
     return max(sorted(set(names)), key=lambda n: (n in en, names.count(n))) if names else None
+
+
+def inside(db):
+    """AllTheThings' "who is inside a dungeon" (indx) fills ind where QuestieDB has nothing (R-21) - not for a creature whose known
+    spawns are all out in the open: it only belongs to the dungeon's quest or stands before its door"""
+    ind, spw = db.setdefault("ind", {}), db.get("spw") or {}
+    for key, areas in (db.pop("indx", None) or {}).items():
+        maps = {g[0] for g in spw.get(key) or () if isinstance(g, list) and g}
+        if key not in ind and (not maps or maps - {0, 1}):
+            ind[key] = areas
 
 
 def loose_drops(db):
@@ -3031,6 +3041,7 @@ def main():
               sum(len(v) for v in (db.get("ahprice") or {}).values())))
     more_tables(db, agg, recs)
     dungeon_tables(db, recs)
+    inside(db)
     print("drops that can't be right: %d rows left out" % loose_drops(db))
     fixed = apply_fixes(db, a.fixes, agg["sp"], agg.get("removed"))
     # tables for addons built from the finished data (tools/features.py): quest flags, what's still missing,

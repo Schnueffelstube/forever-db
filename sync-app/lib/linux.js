@@ -37,18 +37,27 @@ function gameRunning(proc = "/proc") {
 
 // "Start with the computer": an entry in the desktop's autostart folder (Electron's own setting does nothing on Linux)
 const autostartFile = (home, env) => path.join(env.XDG_CONFIG_HOME || path.join(home, ".config"), "autostart", "foreverdb-sync.desktop");
-function autostart(on, exe, home = os.homedir(), env = process.env) {
+function autostart(on, exe, home = os.homedir(), env = process.env, flags = []) {
   const f = autostartFile(home, env);
   try {
     if (!on || !exe) { fs.rmSync(f, { force: true }); return false; }
     // (in a .desktop file: \ " ` $ are escaped inside the quotes, and % is doubled)
     const quoted = '"' + exe.replace(/([\\"`$])/g, "\\$1").replace(/\\/g, "\\\\").replace(/%/g, "%%") + '"';
-    const text = `[Desktop Entry]\nType=Application\nName=ForeverDB Sync\nExec=${quoted} --hidden\nTerminal=false\nX-GNOME-Autostart-enabled=true\n`;
+    const start = [quoted, ...flags, "--hidden"].join(" ");
+    const text = `[Desktop Entry]\nType=Application\nName=ForeverDB Sync\nExec=${start}\nTerminal=false\nX-GNOME-Autostart-enabled=true\n`;
     fs.mkdirSync(path.dirname(f), { recursive: true });
     let had = ""; try { had = fs.readFileSync(f, "utf8"); } catch (e) { /* new */ }
     if (had !== text) fs.writeFileSync(f, text);
     return true;
   } catch (e) { return false; }
+}
+
+// what this copy had to be started with (no Electron sandbox on this system, no FUSE): the next start needs it too
+function startFlags(argv = process.argv, env = process.env) {
+  const out = [];
+  if (env.APPIMAGE && (env.APPIMAGE_EXTRACT_AND_RUN || !/\/\.mount_/.test(env.APPDIR || "/.mount_"))) out.push("--appimage-extract-and-run");
+  if (argv.includes("--no-sandbox")) out.push("--no-sandbox");
+  return out;
 }
 
 // put the downloaded AppImage in the running one's place (the old one keeps running until the app restarts). -> its path
@@ -59,8 +68,9 @@ function replaceAppImage(current, downloaded) {
     fs.copyFileSync(downloaded, tmp);
     fs.chmodSync(tmp, 0o755);
     fs.renameSync(tmp, current);
+    fs.rmSync(downloaded, { force: true });
   } catch (e) { fs.rmSync(tmp, { force: true }); throw e; }
   return current;
 }
 
-module.exports = { prefixes, guessWowPaths, isGame, gameRunning, autostart, autostartFile, replaceAppImage };
+module.exports = { prefixes, guessWowPaths, isGame, gameRunning, autostart, autostartFile, startFlags, replaceAppImage };

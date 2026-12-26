@@ -269,6 +269,10 @@ class Comb:
 
     def run(self, files):
         """files: [(name, var, data)] -> {name: combed data}, per-sender stats"""
+        # (a relayed copy has no version of its own: guild chat only reaches players in the same game)
+        other_game = {n for n, v, d in files if v == "DBCollectorData" and not sender_of(n).startswith("relay-") and not forever_client(d)}
+        wrong = [f for f in files if f[0] in other_game]
+        files = [f for f in files if f[0] not in other_game]
         for _, _, data in files:
             self.inc_items |= {str(k) for k in as_dict(data.get("item"))}
             self.inc_npcs |= {str(k) for k in as_dict(data.get("npc"))}
@@ -278,10 +282,6 @@ class Comb:
         dup = {n for n, v, d in files if re.match(r"dbc-relay-(\w+)", os.path.basename(n))
                and re.match(r"dbc-relay-(\w+)", os.path.basename(n)).group(1) in own}
         files = [f for f in files if f[0] not in dup]
-        # (a relayed copy has no version of its own: guild chat only reaches players in the same game)
-        other_game = {n for n, v, d in files if v == "DBCollectorData" and not sender_of(n).startswith("relay-") and not forever_client(d)}
-        wrong = [f for f in files if f[0] in other_game]
-        files = [f for f in files if f[0] not in other_game]
         out, stats = {}, defaultdict(lambda: {"ok": 0, "held": 0, "removed": 0})
         for n in dup:
             out[n] = None

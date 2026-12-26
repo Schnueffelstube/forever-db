@@ -1299,7 +1299,8 @@ function B:Submit()
   local title = trim(win.titleBox:GetText())
   local text = trim(win.textBox:GetText())
   if #title < 4 then win.status:SetText("Give it a short title first (a few words)."); win.titleBox:SetFocus() return end
-  if form.template and (text == trim(form.template) or text:find("The game says:%s*\n")) then
+  local says = form.template and (text:match("The game says:(.-)How do you know:") or text:match("The game says:(.*)$"))
+  if form.template and (text == trim(form.template) or says and trim(says) == "") then
     win.status:SetText("Write what the game shows after \"The game says:\" - that's the part we need."); win.textBox:SetFocus() return
   end
   if #text < 10 then win.status:SetText("Tell a little about what happened (a sentence or two is fine)."); win.textBox:SetFocus() return end

@@ -62,7 +62,7 @@ def main():
     fixes = ["- %s: %s" % (h[0], h[1]) for _, h in sorted((new.get("hotfix") or {}).items(), key=lambda kv: int(kv[0]))]
     try:
         old = load(old_p)
-    except (OSError, ValueError) as e:
+    except (OSError, EOFError, ValueError) as e:
         lines, short = ["The last release could not be read, so there is nothing to compare with (%s)." % type(e).__name__], []
     else:
         rows = compare(old, new)

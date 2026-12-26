@@ -462,6 +462,10 @@ jobs:
           FILES="dist/forever.json.gz $(ls dist/*.zip) dist/report.md dist/report.json dist/coverage.json dist/COVERAGE.md $(ls dist/CHANGES.md dist/questiedb-recordings.json.gz 2>/dev/null || true)"
           if gh release view latest >/dev/null 2>&1; then
             gh release upload latest $FILES --clobber
+            # an extra file that couldn't be made this time: the old one would sit beside newer data
+            for f in tables.zip CHANGES.md questiedb-recordings.json.gz; do
+              [ -f "dist/$f" ] || gh release delete-asset latest "$f" --yes 2>/dev/null || true
+            done
             gh release edit latest --title "Forever database (latest)" --notes-file dist/notes.md
           else
             gh release create latest $FILES --title "Forever database (latest)" --notes-file dist/notes.md

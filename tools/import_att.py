@@ -16,7 +16,7 @@ def vals(v):
 def main():
     d = json.load(open(sys.argv[1], encoding="utf-8"))
     out = {k: {} for k in ["npc", "obj", "item", "quest", "qg", "qe", "drop", "odrop", "idrop", "vend", "rew", "start",
-                           "world", "spw", "spz", "loc", "nyi", "ind", "inst"]}
+                           "world", "spw", "spz", "loc", "nyi", "indx", "inst"]}
     for t in ("npc", "obj", "item"):
         for k, row in d.get(t, {}).items():
             out[t][int(k)] = [vals(row)[0] if vals(row) else None]
@@ -40,7 +40,7 @@ def main():
         out["inst"][int(row["i"])] = {"a": vals(row.get("a")), "lv": row.get("lv"), "raid": 1 if row.get("raid") else None,
                                       "b": [{"n": vals(b.get("n")), "e": b.get("e"), "i": sorted(set(vals(b.get("i"))))} for b in vals(row.get("b"))],
                                       "r": vals(row.get("r")), "q": sorted(vals(row.get("q")))}
-    out["ind"] = {k: vals(v) for k, v in (d.get("ind") or {}).items()}
+    out["indx"] = {k: vals(v) for k, v in (d.get("ind") or {}).items()}
     for key, maps in d.get("spz", {}).items():
         out["spz"][key] = {ui: vals(p) for ui, p in maps.items()}
     print("att", {k: len(v) for k, v in out.items()}, "files", d.get("files"), "errors", d.get("errors"))
