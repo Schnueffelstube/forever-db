@@ -1,11 +1,11 @@
 # Checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-26 23:20 UTC against the published database (data 51b8318048bcbfa1). Only what passed goes into the next release; held entries are checked again every 30 minutes, nothing in incoming/ is ever deleted.
+Checked 2026-12-26 23:32 UTC against the published database (data 75ea555f416510ca). Only what passed goes into the next release; held entries are checked again every 30 minutes, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 58222 |
-| held (unusual ones wait for 2 players; other names and hand-drawn things are only taken from the maintainer) | 13244 |
+| kept | 58288 |
+| held (unusual ones wait for 2 players; other names and hand-drawn things are only taken from the maintainer) | 13232 |
 | removed (junk / fake) | 8 |
 | recordings checked | 78 |
 
@@ -28,27 +28,27 @@ Checked 2026-12-26 23:20 UTC against the published database (data 51b8318048bcbf
 | u291dfdc68f12 | 998 | 34 | 0 |  |
 | u3f88c0b30b7f | 262 | 4 | 0 |  |
 | u4d75d9779c1b | 4378 | 108 | 0 |  |
-| u4f815cc1a4b6 | 2206 | 79 | 0 |  |
-| u526e7d695fad | 4502 | 156 | 2 |  |
-| u61d6b1f8015a | 1129 | 28 | 0 |  |
-| u673856c8f840 | 2968 | 156 | 1 |  |
+| u4f815cc1a4b6 | 2209 | 76 | 0 |  |
+| u526e7d695fad | 4503 | 155 | 2 |  |
+| u61d6b1f8015a | 1133 | 24 | 0 |  |
+| u673856c8f840 | 2974 | 150 | 1 |  |
 | u6dc422ef42ba | 873 | 22 | 0 |  |
 | u6f984c61879d | 1643 | 66 | 1 |  |
-| u84d7aaace3be | 5376 | 214 | 1 |  |
+| u84d7aaace3be | 5377 | 213 | 1 |  |
 | u8c967cb1ffe0 | 999 | 1768 | 0 |  |
 | u93a104862cce | 3104 | 0 | 2 |  |
-| u9d49447a6009 | 4705 | 2880 | 0 |  |
+| u9d49447a6009 | 4713 | 2886 | 0 |  |
 | ua33bbe570418 | 2534 | 57 | 0 |  |
-| uaa16cc386245 | 150 | 15 | 0 |  |
+| uaa16cc386245 | 190 | 14 | 0 |  |
 | uae51eaa1f37e | 582 | 841 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
 | ucf7276ec3c14 | 7241 | 151 | 0 |  |
-| ud6ffba990f0b | 2482 | 1709 | 0 |  |
+| ud6ffba990f0b | 2483 | 1708 | 0 |  |
 | udee98454002d | 1276 | 32 | 0 |  |
 | ue5e94c147cc3 | 1610 | 78 | 0 |  |
-| uf32e8563464f | 4361 | 3941 | 1 |  |
+| uf32e8563464f | 4361 | 3942 | 1 |  |
 | uf501b02fd5d1 | 0 | 4 | 0 |  |
-| ufd99585026ee | 174 | 4 | 0 |  |
+| ufd99585026ee | 176 | 2 | 0 |  |
 
 ## Removed (8)
 
@@ -61,7 +61,7 @@ Checked 2026-12-26 23:20 UTC against the published database (data 51b8318048bcbf
 - `u93a104862cce` drun 1798091225-389 - impossible run: time inside
 - `uf32e8563464f` drun 1797963441-90 - impossible run: qc
 
-## Held (13244)
+## Held (13232)
 
 - `relay-5dmfb49rvidg` item 17404 - name 'Bière mélangée', the database says 'Blended Bean Brew'
 - `relay-5dmfb49rvidg` item 17407 - name 'Tourte à la viande maison de Graccu', the database says "Graccu's Homemade Meat Pie"
@@ -363,4 +363,4 @@ Checked 2026-12-26 23:20 UTC against the published database (data 51b8318048bcbf
 - `relay-fmh2tcimhii3` item 5239 - name 'Schwarzknochenzauberstab', the database says 'Blackbone Wand'
 - `relay-fmh2tcimhii3` item 5242 - name 'Glutstecken', the database says 'Cinder Wand'
 - `relay-fmh2tcimhii3` item 5482 - name 'Rezept: Kaldorei-Spinnenkebab', the database says 'Recipe: Kaldorei Spider Kabob'
-- ... and 12944 more (comb.json has them all)
+- ... and 12932 more (comb.json has them all)
