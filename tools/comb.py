@@ -47,6 +47,7 @@ TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "
           "drun", "kxp",                                                                          # dungeon runs, XP per kill
           "gift",                                                                                 # gossip hand-overs (v7)
           "lootw",                                                                                # weekly loot tallies (v8)
+          "lootq",                                                                                # quest items: only corpses looted while needed
           "hz",                                                                                   # where players stood to interact (EverArrow r62)
           "dg",                                                                                   # dungeon rooms: landmarks, doors, joins (EverArrow r83)
           "froute",                                                                               # farming loops set by hand (EyeKneed r70)
@@ -68,6 +69,13 @@ def load_db(path):
     op = gzip.open if path.endswith(".gz") else open
     with op(path, "rt", encoding="utf-8") as f:
         return json.load(f)
+
+
+def forever_client(data):
+    """was it recorded on a WoW Forever client (1.60 and up)? The collector writes the game's version with every upload; one
+    player's word is enough for a new drop, vendor or name - but only from the right game (Jeffrey, 2026-12-26)"""
+    b = data.get("build") if isinstance(data, dict) else None
+    return isinstance(b, str) and re.match(r"1\.[6-9]\d(\.|-|$)", b) is not None
 
 
 def as_dict(v):
@@ -188,7 +196,7 @@ def sender_of(name):
 
 class Comb:
     foreign = False
-    db, _names, blocked, vote_pass, trust = {}, None, frozenset(), True, frozenset()
+    db, _names, _qitems, blocked, vote_pass, trust = {}, None, None, frozenset(), True, frozenset()
 
     def __init__(self, db, fixes):
         self.db = db
@@ -201,7 +209,7 @@ class Comb:
         self.maps, self.found = None, defaultdict(set)      # nspawn: map rows; (npc, continent) -> {(x, y, sender)}
         self.inc_items, self.inc_npcs = set(), set()
         self.log = []                     # (outcome, sender, table, key, reason)
-        self.blocked, self.vote_pass, self._names = set(), True, None
+        self.blocked, self.vote_pass, self._names, self._qitems = set(), True, None, None
 
     def trusted(self, s):
         """a combtrust entry is a sender id or the start of one (a sync-app user "u<user hash>" covers every
@@ -269,6 +277,10 @@ class Comb:
         dup = {n for n, v, d in files if re.match(r"dbc-relay-(\w+)", os.path.basename(n))
                and re.match(r"dbc-relay-(\w+)", os.path.basename(n)).group(1) in own}
         files = [f for f in files if f[0] not in dup]
+        # (a relayed copy has no version of its own: guild chat only reaches players in the same game)
+        other_game = {n for n, v, d in files if v == "DBCollectorData" and not sender_of(n).startswith("relay-") and not forever_client(d)}
+        wrong = [f for f in files if f[0] in other_game]
+        files = [f for f in files if f[0] not in other_game]
         out, stats = {}, defaultdict(lambda: {"ok": 0, "held": 0, "removed": 0})
         for n in dup:
             out[n] = None
@@ -289,6 +301,11 @@ class Comb:
                 v -= self.blocked
             for f in self.found.values():
                 f -= {p for p in f if p[2] in self.blocked}
+        for name, _, data in wrong:
+            s = sender_of(name)
+            b = data.get("build") if isinstance(data, dict) else None
+            self.note("held", s, "build", b[:20] if isinstance(b, str) else "?", "not recorded on a WoW Forever client (1.60 and up)", stats[s])
+            out[name] = None
         blocked = {s for s in stats if s in self.blocked}
         for name in list(out):
             if sender_of(name) in blocked:
@@ -731,6 +748,35 @@ class Comb:
                 self.note("ok", s, what, k, "", st)
             out["%s:%d" % src if not skin else str(src[1])] = {"n": int(n), "i": items}
         return out
+
+    def t_lootq(self, tbl, s, st):
+        """{key: {item: {n, c}}}: corpses / objects looted while the quest item was needed, and how many had it. Only items a
+        quest asks for; one the database's quests don't list is left out quietly"""
+        if self._qitems is None:
+            self._qitems = {str(i) for x in as_dict(self.db.get("qx")).values() if isinstance(x, list) and len(x) > 9
+                            for i in as_list(x[9])}
+        out = {}
+        for k, items in tbl.items():
+            src = good_key(k)
+            if not src or src[0] not in "co":
+                self.note("removed", s, "lootq", k, "bad creature / object", st)
+                continue
+            keep = {}
+            for it, e in as_dict(items).items():
+                e = as_dict(e)
+                n, c = e.get("n"), e.get("c")
+                if n == 0 and c == 0:
+                    continue                    # (a source just found: its count starts with the next corpse)
+                if not good_id(it) or not num(n) or not num(c) or not 0 < n <= MAX_KILLS or not 0 <= c <= n:
+                    self.note("removed", s, "lootq", "%s/%s" % (k, it), "impossible count", st)
+                    continue
+                if str(good_id(it)) not in self._qitems or "i%d" % good_id(it) in self.nyi:
+                    continue
+                keep[str(good_id(it))] = {"n": int(n), "c": int(c)}
+                self.note("ok", s, "lootq", k, "", st)
+            if keep:
+                out["%s:%d" % src] = keep
+        return out or None
 
     def t_skinl(self, tbl, s, st):
         return self.t_loot(tbl, s, st, skin=True)

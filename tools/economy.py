@@ -456,6 +456,9 @@ def main():
         if sender in chk.block:
             chk.log["skipped: blocked sender %s" % sender] += 1
             continue
+        if not comb.forever_client(data) and "-relay-" not in os.path.basename(str(path)):
+            chk.log["skipped: an upload of %s that isn't from a WoW Forever client" % sender] += 1
+            continue
         try:                                # one odd upload never stops the archive for everyone (audit 2026-12-26)
             scans, sales = chk.scans(sender, data), chk.sales(sender, data)
         except Exception as e:

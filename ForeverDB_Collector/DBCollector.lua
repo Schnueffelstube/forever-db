@@ -57,7 +57,9 @@ local C = { version = VERSION, addon = ADDON, takeover = {} }
 _G.DBCollector = C
 
 local TABLES = { "loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "ftime", "ah", "ahsold",
-  "drun", "kxp", "gift", "lootw" }
+  "drun", "kxp", "gift", "lootw", "lootq" }
+-- lootq[key][item] = { n, c }: a quest's item only drops for somebody who is on the quest and still needs it, so its rate is
+-- counted apart: n corpses looted while it was needed, c that had it (2026-12-26; loot keeps counting everything as before)
 -- (v8) lootw[week][key] = { n, i }: the same loot tallies per week (time() / 604800), the last LOOTW_WEEKS weeks only,
 -- so the database can give a recent drop rate beside the all-time one
 local WEEK, LOOTW_WEEKS = 604800, 5
@@ -644,6 +646,60 @@ function C.ObjectName(guid)
   return type(name) == "string" and not name:find("|", 1, true) and name or nil
 end
 
+-- the quest items this character still needs, right now: { [item] = true } (quest log + the items ForeverDB lists per quest)
+local function neededItems()
+  local out, f, Q = {}, FDB(), C_QuestLog
+  if not (f and type(f.qx) == "table" and Q and Q.GetNumQuestLogEntries and Q.GetInfo and Q.GetQuestObjectives) then return out end
+  local okN, n = pcall(Q.GetNumQuestLogEntries)
+  for i = 1, okN and tonumber(clean(n)) or 0 do
+    local ok, q = pcall(Q.GetInfo, i)
+    local qid = ok and type(q) == "table" and not q.isHeader and tonumber(clean(q.questID))
+    local x = qid and f.qx[qid]
+    local items = type(x) == "table" and x[10]
+    if type(items) == "table" and next(items) then
+      local okO, objs = pcall(Q.GetQuestObjectives, qid)
+      local open = {}
+      for _, o in ipairs(okO and type(objs) == "table" and objs or {}) do
+        if type(o) == "table" and clean(o.type) == "item" then open[#open + 1] = o end
+      end
+      for _, id in ipairs(items) do
+        id = tonumber(id)
+        local hit = #items == 1 and #open == 1 and open[1] or nil
+        if id and not hit then                 -- several: the objective that names the item; none does = not counted
+          local okI, name = pcall(function() return C_Item.GetItemNameByID(id) end)
+          name = okI and clean(name) or nil
+          for _, o in ipairs(open) do
+            local text = clean(o.text)
+            if type(name) == "string" and name ~= "" and type(text) == "string" and text:find(name, 1, true) then hit = o; break end
+          end
+        end
+        if id and hit and clean(hit.finished) == false then out[id] = true end
+      end
+    end
+  end
+  return out
+end
+-- one corpse / object looted while these quest items were needed
+local function noteQuestLoot(d, kind, sid, key, needed, got)
+  local f = FDB()
+  for item in pairs(needed) do
+    local e = d.lootq[key] and d.lootq[key][item]
+    if not e then
+      local rows, known = f and f[kind == "c" and "drop" or "odrop"], false
+      for _, r in ipairs(type(rows) == "table" and type(rows[item]) == "table" and rows[item] or {}) do
+        if type(r) == "table" and r[1] == sid then known = true; break end
+      end
+      -- a source nobody knew: the count starts AFTER the first find, or every such rate would begin at 1 of 1
+      if known or got[item] then
+        d.lootq[key] = d.lootq[key] or {}
+        d.lootq[key][item] = known and { n = 1, c = got[item] and 1 or 0 } or { n = 0, c = 0 }
+      end
+    else
+      e.n = e.n + 1
+      if got[item] then e.c = e.c + 1 end
+    end
+  end
+end
 local function onLoot()
   local core, extra = coreOn(), extraOn()
   if not (core or extra) or not GetNumLootItems then return end
@@ -682,6 +738,7 @@ local function onLoot()
     end
   end
   local d = D()
+  local needed                               -- (read once a window, before anything in it is taken)
   for guid in pairs(guids) do
     local kind, sid = parseGUID(guid)
     local once = guid .. (spell or "")
@@ -741,6 +798,10 @@ local function onLoot()
           w.n = w.n + 1
           for it, c in pairs(items[guid] or {}) do w.i[it] = (w.i[it] or 0) + c end
           d.lootw[wk][key] = w
+          if kind == "c" or kind == "o" then
+            needed = needed or neededItems()
+            noteQuestLoot(d, kind, sid, key, needed, items[guid] or {})
+          end
           if kind ~= "i" then noteSpot(kind, sid) end
           if kind == "o" then
             local name = C.ObjectName(guid)
@@ -2081,7 +2142,8 @@ H.PLAYER_LOGIN = function()
   local d = D()
   if applyReceipt() then say("your last batch reached ForeverDB - cleared, recording only new data from here.")
   elseif C.ahWiped then say("your auction house scans reached ForeverDB - cleared them here to keep your saved data small.") end
-  local v, b = GetBuildInfo and GetBuildInfo()
+  local v, b
+  if GetBuildInfo then v, b = GetBuildInfo() end      -- ("GetBuildInfo and GetBuildInfo()" lost the build number)
   d.build = tostring(v or "") .. "-" .. tostring(b or "")
   d.loc = GetLocale and clean(GetLocale()) or nil            -- (names are in this language)
   pruneRecent()

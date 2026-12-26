@@ -150,6 +150,49 @@ check("loot right after a skin is kill loot", DBCollectorData.loot["c:8888"] and
 DBCollectorData.loot["c:8888"], DBCollectorData.gold[8888], DBCollectorData.sp["c:8888"] = nil, nil, nil
 for k in pairs(DBCollectorData.pend) do if k:find("8888", 1, true) then DBCollectorData.pend[k] = nil end end
 advance(10)
+-- quest items (2026-12-26): counted over the corpses looted while the item is needed
+do
+  local log = { { isHeader = true, title = "Elwynn" }, { questID = 60 }, { questID = 61 }, { questID = 62 } }
+  local objs = { [60] = { { type = "monster", text = "x", finished = false }, { type = "item", text = "Large Candle: 0/8", finished = false } },
+    [61] = { { type = "item", text = "Gold Dust: 0/2", finished = false }, { type = "item", text = "Old Map: 1/1", finished = true } },
+    [62] = { { type = "item", text = "Rock: 3/3", finished = true } } }
+  C_QuestLog = { GetNumQuestLogEntries = function() return #log end, GetInfo = function(i) return log[i] end, GetQuestObjectives = function(q) return objs[q] end }
+  C_Item.GetItemNameByID = function(id) return ({ [772] = "Large Candle", [773] = "Gold Dust", [774] = "Old Map", [775] = "Rock" })[id] end
+  ForeverDB.qx = { [60] = { [10] = { 772 } }, [61] = { [10] = { 773, 774 } }, [62] = { [10] = { 775 } } }
+  ForeverDB.drop = { [772] = { { 6, 4000 } } }
+  local n = 0
+  local function corpse(...)
+    n = n + 1
+    loot = {}
+    for _, it in ipairs({ ... }) do loot[#loot + 1] = { link = link(it, "x"), guid = cguid(6, "Q" .. n) } end
+    fire("LOOT_OPENED"); fire("LOOT_CLOSED")
+  end
+  local q = function() return DBCollectorData.lootq["c:6"] or {} end
+  corpse(25)
+  check("a corpse without the item counts for a source ForeverDB knows, not for one it doesn't", q()[772] and q()[772].n == 1 and q()[772].c == 0 and q()[773] == nil)
+  corpse(25, 772, 773, 774, 775)
+  check("needed items only: a finished objective's item isn't counted", q()[772].n == 2 and q()[772].c == 1 and q()[774] == nil and q()[775] == nil)
+  check("a source nobody knew starts counting after the first find", q()[773] and q()[773].n == 0 and q()[773].c == 0)
+  corpse(25); corpse(773)
+  check("... and counts every corpse from then on", q()[773].n == 2 and q()[773].c == 1 and q()[772].n == 4)
+  objs[60][2].finished = true
+  corpse(25)
+  check("the count stops when the objective is done", q()[772].n == 4 and q()[773].n == 3)
+  fire("UNIT_SPELLCAST_SUCCEEDED", "player", nil, 8613)
+  corpse(773)
+  check("skinning isn't counted", q()[773].n == 3)
+  C_QuestLog.GetInfo = function() error("secret") end
+  corpse(25)
+  check("a quest log that can't be read stops nothing", q()[773].n == 3 and DBCollectorData.loot["c:6"].n == 7)
+  -- (leave everything as it was for the tests below)
+  C_QuestLog, C_Item.GetItemNameByID, ForeverDB.qx, ForeverDB.drop = nil, nil, nil, nil
+  DBCollectorData.loot["c:6"], DBCollectorData.gold[6] = { n = 1, i = { [25] = 1, [9001] = 1 } }, { n = 1, c = 105, lo = 105, hi = 105 }
+  DBCollectorData.lootw[wk]["c:6"] = { n = 1, i = { [25] = 1, [9001] = 1 } }
+  for _, i in ipairs({ 772, 773, 774, 775 }) do DBCollectorData.item[i], DBCollectorData.pend["i|" .. i] = nil, nil end
+  DBCollectorData.skinl[6] = { n = 1, i = { [2318] = 1 } }
+  advance(10)
+end
+check("the game's build number is recorded", DBCollectorData.build == "1.60.1-71037")
 -- disenchanting: Disenchant waits for a target, the item is clicked, the cast succeeds, its loot window opens
 targeting = true
 C_Container.UseContainerItem(0, 1)

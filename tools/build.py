@@ -32,6 +32,7 @@ import argparse, gzip, glob, json, os, sys, hashlib, datetime
 
 sys.path.insert(0, os.path.dirname(__file__))
 from luatable import load_var
+from comb import forever_client
 
 DT_RATE_MIN = 20          # Drop Tables kills before its rate replaces a base rate (our recordings: always)
 DT_NEW_MIN = 3            # Drop Tables kills before a drop the base doesn't have is added
@@ -39,8 +40,9 @@ SPOT_NEAR = 15
 SPOT_MAX = 400            # recorded spots per map (deduplicated SPOT_NEAR apart)
 
 
-DBC_TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "gift", "lootw")   # DBCollectorData
+DBC_TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "gift", "lootw", "lootq")   # DBCollectorData
 SCHEMA = 1              # meta.schema: tables addons read only gain fields within one schema (API.md)
+QUEST_LOOT_MIN = 20     # corpses looted while a quest item was needed before its rate is published (seenq, drop)
 RECENT_WEEKS = 4        # seenr: loot from the current week and the 3 before it (about the last 30 days)
 
 
@@ -107,6 +109,8 @@ def load_recordings(folders):
                     v.pop("rpend", None)
                     recs.append((path, var, v))
                     relay = as_dict(relay) if isinstance(relay, (dict, list)) else {}
+                    if var == "DBCollectorData" and v.get("build") is not None and not forever_client(v):
+                        relay = {}                   # carried by a copy that runs in another game (2026-12-26)
                     for h, r in sorted(relay.items(), key=lambda kv: str(kv[0])):
                         # a relay key is the first collector's id (or Questicus' sender hash); it becomes part of a
                         # file name and of the sender the checkup trusts or not, so nothing else gets through
@@ -351,7 +355,7 @@ def usable(recs):
         try:
             agg = merge_recordings([rec], {rec[0]})
             merge_extra([rec], agg)
-            for t in ("loot", "sp"):
+            for t in ("loot", "sp", "lootq"):
                 for k in agg.get(t) or ():
                     who(k)
             out.append(rec)
@@ -422,7 +426,7 @@ def merge_recordings(recs, others=()):
     """others = paths of other players' (combed) recordings: their names only fill a name nobody else gave
     (audit 2026-12-13: a German client's "Seidenstoff" must never replace "Silk Cloth")."""
     agg = {"loot": {}, "vend": {}, "qst": {}, "npc": {}, "obj": {}, "sp": {}, "item": {}, "qsp": {}, "qsrc": {},
-           "ptl": {}, "qwk": {}, "removed": {}, "svc": {}, "gift": {}, "_oname": set(), "_ovote": {}, "lootw": {}}
+           "ptl": {}, "qwk": {}, "removed": {}, "svc": {}, "gift": {}, "_oname": set(), "_ovote": {}, "lootw": {}, "lootq": {}}
     others = set(others)
     for path, _, r in recs:
         other = path in others
@@ -445,6 +449,13 @@ def merge_recordings(recs, others=()):
                 for it, c in as_dict(e.get("i")).items():
                     if str(it).isdigit() and not picked(key, it):
                         a["i"][int(it)] = a["i"].get(int(it), 0) + int(c or 0)
+        for key, items in as_dict(r.get("lootq")).items():        # quest items: only corpses looted while they were needed
+            for it, e in as_dict(items).items():
+                e = as_dict(e)
+                if str(it).isdigit() and is_num(e.get("n")) and is_num(e.get("c")) and int(e["n"]) > 0:
+                    a = agg["lootq"].setdefault(key, {}).setdefault(int(it), [0, 0])
+                    a[0] += min(int(e["c"]), int(e["n"]))
+                    a[1] += int(e["n"])
         for npc, lst in as_dict(r.get("vend")).items():
             # per item, the newest recording wins (DBCollector only sends the rows that are new or changed,
             # so a vendor's list is put together from every recording, not taken whole from the newest)
@@ -1593,6 +1604,24 @@ def build(base, agg):
                 lst.append([sid, ch])            # recorded in WoW Forever: always kept
             else:
                 cur[1] = ch                      # and its chance always replaces the base / Drop Tables one
+            lst.sort(key=lambda p: -p[1])
+    # quest items counted by players who needed them (2026-12-26): the real rate, once enough corpses were looted
+    db["seenq"] = {}
+    for key, items in (agg.get("lootq") or {}).items():
+        kind, sid = who(key)
+        f = field.get(kind)
+        for it, (c, n) in items.items():
+            if not f or n < QUEST_LOOT_MIN:
+                continue
+            db["seenq"].setdefault(kind + str(sid), {})[it] = [c, n]
+            lst = db[f].setdefault(it, []) if c or it in db[f] else []
+            cur = next((p for p in lst if p[0] == sid), None)
+            ch = int(round(c / n * 10000))
+            if cur is not None:
+                if c or not cur[1] or n >= 5 * QUEST_LOOT_MIN:      # (none in 20 says little about a rare one)
+                    cur[1] = ch
+            elif c:
+                lst.append([sid, ch])
             lst.sort(key=lambda p: -p[1])
     # (v8) recent drop rates: the same as seen, from the last RECENT_WEEKS weeks of players' weekly tallies
     cur = int((agg.get("_now") or datetime.datetime.now(datetime.timezone.utc).timestamp()) // 604800)
