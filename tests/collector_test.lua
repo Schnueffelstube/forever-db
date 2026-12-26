@@ -221,6 +221,17 @@ do
   reset(); kill(true); advance(2); loot = one(2318)
   fire("UNIT_SPELLCAST_SUCCEEDED", "player", nil, 8613); fire("LOOT_READY"); fire("LOOT_OPENED"); fire("LOOT_CLOSED"); advance(5)
   check("skinning an empty corpse leaves it empty", is(4, 1, 11, 2))
+  reset(); kill(true); advance(2); loot = one(2318)
+  fire("UNIT_SPELLCAST_SUCCEEDED", "player", nil, 8613); fire("LOOT_READY"); fire("LOOT_OPENED"); fire("LOOT_READY"); fire("LOOT_CLOSED"); advance(5)
+  check("... also with a LOOT_READY in the open window", is(4, 1, 11, 2))
+  reset(); kill(); loot = one(773); fire("LOOT_READY"); loot = {}; objs[61][1].finished = true; fire("LOOT_OPENED"); fire("LOOT_CLOSED"); advance(2)
+  check("the last one needed counts, although the quest is done by the time the window closes", is(4, 2, 11, 1))
+  objs[61][1].finished = false
+  reset(); kill(); loot = one(773); loot[2] = { link = link(25, "x"), guid = loot[1].guid }; fire("LOOT_READY"); table.remove(loot, 1); fire("LOOT_OPENED"); fire("LOOT_CLOSED"); advance(2)
+  check("a window half emptied already: what it showed first counts", is(4, 2, 11, 1))
+  loot = { { link = link(25, "x"), guid = "GameObject-0-1-2-3-4242-77" } }; fire("LOOT_READY"); loot = {}; fire("LOOT_OPENED"); fire("LOOT_CLOSED")
+  reset(); kill(); loot = one(773); fire("LOOT_READY"); fire("LOOT_OPENED"); fire("LOOT_CLOSED"); advance(2)
+  check("a chest a loot addon emptied doesn't stop the counting", is(4, 2, 11, 1))
   DBCollectorData.loot["c:6"].n = loots + 1
   DBCollectorData.loot["c:6"].n = DBCollectorData.loot["c:6"].n - 1
   q()[773].n = 3

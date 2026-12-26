@@ -726,14 +726,14 @@ end
 -- Loot addons can empty the window before LOOT_OPENED: what LOOT_READY showed is kept (ready) and used then. When even that is
 -- empty, looted corpses can't be seen at all: counting only the misses would be worse than nothing, so it stops for the session
 local killed, killedN = {}, 0
-local ready, blind = {}, false
+local ready, readyNeed, readyShown, blind = {}, nil, false, false      -- (readyNeed: what was needed before anything was taken)
 local lootFromReady
 local function gathering() return lastSpell ~= nil and GetTime() - lastSpellAt < 4 end      -- a skinning / mining window, not a kill's
 local function lootReady()
   local ok, n = pcall(GetNumLootItems)
   n = ok and tonumber(clean(n)) or 0
-  if n > 0 then lootFromReady() end
-  if gathering() then return end
+  if n > 0 then lootFromReady(); readyShown = true end
+  if gathering() or blind then return end
   for slot = 1, n do
     local link = GetLootSlotLink and clean(GetLootSlotLink(slot))
     local id = type(link) == "string" and tonumber(link:match("item:(%d+)")) or nil
@@ -746,6 +746,7 @@ local function lootReady()
       end
     end
   end
+  if next(ready) then readyNeed = neededItems() end
 end
 -- corpses the window showed but LOOT_OPENED no longer did
 lootFromReady = function()
@@ -753,12 +754,12 @@ lootFromReady = function()
     local d, st = D(), killed[guid]
     if st and st ~= "done" and not d.recent[guid] and coreOn() then
       local kind, sid = parseGUID(guid)
-      if kind == "c" and sid then noteQuestLoot(d, kind, sid, "c:" .. sid, neededItems(), got, st == "empty" or st == "emptyg") end
+      if kind == "c" and sid then noteQuestLoot(d, kind, sid, "c:" .. sid, readyNeed or neededItems(), got, st == "empty" or st == "emptyg") end
       if st == "empty" and d.corpse[sid] then d.corpse[sid].e = max(0, d.corpse[sid].e - 1) end
       killed[guid] = "done"
     end
   end
-  ready = {}
+  ready, readyNeed, readyShown = {}, nil, false
 end
 C.LootClosed = function() lootFromReady() end
 local function onKill(attacker, target)
@@ -794,7 +795,7 @@ local function onLoot()
   if not (core or extra) or not GetNumLootItems then return end
   local n = GetNumLootItems() or 0
   if n == 0 and core and not gathering() then
-    if next(ready) then lootFromReady() elseif next(killed) then blind = true end
+    if next(ready) then lootFromReady() elseif next(killed) and not readyShown then blind = true end
   end
   if n == 0 or (IsFishingLoot and IsFishingLoot()) then return end
   local spell = (GetTime() - lastSpellAt < 4) and lastSpell or nil
@@ -891,13 +892,16 @@ local function onLoot()
           for it, c in pairs(items[guid] or {}) do w.i[it] = (w.i[it] or 0) + c end
           d.lootw[wk][key] = w
           if kind == "c" and killed[guid] and killed[guid] ~= "done" and not blind or kind == "o" then       -- (only kills whose empty corpses count as well)
-            needed = needed or neededItems()
+            needed = needed or readyNeed or neededItems()
+            local got = {}
+            for it in pairs(items[guid] or {}) do got[it] = 1 end
+            for it in pairs(ready[guid] or {}) do got[it] = 1 end        -- (taken between LOOT_READY and now)
             -- the game said "nothing on it" a moment too early: that corpse is counted already
             local again = killed[guid] == "empty" or killed[guid] == "emptyg"
             local ce = killed[guid] == "empty" and d.corpse[sid]
             if ce then ce.e = max(0, ce.e - 1) end
             if kind == "c" then killed[guid] = "done" end
-            noteQuestLoot(d, kind, sid, key, needed, items[guid] or {}, again)
+            noteQuestLoot(d, kind, sid, key, needed, got, again)
           end
           if kind ~= "i" then noteSpot(kind, sid) end
           if kind == "o" then
@@ -2162,7 +2166,7 @@ C.NoteSoftObject = noteSoftObject
 local lootDone, lastMo = false, 0
 local H = {}
 H.PARTY_KILL = onKill
-H.LOOT_READY = lootReady
+H.LOOT_READY = function() if not lootDone then lootReady() end end
 H.LOOT_OPENED = function() gossipClear(); pcall(runLoot); if lootDone then return end lootDone = true; onLoot() end
 H.LOOT_CLOSED = function() lootDone = false; C.LootClosed() end
 H.PLAYER_ENTERING_WORLD = function() lootDone = false; runTick() end
