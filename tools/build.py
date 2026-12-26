@@ -290,6 +290,31 @@ def keep_recordings(recs, folder):
     return [(os.path.join(folder, n + ".json"), n.rsplit(".", 1)[-1], v) for n, v in sorted(kept.items())]
 
 
+OWN_QUIET_DAYS = 4
+
+
+def newest_time(v, limit):
+    """the newest time stamp (server time, seconds) anywhere in a recording, none after `limit` (a wrong clock)"""
+    best, todo = 0, [v]
+    while todo:
+        x = todo.pop()
+        if isinstance(x, dict):
+            todo.extend(x.values())
+        elif isinstance(x, list):
+            todo.extend(x)
+        elif isinstance(x, (int, float)) and not isinstance(x, bool) and best < x <= limit and x > 1.7e9:
+            best = int(x)
+    return best
+
+
+def own_quiet(recs, now):
+    """our own recordings come in by a scheduled task on the PC, which can stop without anybody noticing (it did on
+    2026-12-15): (day of the newest entry, days ago) when they're older than OWN_QUIET_DAYS, else None"""
+    t = max([newest_time(v, now + 86400) for _, _, v in recs] or [0])
+    days = int((now - t) // 86400) if t else 0
+    return (datetime.datetime.fromtimestamp(t, datetime.timezone.utc).strftime("%Y-%m-%d"), days) if days > OWN_QUIET_DAYS else None
+
+
 # ------------------------------------------------------------------ other players' data waits for the comb
 def from_others(path, var):
     """DBCollector recordings and relayed senders: kept in incoming/ and only used once tools/comb.py has
@@ -939,6 +964,8 @@ def apply_extra(db, x, names=frozenset()):
         q = db["quest"].get(qid)
         if q and len(q) > 2 and not q[2] and e.get("minlv"):
             q[2] = e["minlv"]                       # the lowest level it was offered at, when nothing else says
+        elif q and len(q) > 2 and isinstance(q[2], (int, float)) and e.get("minlv") and q[2] > e["minlv"]:
+            q[2] = e["minlv"]                       # offered in game to somebody lower: the sources ask too much
         if e.get("item"):
             db["start"].setdefault(int(e["item"]), qid)   # item -> the quest it starts
     db["qmiss"] = {qid: {npc: v[1] for npc, v in npcs.items() if v[0] >= QMISS_MIN}
@@ -1672,13 +1699,54 @@ PROF_SKILLS = {164: "Blacksmithing", 165: "Leatherworking", 171: "Alchemy", 182:
                142: "Survival", 633: "Lockpicking", 755: "Jewelcrafting", 773: "Inscription"}
 
 
+def trainer_lists(db, sla, sname):
+    """recipes on trainers' own lists players opened in WoW Forever (trn: name -> [cost, level, skill, skill needed]) join
+    trainer[npc].s = {spell: [cost, skill line, skill needed, level]} -> {spell: the lowest skill seen}. Only a name that is
+    one live recipe of that profession: anything else is left alone (class abilities, ranks, other languages)"""
+    lines = {v: k for k, v in PROF_SKILLS.items()}
+    known = {}
+    for k, rows in sla.items():
+        r = (rows or [None])[0]
+        if isinstance(r, list) and len(r) > 4 and r[0] in PROF_SKILLS and r[4] != 3 and sname(k):
+            known.setdefault((r[0], sname(k)), []).append(str(k))
+    seen = {}
+    for npc, rows in (db.get("trn") or {}).items():
+        for name, row in rows.items() if isinstance(rows, dict) else ():
+            if not isinstance(row, list) or len(row) < 4 or not isinstance(row[3], (int, float)) or row[3] <= 0:
+                continue
+            line = lines.get(row[2])
+            hit = known.get((line, re.sub(r" \((available|unavailable|used)\)$", "", str(name)))) or []
+            if len(hit) != 1:
+                continue
+            sp, need = hit[0], int(row[3])
+            seen[sp] = min(seen.get(sp, need), need)
+            tr = db.setdefault("trainer", {})
+            tr = tr.setdefault(npc if npc in tr else str(npc) if str(npc) in tr else npc, {"s": {}, "t": 2})
+            lst = tr.setdefault("s", {})
+            old = next((k for k in lst if str(k) == sp or str(((db.get("tspell") or {}).get(str(k)) or {}).get("learn")) == sp), sp)
+            lst[old] = [row[0] if row[0] is not None else (lst.get(old) or [0])[0], line, need, row[1] or 0]
+    return seen
+
+
 def profession_spells(db):
     """the newest client decides which profession a recipe belongs to and when it turns yellow / green / grey:
     - recipes the client removed (slagone, e.g. the old Alchemy healing potions now made with First Aid) leave
       sla / smake
     - smake for a profession spell with no CREATE_ITEM effect: the item with exactly the spell's name (unique)
     - skt[spell] = [skill line, learnable at, yellow at, green at, grey at] (SkillLineAbility: MinSkillLineRank or the
-      trainer's / recipe's requirement, TrivialSkillLineRankLow, (low + high) / 2, TrivialSkillLineRankHigh)"""
+      trainer's / recipe's requirement, TrivialSkillLineRankLow, (low + high) / 2, TrivialSkillLineRankHigh)
+    - "learnable at": what a trainer's own list showed in game (trn) wins, then fixes.json "skill"; the server databases'
+      trainers have Classic's numbers, so theirs never go above where the client turns the recipe yellow (R-19).
+      A recorded list also joins trainer[npc].s and so recipe[spell].t"""
+    fx = db.get("_fixes") or {}
+    for npc in (fx.get("notrainer") or []) if fx.get("_about_notrainer") else ():   # wild creatures with a trainer's list
+        for k in (npc, str(npc)):
+            (db.get("trainer") or {}).pop(k, None)
+            sv = (db.get("nsvc") or {}).get(k)
+            if isinstance(sv, str) and "t" in sv:
+                db["nsvc"][k] = sv.replace("t", "")
+                if not db["nsvc"][k]:
+                    del db["nsvc"][k]
     # items: fill what the older tables miss from the newest client's ItemSparse (never overwrites a known value)
     items, iprice, filled = db.setdefault("item", {}), db.setdefault("iprice", {}), 0
     for i, sp_ in (db.pop("isparse", None) or {}).items():
@@ -1727,10 +1795,16 @@ def profession_spells(db):
         if isinstance(r, list) and r and r[0]:
             names.setdefault(r[0], []).append(i)
     spells = db.get("spell") or {}
+    seen = trainer_lists(db, sla, sname)
+    fixed = {str(k): v for k, v in (fx.get("skill") or {}).items() if isinstance(v, int) and v > 0} if fx.get("_about_skill") else {}
+    lows = {str(k): r[2] for k, rows in sla.items() for r in (rows or [])[:1] if isinstance(r, list) and len(r) > 2 and r[2]}
+    teaches = {str(k): str(v["learn"]) for k, v in (db.get("tspell") or {}).items() if isinstance(v, dict) and v.get("learn")}
     learn = {}
     for tr in (db.get("trainer") or {}).values():
         for sp, row in ((tr.get("s") or {}).items() if isinstance(tr, dict) else ()):
             if isinstance(row, list) and len(row) > 2 and row[2]:
+                made = teaches.get(str(sp), str(sp))
+                row[2] = seen.get(made) or fixed.get(made) or (min(row[2], lows[made]) if made in lows else row[2])
                 learn[str(sp)] = max(learn.get(str(sp), 0), row[2])
     for i, effs in (db.get("ieff") or {}).items():  # a recipe / blueprint teaches its spell (trigger 6): its skill rank
         row = items.get(i) if i in items else items.get(int(i)) if str(i).isdigit() else None
@@ -1742,6 +1816,8 @@ def profession_spells(db):
     for sp, v in ts.items():                       # a trainer spell teaches another: the learned one needs the rank too
         if isinstance(v, dict) and v.get("learn") and str(sp) in learn:
             learn.setdefault(str(v["learn"]), learn[str(sp)])
+    learn.update(fixed)
+    learn.update(seen)
     skt, named = {}, 0
     for sp, rows in sla.items():
         for row in rows or []:
@@ -2605,6 +2681,16 @@ def apply_fixes(db, path, recorded_sp=None, removed=None):
         if fx.get("_about_nfacDrop") and nf.get(k) == side:
             del nf[k]
             n += 1
+    # the level a quest needs, checked by hand where the sources still have the beta's (R-18): {quest: level}. Only raises it, and
+    # never above a level somebody was really offered it at. Each needs "_about_qmin_<quest>"
+    for q, lv in (fx.get("qmin") or {}).items():
+        row = (db.get("quest") or {}).get(int(q)) if str(q).isdigit() else None
+        seen = as_dict((db.get("qinfo") or {}).get(int(q))).get("minlv") if row else None
+        if not fx.get("_about_qmin_" + str(q)) or not isinstance(lv, int):
+            print("::warning::fixes.json qmin %s left out: needs a level and an _about_qmin_%s source line" % (q, q))
+        elif row and len(row) > 2 and (row[2] or 0) < lv and not (seen and seen < lv):
+            row[2] = lv
+            n += 1
     # secrets (Ivy #12): hidden objects / chains, entered by hand only, each with its source in "_about_secret_<key>"
     # (single facts from public guides, never a website's data): {"o676838": "text"}
     sec = db.setdefault("secret", {})
@@ -2660,6 +2746,9 @@ def main():
     raw = drop_relayed_uploaders(load_recordings(a.collected))
     waiting = keep_recordings([r for r in raw if from_others(r[0], r[1])], a.incoming) if a.incoming else []
     recs = [r for r in keep_recordings([r for r in raw if not from_others(r[0], r[1])], a.keep) if not from_others(r[0], r[1])]
+    quiet = own_quiet(recs, datetime.datetime.now(datetime.timezone.utc).timestamp())
+    if quiet:
+        print("::warning::our own recordings stopped: the newest entry is from %s, %d days ago - run CommandCenter-repo\\sync\\sync-recordings.ps1 on the PC" % quiet)
     combed = drop_relayed_uploaders(load_combed(a.combed))     # a relayed copy of a collector that uploads itself: once
     recs += combed
     agg = merge_recordings(recs, {p for p, _, _ in combed})
@@ -2719,6 +2808,7 @@ def main():
         "hash": h[:16],
         "sources": a.source_note,
         "recordings": len(recs),
+        "ownQuiet": list(quiet) if quiet else None,
         "combed": len(combed),
         "waitingForComb": len(waiting),
         "dropTables": dict(dts, built=(dt or {}).get("built"), submissions=(dt or {}).get("submissions")),

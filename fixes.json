@@ -324,5 +324,11 @@
   "275703": "A",
   "275708": "A"
  },
- "_about_nfacDrop": "Wild creatures QuestieDB (the only source) calls friendly to one player side - it looks like the side of their quest: {npc: the wrong side}. Dreamwater Vicejaw (turtle, 'Hinterlands Mission II: Defeat Giant Turtles'), Head Scratcher (the bear of quest 92446), Jumbo Crawfish and Roving Tallstrider (Riverglades, ordinary beast loot), Lasher Sproutling and Blooming Lasher (Teldrassil; warcraft.wiki.gg: killable lashers). EverArrow request R-13, 2026-12-23; all 797 one-sided NPCs only QuestieDB has were looked through, the others are guards, soldiers and townsfolk. Goes by itself when the source changes its mind."
+ "_about_nfacDrop": "Wild creatures QuestieDB (the only source) calls friendly to one player side - it looks like the side of their quest: {npc: the wrong side}. Dreamwater Vicejaw (turtle, 'Hinterlands Mission II: Defeat Giant Turtles'), Head Scratcher (the bear of quest 92446), Jumbo Crawfish and Roving Tallstrider (Riverglades, ordinary beast loot), Lasher Sproutling and Blooming Lasher (Teldrassil; warcraft.wiki.gg: killable lashers). EverArrow request R-13, 2026-12-23; all 797 one-sided NPCs only QuestieDB has were looked through, the others are guards, soldiers and townsfolk. Goes by itself when the source changes its mind.",
+ "_about_qmin_99156": "Rear Guard Patrol, second part (Riptear's Heart): every source has 6 (the beta's). The game refused it at level 9 (Jeffrey, 2026-12-25), Wowhead's live page says \"Requires level 10\", our recordings first saw it offered at 12. Questicus request R-18.",
+ "qmin": {"99156": 10},
+ "_about_skill": "Skill a trainer asks for a recipe, read off trainers' own lists in WoW Forever (Questicus request R-19 and ticket T-0042: Simon Tanner in Stormwind; First Aid, Alchemy and Engineering trainers): {recipe spell: skill}. Heavy Leather, Cured Heavy Hide, Heavy Armor Kit, Hillman's Cloak, Heavy Quiver, Heavy Leather Ammo Pouch; Cerulean Dye, Sulfuric Acid, Sandpaper; Lesser Healing Potion, Healing Potion, Simple Poultice, Woolen Tourniquet. A recorded list (trn) wins over it.",
+ "skill": {"20649": 125, "3818": 125, "3780": 125, "3760": 125, "9193": 125, "9194": 125, "1249630": 40, "1249633": 40, "1249634": 120, "1244432": 55, "1244433": 110, "1259342": 90, "1259347": 120},
+ "_about_notrainer": "Creatures the server databases give a trainer's list but who teach no player: [npc]. 3531 Moonrage Tailor, a hostile worgen in Silverpine Forest (Questicus request R-19).",
+ "notrainer": [3531]
 }

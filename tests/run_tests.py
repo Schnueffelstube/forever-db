@@ -1581,6 +1581,40 @@ def feature_checks(tmp, check):
     two = UN.B64[4] + "AA" + "CAA" + "AAA" + "A" * 28 + "BAABACA" + "BAACADA"
     check("N-6: taking a polygon out of a tile leaves the others and the corners", UN.strip(two, {0})[9 + 28:] == "BAACADA" and UN.strip(two, {1}) == t3
           and UN.strip(two, set()) == two and UN.strip(two, {0, 1}) is None)
+    # R-18: AllTheThings follows the live game: a quest that needs more there needs that much, but never more than its own level
+    q_ = lambda *r: {"quest": {i: [n, l, m] for i, n, l, m in r}}
+    import merge as MG
+    mq, mr = MG.merge([("questie", q_((1, "A", 22, 15), (2, "B", 1, 1), (3, "C", 60, 55), (4, "D", 9, None))),
+                      ("att", q_((1, "A", None, 16), (2, "B", None, 7), (3, "C", None, 50), (4, "D", None, 6)))])
+    check("R-18: a quest's minimum level takes AllTheThings' when that is higher, not above the quest's own level",
+          [mq["quest"][i][2] for i in (1, 2, 3, 4)] == [16, 1, 55, 6] and mr["questMinRaised"] == 1)
+    fx = os.path.join(tmp, "fx-qmin.json")
+    json.dump({"qmin": {"1": 10, "2": 10, "3": 10, "4": 10, "5": 10}, "_about_qmin_1": "x", "_about_qmin_2": "x", "_about_qmin_3": "x", "_about_qmin_4": "x"}, open(fx, "w"))
+    d2 = {"quest": {1: ["A", 13, 6], 2: ["B", 13, 12], 3: ["C", 13, 6], 5: ["E", 13, 6]}, "qinfo": {3: {"minlv": 8}}}
+    B.apply_fixes(d2, fx, {}, {})
+    check("R-18: a hand-set minimum level only raises, not past a level it was offered at, and needs its source line",
+          [d2["quest"][i][2] for i in (1, 2, 3, 5)] == [10, 12, 6, 6] and 4 not in d2["quest"])
+    # R-19: what a trainer asks: his own list in game, then fixes.json, then the server databases up to the yellow level
+    def prof():
+        d = {"spell": {str(k): {"n": n} for k, n in ((11, "Heavy Leather"), (12, "Sandpaper"), (13, "Camp Chair"), (14, "Vest"), (15, "Fireball"), (16, "Twin"), (17, "Twin"), (18, "Taught"))},
+             "sla": {"11": [[165, 1, 125, 135, 0]], "12": [[202, 1, 130, 155, 0]], "13": [[202, 1, 20, 20, 0]], "14": [[165, 1, 90, 110, 0]],
+                     "16": [[202, 1, 50, 70, 0]], "17": [[202, 1, 60, 70, 0]], "18": [[165, 1, 80, 90, 0]]},
+             "trainer": {5: {"s": {11: [500, 165, 150, 0], 14: [100, 165, 70, 0], 118: [10, 165, 100, 0]}, "t": 2}, 6: {"s": {11: [500, 165, 150, 0]}, "t": 2}},
+             "tspell": {"118": {"learn": 18}}, "nsvc": {5: "tr", 6: "t"},
+             "trn": {9: {"Camp Chair (available)": [50, 5, "Engineering", 15], "Fireball": [10, 5, None, 0], "Twin": [10, 1, "Engineering", 30], "Expert Engineer": [10, 1, "Engineering", 125]}},
+             "_fixes": {"_about_skill": "x", "skill": {"12": 120, "13": 18}, "_about_notrainer": "x", "notrainer": [6]}}
+        B.profession_spells(d)
+        return d
+    d2 = prof()
+    check("R-19: recipes are learnable at the trainer's recorded skill, then the hand-set one, else no later than yellow",
+          {k: v[1] for k, v in d2["skt"].items()} == {"11": 125, "12": 120, "13": 15, "14": 70, "16": 1, "17": 1, "18": 80}
+          and d2["trainer"][5]["s"] == {11: [500, 165, 125, 0], 14: [100, 165, 70, 0], 118: [10, 165, 80, 0]})
+    check("R-19: a trainer only seen in game is one (only recipes with one meaning); a creature that isn't one goes",
+          d2["trainer"][9]["s"] == {"13": [50, 202, 15, 5]} and 6 not in d2["trainer"] and d2["nsvc"] == {5: "tr"})
+    now_ = 1798300000
+    old_ = [("a.json", "QuesticusCollect", {"trn": {"1": {"t": now_ - 11 * 86400, "s": [1]}}, "x": [now_ + 9 * 86400, True, 3]})]
+    check("own recordings that stopped coming in are reported, new ones aren't, nor a wrong clock's",
+          (B.own_quiet(old_, now_) or (0, 0))[1] == 11 and B.own_quiet(old_ + [("b", "c", {"t": now_ - 3600})], now_) is None and B.own_quiet([], now_) is None)
     # secrets: only with a source line
     fx = os.path.join(tmp, "fx-secret.json")
     json.dump({"secret": {"o200": "Behind the falls", "o300": "No source"}, "_about_secret_o200": "warcraft.wiki.gg/wiki/X"}, open(fx, "w"))
