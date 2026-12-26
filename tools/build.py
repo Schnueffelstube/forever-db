@@ -2279,6 +2279,25 @@ def _most(names, db):
     return max(sorted(set(names)), key=lambda n: (n in en, names.count(n))) if names else None
 
 
+def loose_drops(db):
+    """drop / skin rows that can't be right (R-21, R-22): a creature no source and no recording knows, listed without a chance;
+    cloth "skinned" off an animal (loot a skinner picked up in the same moment) -> rows left out"""
+    npc, seen, n = db.get("npc") or {}, db.get("seen") or {}, 0
+    for it, lst in list((db.get("drop") or {}).items()):
+        keep = [p for p in lst if not (isinstance(p, list) and not p[1] and p[0] not in npc and str(p[0]) not in npc and "c%s" % p[0] not in seen)]
+        if len(keep) < len(lst):
+            n += len(lst) - len(keep)
+            if keep:
+                db["drop"][it] = keep
+            else:
+                del db["drop"][it]
+    for it in list(db.get("skin") or {}):
+        row = (db.get("item") or {}).get(it) or (db.get("item") or {}).get(str(it))
+        if isinstance(row, list) and len(row) > 5 and row[4] == 7 and row[5] == 5:
+            n += len(db["skin"].pop(it))
+    return n
+
+
 def dungeon_tables(db, recs):
     """DBCollector v6 runs (drun) and XP per kill (kxp) from every player -> ForeverDB tables:
     dstat["<map>"] (or "<map>:<difficulty>" for difficulties other than 0 / 1) = statistics per dungeon / raid,
@@ -2402,6 +2421,16 @@ def more_tables(db, agg, recs=()):
                 old = ptrn.get(npc, {}).get(int(hit[1])) or [None, None, None]
                 ptrn.setdefault(npc, {})[int(hit[1])] = [row[0] if row[0] is not None else old[0], old[1],
                                                          row[1] if len(row) > 1 and row[1] else old[2]]
+    # the starting areas' "Junior Herbalism / Mining / Skinning Trainer"s teach the first rank only: 10 copper, no skill, no level
+    # (R-22; wow-professions.com/forever/herbalism-trainers) - a list opened in game wins
+    for npc, row in (db.get("npc") or {}).items():
+        if isinstance(row, list) and len(row) > 1 and re.fullmatch(r"Junior (Herbalism|Mining|Skinning) Trainer", str(row[1] or "")) \
+                and npc not in ptrn and str(npc) not in ptrn:
+            ptrn[npc] = {1: [10, 0, 0]}
+            nsvc = db.setdefault("nsvc", {})
+            k = str(npc) if str(npc) in nsvc else npc
+            if "t" not in nsvc.get(k, ""):
+                nsvc[k] = "".join(sorted(nsvc.get(k, "") + "t", key=lambda c: "vritbasfq".index(c) if c in "vritbasfq" else 99))
     db["ptrn"] = ptrn
 
     # fvend[npc] = "f" / "d" / "fd": sells food / drink
@@ -2442,6 +2471,12 @@ def more_tables(db, agg, recs=()):
                 if near and all(f == near[0][1] for _, f in near):
                     s = near[0][1]
             mside[m.get("id", k)] = s
+    # (a neutral town in one side's zone, checked by hand: Ratchet in the Barrens, R-22)
+    fx = db.get("_fixes") or {}
+    for k, s in (fx.get("mside") or {}).items() if fx.get("_about_mside") else ():
+        k = int(k) if int(k) in mside else str(k)
+        if k in mside and s in ("a", "h", ""):
+            mside[k] = s
     db["mside"] = mside
     mailbox_places(db)
 
@@ -2858,6 +2893,34 @@ def apply_fixes(db, path, recorded_sp=None, removed=None):
         if fx.get("_about_nfacDrop") and nf.get(k) == side:
             del nf[k]
             n += 1
+    # whose side an NPC is on, where every source is wrong or silent (R-22): {npc: "A" / "H" / "AH"}
+    if fx.get("_about_nfac"):
+        nf = db.setdefault("nfac", {})
+        for k, side in (fx.get("nfac") or {}).items():
+            if str(k).isdigit() and side in ("A", "H", "AH"):
+                nf.pop(str(k), None)
+                nf[int(k)] = side
+                n += 1
+    # an NPC's level range a source got wrong (R-22): {npc: [wrong low, wrong high, low, high]} - goes by itself when it changes
+    if fx.get("_about_npclvl"):
+        for k, v in (fx.get("npclvl") or {}).items():
+            row = (db.get("npc") or {}).get(int(k)) or (db.get("npc") or {}).get(str(k))
+            if isinstance(row, list) and len(row) > 3 and isinstance(v, list) and len(v) == 4 and [row[2], row[3]] == v[:2]:
+                row[2], row[3] = v[2], v[3]
+                n += 1
+    # the highest level a starting-area class trainer teaches (R-22), only for trainers spf doesn't list: {npc: level}
+    if fx.get("_about_trainercap"):
+        caps = (db.get("spf") or {}).get("ClassTrainerCaps")
+        for k, lv in (fx.get("trainercap") or {}).items():
+            if isinstance(caps, dict) and str(k) not in caps and int(k) not in caps and isinstance(lv, int):
+                caps[str(k)] = lv
+                n += 1
+    # Blizzard's hotfixes that changed what a recording shows (drops, spawns, herbs), entered by hand with their source:
+    # hotfix[1..] = [date, what changed, ["c<npc>" / "i<item>" / "q<quest>", ...]], oldest first
+    rows = sorted([str(h["date"]), str(h["text"]), [str(k) for k in h.get("keys") or ()]] for h in fx.get("hotfix") or ()
+                          if isinstance(h, dict) and re.fullmatch(r"20\d\d-\d\d-\d\d", str(h.get("date"))) and h.get("text") and h.get("source"))
+    db["hotfix"] = {i + 1: r for i, r in enumerate(rows)}
+    n += len(db["hotfix"])
     # the level a quest needs, checked by hand where the sources still have the beta's (R-18): {quest: level}. Only raises it, and
     # never above a level somebody was really offered it at. Each needs "_about_qmin_<quest>"
     for q, lv in (fx.get("qmin") or {}).items():
@@ -2968,6 +3031,7 @@ def main():
               sum(len(v) for v in (db.get("ahprice") or {}).values())))
     more_tables(db, agg, recs)
     dungeon_tables(db, recs)
+    print("drops that can't be right: %d rows left out" % loose_drops(db))
     fixed = apply_fixes(db, a.fixes, agg["sp"], agg.get("removed"))
     # tables for addons built from the finished data (tools/features.py): quest flags, what's still missing,
     # recipes, gathering nodes, rares, treasures; the missing-data report goes next to the master file

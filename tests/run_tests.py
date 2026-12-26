@@ -1253,6 +1253,84 @@ def suggestion_checks(tmp, check):
           and len(B.usable(rec)) == 1)
 
 
+def suggestion_checks_2(tmp, check):
+    """2026-12-26: likely class, dungeons, wanted items, what changed, one file per table, R-21 / R-22"""
+    import build as B, features as F, changes as C, tables as T
+    qx = lambda cls, sort: [None, cls] + [None] * 8 + [sort]
+    db = {"quest": {1: ["A"], 2: ["B"], 3: ["C"], 4: ["D"], 166: ["VanCleef", 20], 167: ["<UNUSED> X"], 168: ["Inside", 20]},
+          "qx": {1: qx(None, -82), 2: qx(64, -82), 3: qx(0, -161), 4: qx(None, 15), 168: qx(None, 1581)}, "qflag": {167: "u"},
+          "area": {1581: ["The Deadmines", 36, 0], 1583: ["Blackrock Spire", 0, 0], 17732: ["Excavation Site", 0, 11], 7: ["Elsewhere", 1, 0]},
+          "dng": {1581: ["The Deadmines", 40, [1436, 425, 717]]}, "npc": {n: ["N%d" % n] for n in (644, 642, 643, 9196, 700, 599)},
+          "spw": {"c9196": [[229, 1, 1], [0, 5, 5]], "c644": [[36, 1, 1]]}, "nyi": {"i50": 1},
+          "item": {5: ["Hammer"], 6: ["Ring"], 7: ["World Drop"], 8: ["Rare"], 50: ["Never"], 260000: [None], 260001: [None], 260002: [None], 900: [None], 901: [None]},
+          "drop": {6: [[644, 1500]], 7: [[n, 10] for n in range(30)] + [[644, 5000]], 8: [[644, 50]], 260000: [[644, 0]], 901: [[12345, 0]]},
+          "rew": {900: [166]}, "loc": {"deDE": {"item": {"900": "Hut"}}},
+          "inst": {63: {"a": [1581], "lv": 10, "raid": None, "b": [{"n": [644], "e": 2741, "i": [5, 50, 260000]}, {"n": [99999], "e": None, "i": [5]}, {"n": [642, 643], "e": None, "i": []}],
+                        "r": [599, 88888], "q": [166, 167, 4242]},
+                   229: {"a": [1583], "lv": 50, "raid": None, "b": [{"n": [9196], "e": 1, "i": []}], "r": [], "q": []},
+                   2998: {"a": [17732], "lv": 23, "raid": None, "b": [{"n": [700], "e": 2, "i": []}], "r": [], "q": []},
+                   12: {"a": [7], "lv": 1, "raid": None, "b": [{"n": [700], "e": 2, "i": []}], "r": [], "q": []}}}
+    check("likely class: only from a class heading, only without a class of its own", F.likely_class(db) == {1: 64, 3: 128})
+    found, ids = F.wanted_items(db)
+    check("wanted items: those that turn up with where, Forever's own others as ids, older versions' left out",
+          found == [[900, "reward of VanCleef (166)", "Hut"], [260000, "drops from N644 (644)", None]] and ids == [260001, 260002] and F.spans([1, 2, 3, 7, 9, 10]) == "1-3, 7, 9-10")
+    inst = F.instances(db)
+    check("dungeons: map from where the bosses stand, the area table or Forever's own id; none without a map", sorted(inst) == [36, 229, 2998])
+    d = inst[36]
+    check("dungeons: bosses in order with their own loot (no world drops, nothing unnamed or never in game), quests, entrance",
+          d["n"] == "The Deadmines" and [b["n"] for b in d["b"]] == [[644], [642, 643]] and d["b"][0]["i"] == [5, 6] and d["q"] == [166, 168] and d["r"] == [599]
+          and d["x"] == [1436, 425, 717] and d["lv"] == 10 and "raid" not in d)
+    # R-21 / R-22
+    ld = {"npc": {1: ["A"]}, "seen": {"c3": {}}, "item": {10: ["Cloth", 1, 0, 1, 7, 5], 11: ["Hide", 1, 0, 1, 7, 6]},
+          "drop": {5: [[1, 0], [2, 0], [2, 100], [3, 0]], 6: [[2, 0]]}, "skin": {10: [[1, 5000]], 11: [[1, 5000]]}}
+    n = B.loose_drops(ld)
+    check("drops of creatures nobody knows go (recorded ones and ones with a chance stay), cloth isn't skinned", n == 3
+          and ld["drop"] == {5: [[1, 0], [2, 100], [3, 0]]} and list(ld["skin"]) == [11])
+    fx = os.path.join(tmp, "fx-r22.json")
+    src = {"_about_nfac": "x", "nfac": {"100": "A", "101": "Z"}, "_about_npclvl": "x", "npclvl": {"100": [8, 48, 47, 48], "102": [1, 2, 3, 4]}, "_about_trainercap": "x",
+           "trainercap": {"100": 6, "198": 9}, "hotfix": [{"date": "2026-12-17", "text": "Herbs", "keys": ["i1"], "source": "u"}, {"date": "2026-12-14", "text": "Gear", "source": "u"},
+                                                          {"date": "2026-12-15", "text": "no source"}, {"date": "soon", "text": "x", "source": "u"}]}
+    json.dump(src, open(fx, "w"))
+    fd = {"npc": {100: ["W", None, 8, 48], 102: ["X", None, 5, 6]}, "nfac": {"100": "AH"}, "spf": {"ClassTrainerCaps": {"198": 6}}}
+    B.apply_fixes(fd, fx, {}, {})
+    check("R-22: sides, level ranges (only while the source is still wrong), trainer caps (never over spf's), hotfixes with a source in order",
+          fd["nfac"] == {100: "A"} and fd["npc"][100][2:] == [47, 48] and fd["npc"][102][2:] == [5, 6] and fd["spf"]["ClassTrainerCaps"] == {"198": 6, "100": 6}
+          and fd["hotfix"] == {1: ["2026-12-14", "Gear", []], 2: ["2026-12-17", "Herbs", ["i1"]]})
+    md = {"npc": {267327: ["Kagil", "Junior Skinning Trainer"], 5: ["Pro", "Skinning Trainer"], 6: ["Alf", "Junior Alchemy Trainer"], 7: ["Seen", "Junior Mining Trainer"]}, "nsvc": {"267327": "v"},
+          "trainer": {7: {"s": {"118": [50, 0, 5, 1]}}}, "tspell": {118: {"n": "Apprentice", "skill": 186, "step": 1}},
+          "spf": {"Mailboxes": {"1": {"id": 21841, "map": 1, "x": 1, "y": 1}, "2": {"id": 5, "map": 1, "x": 1, "y": 1}}}, "_fixes": {"_about_mside": "x", "mside": {"21841": "a", "77": "h"}}}
+    B.more_tables(md, {})
+    check("R-22: the starting areas' junior gathering trainers teach the first rank; a list that is known wins", md["ptrn"].get(267327) == {1: [10, 0, 0]}
+          and md["nsvc"]["267327"] == "vt" and 6 not in md["ptrn"] and md["ptrn"][7] == {1: [50, 5, 1]})
+    check("R-22: a mailbox's side by hand, only for mailboxes there are", md["mside"] == {21841: "a", 5: ""})
+    # what changed
+    old = {"meta": {"build": "2026-12-25", "hash": "h"}, "npc": {"1": ["A"], "2": ["B|x"]}, "item": {"5": ["X"]}, "ahprice": {"a": 1}}
+    new = {"meta": {"build": "2026-12-26"}, "npc": {"1": ["A2"], "3": ["C"]}, "item": {"5": ["X"]}, "ahprice": {"b": 1}, "seenq": {"c1": {}}, "hotfix": {"10": ["d10", "Ten"], "2": ["d2", "Two"]}}
+    check("what changed: added, removed, changed; prices and equal tables left out", C.compare(old, new) == [("hotfix", 0, 2, ["10", "2"], [], []), ("npc", 2, 2, ["3"], ["2"], ["1"]), ("seenq", 0, 1, ["c1"], [], [])])
+    po, pn, md_, sh = (os.path.join(tmp, "chg-" + x) for x in ("old.json", "new.json", "C.md", "s.md"))
+    json.dump(old, open(po, "w")); json.dump(new, open(pn, "w"))
+    run("tools/changes.py", po, pn, md_, sh)
+    c1, s1 = open(md_).read(), open(sh).read()
+    check("what changed: names, no table broken by a name, hotfixes in order, short notes", "- Added 1: C (3)" in c1 and "- Removed 1: B/x (2)" in c1 and "- Changed 1: A2 (1)" in c1
+          and c1.index("d2: Two") < c1.index("d10: Ten") and "- NPCs: 1 new, 1 removed, 1 changed" in s1 and "Hash" not in s1)
+    run("tools/changes.py", po + ".none", pn, md_, sh)
+    check("what changed: no last release to read stops nothing", "nothing to compare with" in open(md_).read() and open(sh).read() == "\n")
+    # one file per table
+    import zipfile
+    tz = os.path.join(tmp, "tables.zip")
+    json.dump(dict(new, loc={"deDE": {"npc": {"1": "Ä"}}}, zzz={"1": 2}), open(pn, "w"))
+    run("tools/tables.py", pn, tz)
+    with zipfile.ZipFile(tz) as z:
+        cols = json.loads(z.read("columns.json"))["tables"]
+        check("one file per table, and what every column is", json.loads(z.read("tables/npc.json")) == new["npc"] and json.loads(z.read("tables/loc/deDE.json"))["npc"]["1"] == "Ä"
+              and "tables/meta.json" not in z.namelist() and cols["npc"]["columns"][2] == "lowest level" and cols["npc"]["about"] and cols["npc"]["key"] == "npc id" and cols["zzz"] == {"rows": 1, "row": "number"})
+    check("one file per table: positions without a name are noticed", T.wrong({"npc": {"1": [1] * 6}, "qg": {"1": [1] * 9}, "gold": {"1": [1] * 4}}) == ["npc: 6 positions, 5 named"])
+    spec = json.load(open(os.path.join(ROOT, "slices", "forever.json")))["tables"]
+    texts = T.about(open(os.path.join(ROOT, "README.md"), encoding="utf-8").read())
+    none = [t for t in spec if t not in texts and t not in T.ABOUT]
+    check("every table addons get is described (%s)" % ", ".join(none), not none)
+
+
 def feature_checks(tmp, check):
     """Ivy's suggestions (2026-12-13): quest flags, gaps, recipes, gathering nodes, rares, treasures, recent drop rates,
     secrets"""
@@ -1877,6 +1955,7 @@ def feature_checks(tmp, check):
           (B.own_quiet(old_, now_) or (0, 0))[1] == 11 and B.own_quiet(old_ + [("b", "c", {"t": now_ - 3600})], now_) is None and B.own_quiet([], now_) is None)
     audit_2612(tmp, check)
     suggestion_checks(tmp, check)
+    suggestion_checks_2(tmp, check)
     # secrets: only with a source line
     fx = os.path.join(tmp, "fx-secret.json")
     json.dump({"secret": {"o200": "Behind the falls", "o300": "No source"}, "_about_secret_o200": "warcraft.wiki.gg/wiki/X"}, open(fx, "w"))

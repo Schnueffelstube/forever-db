@@ -58,7 +58,8 @@ and a spawn point within 30 yd / 25 map units of a spot a player saw it at stays
 has (`{quest: [copper, XP, choices, items]}`, only while there is no row; a recording replaces it), `nfacDrop` takes a wrong
 side off wild creatures (`{npc: that side}`), `qmin` raises a quest's minimum level where the sources still have the beta's
 (`{quest: level}`, never past a level it was really offered at; each with its `_about_qmin_<quest>`), `skill` is what a trainer
-asks for a recipe (`{spell: skill}`, a recorded trainer's list wins), `skillmax` a skill somebody had when he already knew it, `notrainer` lists creatures who teach no player, `spf` replaces a Shortest Path
+asks for a recipe (`{spell: skill}`, a recorded trainer's list wins), `skillmax` a skill somebody had when he already knew it, `notrainer` lists creatures who teach no player, `nfac` whose side an NPC is on, `mside` a mailbox's side, `npclvl` a level range a source got
+wrong (`[wrong low, wrong high, low, high]`), `trainercap` how far a starting-area class trainer teaches, `hotfix` Blizzard's hotfixes that changed drops or spawns (`{date, text, keys, source}`), `spf` replaces a Shortest Path
 Forever row checked as wrong (`{table: {key: row}}`, only keys spf has, each with its own `_about_spf_<table>_<key>`;
 COVERAGE.md lists dungeon entrances 1000+ yd from QuestieDB's spot). Every entry has an
 `_about_*` line saying where it was checked. Add a line there whenever something is confirmed in game.
@@ -101,6 +102,9 @@ tools/lua/export.lua   loads pfQuest / QuestieDB Lua data (+ QuestieDB's Forever
 tools/import_addons.py pfQuest / QuestieDB json -> source json (Forever map positions)
 tools/merge.py         all source jsons -> base.json + cross-check report
 tools/build.py         base + recordings -> master forever.json (+ meta.hash)
+tools/changes.py       what changed since the last release -> CHANGES.md and the release notes
+tools/tables.py        master -> tables.zip (one file per table + columns.json)
+tools/questiedb_export.py our combed recordings as one JSON file for QuestieDB's maintainers
 tools/slice.py         master -> Lua data files for one addon (spec in slices/)
 tools/sqldump.py       dump reader (no MySQL needed)
 tools/luatable.py      SavedVariables reader
@@ -117,10 +121,22 @@ ForeverDB/             the shared data addon (generated - do not edit; uploaded 
 2. Load it when you need it: `C_AddOns.LoadAddOn("ForeverDB")`.
 3. Read the global `ForeverDB` (tables below). `ForeverDB.meta` has the build date, hash, counts and `schema`.
 4. Or use the **API**, `ForeverDBAPI` (GetNPC, GetQuest, GetDrops with sample sizes, GetSources, GetRecipe,
-   GetGatherNode, GetRare, GetTreasure, QuestFlags ...): **[API.md](API.md)**, with its version and deprecation policy.
+   GetGatherNode, GetRare, GetTreasure, QuestFlags, GetInstance, FindItem / FindNPC / FindQuest ...): **[API.md](API.md)**, with its version and deprecation policy.
+
+Something looks wrong? `/bug` in game has "Wrong data", or use the [GitHub form](https://github.com/foreverfraddons/forever-db/issues/new?template=wrong-data.yml).
 
 How the data is checked, tested and reviewed: **[TRUST.md](TRUST.md)**. What it still lacks, per zone: **COVERAGE.md**
 (and `coverage.json` on the `latest` release).
+
+**Not an addon?** Every release has `tables.zip`: one JSON file per table, and `columns.json` with what each table is, what its key
+means and the name of every position in its rows. `CHANGES.md` beside it lists what changed since the last release.
+
+**Credit.** The data is free to use under its licences (GPL-3.0; see `LICENSE-DATA.txt`). A line like this is all we ask:
+
+> Uses data from [ForeverDB](https://github.com/foreverfraddons/forever-db), the open World of Warcraft: Forever database.
+
+Used by: Command Center, Questicus, EverArrow, EyeKneed and B.O.A.B., by the same author. Yours too? Open an issue with its link and we
+add it here.
 
 **Own slice** (other tables or limits, shipped inside your addon):
 1. Add `slices/myaddon.json`, for example:
@@ -170,7 +186,7 @@ Tables:
 | `iset` | `{set: {n, items = {item, ...}, bonus = {{pieces, spell}, ...}, skill, skillRank}}` item sets with their bonuses (ItemSet / ItemSetSpell); the bonus text is `spell[bonus spell].d` |
 | `sfocus` / `sfobj` | `{focus: name}` spell focuses (SpellFocusObject) and `{focus: {object, ...}}` where they are - e.g. the moonwells transmutes need (`spell[id].focus`); spots in `spw` / `spm` (`o<object>`) |
 | `petstats` | `{creature: {level: [hp, mana, armor, str, agi, sta, int, spi]}}` warlock demons' and hunter pets' stats by level (MaNGOS pet_levelstats) |
-| `iprice` | `{item: [buy copper, sell copper]}` vendor prices (MaNGOS item_template; `vp` has the prices seen in game) |
+| `iprice` | `{item: [buy copper, sell copper, how many the buying price is for]}` vendor prices (the newest client's ItemSparse, then MaNGOS item_template; `vp` has the prices seen in game). Refreshing Spring Water `{25, 1, 5}`: 5 for 25 copper; no third number = 1 |
 | `nsvc` | `{npc: "letters"}` what an NPC does, from the server databases' npcflag: `v` vendor, `r` repairs, `i` innkeeper, `t` trainer, `b` banker, `a` auctioneer, `s` stable master, `f` flight master, `q` quest giver |
 | `nevent` / `gevent` | `{npc: {event, ...}}` creatures that only spawn during a game event (every spawn is in game_event_creature: Winter Veil, Hallow's End, Darkmoon Faire, Children's Week ...); `gevent = {event: description}` |
 | `nspell` | `{npc: {spell: [when, repeat min s, repeat max s]}}` what a creature casts, from the server databases (VMaNGOS `creature_spells` + its AI scripts, else cMaNGOS `creature_spell_list` + EventAI; base + Full). when = letters: `c` in a fight, `a` when it pulls, `h` at low health of its own, `i` when its target casts (interrupts), `f` heals / buffs a friend, `o` out of a fight / on itself (buffs, on spawn), `d` when it dies, `x` other scripted casts. Repeat 0 / 0 = once. The spell's name, school, cast time, range and text are in ForeverDB_Full `spell` (from the Forever client), or `C_Spell.GetSpellInfo` in game. Bosses scripted in the servers' C++ code (Onyxia, Ragnaros ...) and Forever's own mobs aren't listed |
@@ -225,7 +241,7 @@ Tables:
 | `qx` | quest details from QuestieDB, per quest: 1 races mask, 2 classes mask, 3 preQuestSingle, 4 preQuestGroup, 5 exclusiveTo, 6 breadcrumbFor, 7 nextInChain, 8 creature objectives, 9 object objectives, 10 item objectives, 11 zoneOrSort, 12 questFlags, 13 specialFlags, 14 requiredSkill {id, value}, 15 reputation rewards {faction, value, ...}, 16 exploration spots {[uiMap] = {x, y, ...}}, 17 parentQuest, 18 sourceItem, 19 requiredMinRep, 20 breadcrumbs, 21 requiredSourceItems, 22 extra objective spots {[uiMap] = {x, y, ...}}, 23 extra objective targets {"c123", "o45"} |
 | `nfac` | NPC friendly to: "A", "H" or "AH" |
 | `dng` | dungeon entrances (QuestieDB): [areaId] = {name, parentArea, {uiMap, x, y, ...}} (also under alternative area ids) |
-| `ind` | npcs / objects that live inside a dungeon: ["c123"] = {areaId, ...} (route to its `dng` entrance) |
+| `ind` | npcs / objects that live inside a dungeon: ["c123"] = {areaId, ...} (route to its `dng` entrance); QuestieDB, then who AllTheThings lists inside |
 | `ptl` | patrol paths of moving mobs, recorded in game with Questicus `/qc patrol` (the longest recording wins): ["c123"] = {[uiMap] = {x, y, ...} in walking order} |
 | (recordings) `removed` | spots players Ctrl-clicked away in Questicus ("nothing here"): the matching `spw` / `spm` points of that npc / object are deleted at build time (12 yd / 15 map units); fixes.json still wins |
 | `qwk` | how long quests really take (active time while working on them, averaged over everyone's runs, Questicus): [quest] = {seconds, runs} |
@@ -235,8 +251,13 @@ Tables:
 | `spm` | map spots (uiMap, 0-1000): Forever positions for things without world coordinates + recordings |
 | `seen` | `{"c123" / "o45" / "i67": {item: [drops, looted corpses / opens]}}` the **sample size** behind every recorded drop rate (Drop Tables + the collector): a rate from 3 corpses and one from 3,000 look the same in `drop` - check here |
 | `seenr` | the same, for the **last 4 weeks** only (ForeverDB_Collector v8's weekly tallies): a recent rate beside the all-time one |
+| `seenq` | `{"c<npc>" / "o<object>": {item: [had it, kills / opens]}}` quest items, counted only while the player was on the quest and still needed the item - over the player's own kills, empty corpses included (from 20 on; ForeverDB_Collector since 2026-12-26). `drop` / `odrop` use this rate where there is one |
+| `empty` | `{npc: [empty corpses, kills looked at]}` a corpse with nothing on it opens no loot window, so `seen`, `gold` and the recorded chances are **per corpse with loot**; multiply by 1 - empty / looked at for "per kill" (own kills while alone, from 20 on; idea: Vipery) |
+| `qclass` | `{quest: class mask}` the class a quest is probably for: its class mask (`qx[2]`) is empty but it stands under that class's heading in the quest log (`qx[11]`). A hint, never a fact: `qflag` c isn't set by it |
+| `inst` | `{instance map id: {n = name, a = {area ids}, lv = lowest level, raid = 1, x = entrances {uiMap, x, y, ...}, b = {{n = {npc ids}, e = encounter id, i = {items}}, ...} the bosses in order, r = {rares}, q = {quests}}}` every dungeon and raid (order and loot from AllTheThings, plus this database's own drops, quests and places). `ForeverDBAPI.GetInstance` puts players' run statistics beside it |
+| `hotfix` | `{{date, what changed, {"c<npc>" / "i<item>" / "q<quest>", ...}}, ...}` Blizzard's hotfixes that changed drops, spawns or herbs, entered by hand (`fixes.json`): older recordings show the time before |
 | `qflag` | `{quest: letters}` b breadcrumb, x part of an exclusive group (`qx[5]` lists the others), u unobtainable (marked never implemented in fixes.json, a `<UNUSED>` / `<NYI>` / `<TEST>` / `<TXT>` title, or no title and nothing gives it (no giver, no item - `start` or the client's own item field - and no reputation reward) - only what's certain; `qnoclient` is not used for it), n no known way to start yet (no giver, no item starts it - a data gap), e only during a game event (every giver is an event NPC), c class-only, A / H one faction's races only, p repeatable |
-| `gaps` | `{"q<quest>" / "c<npc>" / "o<object>": letters}` what the database still lacks - quests: g giver, e ender, s a giver's spot, t an ender's spot, x details (`qx`), n title; quest givers / enders, vendors, trainers: n name, s spot. Per zone in COVERAGE.md |
+| `gaps` | `{"q<quest>" / "c<npc>" / "o<object>": letters}` what the database still lacks - quests: g giver, e ender, s a giver's spot, t an ender's spot, x details (`qx`), n title; quest givers / enders, vendors, trainers: n name, s spot; `i<item>` n: an item that turns up somewhere and has no name yet. Per zone, and the wanted items, in COVERAGE.md |
 | `recipe` | `{spell: {s = skill line, l = learnable at, y / g / r = yellow / green / grey at, m = item made, re = {reagent item: count}, t = {trainer npc, ...}, i = {recipe item that teaches it, ...}}}` every profession recipe that makes an item or uses reagents (the client's SkillLineAbility + spells, the servers' trainers, recipe items' "teaches" effect); not the rank / ability spells, nor recipes for items the database has no name for |
 | `rmade` | `{item: {recipe spell, ...}}` what makes an item |
 | `gnode` | `{object: {k = "h" herb / "m" ore / "f" fishing pool, sk = skill needed (nil = not known), z = {uiMap: spawns}, i = {items it gives}}}` gathering nodes: the skill from the client's locks, fishing pools from the server databases, else (no lock) by what it gives; spots in `spw` / `spm` (servers + recordings). Left out: developer test objects, quest objects on a gathering lock (skill 0), nodes with no known spawn. A missing skill (or a stray 1 among twins that need more) is taken from the same-name nodes, marked `sks = 1` |
