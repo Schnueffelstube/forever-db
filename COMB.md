@@ -1,12 +1,12 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-26 19:08 UTC against the published database (data 8578165c4fd03cba). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-26 22:47 UTC against the published database (data 06698f7de17e8fd5). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 57411 |
-| held (waiting for 2 players) | 12910 |
-| removed (junk / fake) | 264 |
+| kept | 57913 |
+| held (waiting for 2 players) | 12972 |
+| removed (junk / fake) | 266 |
 | recordings checked | 78 |
 
 ## Senders
@@ -14,7 +14,7 @@ Checked 2026-12-26 19:08 UTC against the published database (data 8578165c4fd03c
 | sender | kept | held | removed | |
 |---|---|---|---|---|
 | relay-5dmfb49rvidg | 19 | 47 | 0 |  |
-| relay-7diiwlb7g17l | 1050 | 29 | 0 |  |
+| relay-7diiwlb7g17l | 1151 | 39 | 0 |  |
 | relay-e99rmfaltjmr | 1027 | 43 | 0 |  |
 | relay-fmh2tcimhii3 | 450 | 429 | 0 |  |
 | relay-gy0hud | 23 | 0 | 1 |  |
@@ -28,16 +28,16 @@ Checked 2026-12-26 19:08 UTC against the published database (data 8578165c4fd03c
 | u291dfdc68f12 | 998 | 34 | 0 |  |
 | u3f88c0b30b7f | 262 | 4 | 0 |  |
 | u4d75d9779c1b | 4378 | 107 | 1 |  |
-| u4f815cc1a4b6 | 2158 | 78 | 2 |  |
-| u526e7d695fad | 4381 | 121 | 35 |  |
+| u4f815cc1a4b6 | 2186 | 78 | 2 |  |
+| u526e7d695fad | 4496 | 128 | 37 |  |
 | u61d6b1f8015a | 1129 | 28 | 0 |  |
-| u673856c8f840 | 2824 | 94 | 66 |  |
+| u673856c8f840 | 2927 | 98 | 66 |  |
 | u6dc422ef42ba | 873 | 22 | 0 |  |
 | u6f984c61879d | 1643 | 66 | 1 |  |
-| u84d7aaace3be | 5264 | 143 | 79 |  |
+| u84d7aaace3be | 5364 | 146 | 79 |  |
 | u8c967cb1ffe0 | 1003 | 1764 | 0 |  |
 | u93a104862cce | 3032 | 0 | 76 |  |
-| u9d49447a6009 | 4545 | 2802 | 1 |  |
+| u9d49447a6009 | 4577 | 2831 | 1 |  |
 | ua33bbe570418 | 2534 | 57 | 0 |  |
 | uaa16cc386245 | 105 | 11 | 0 |  |
 | uae51eaa1f37e | 582 | 841 | 0 |  |
@@ -46,15 +46,17 @@ Checked 2026-12-26 19:08 UTC against the published database (data 8578165c4fd03c
 | ud6ffba990f0b | 2468 | 1688 | 0 |  |
 | udee98454002d | 1276 | 32 | 0 |  |
 | ue5e94c147cc3 | 1610 | 78 | 0 |  |
-| uf32e8563464f | 4356 | 3914 | 1 |  |
+| uf32e8563464f | 4379 | 3923 | 1 |  |
 | uf501b02fd5d1 | 0 | 4 | 0 |  |
 | ufd99585026ee | 174 | 4 | 0 |  |
 
-## Removed (264)
+## Removed (266)
 
 - `u4d75d9779c1b` obj 1735 - bad or test name '|cffffffff141,131 / 141,200  ( 100% )|r\n\n'
 - `u4f815cc1a4b6` obj 176215 - bad or test name '|cFFfff468Soy|r |cFF1e66d3[58]|r'
 - `u4f815cc1a4b6` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
+- `u526e7d695fad` dg 90 - 4 entries that aren't room names / landmarks / counts
+- `u526e7d695fad` drun 1798312699-90 - impossible run: qc = -3600
 - `u526e7d695fad` resp c1054 - impossible respawn {'hi': 36, 'lo': 265, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c121 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c122 - impossible respawn {'lo': 62, 'n': 0, 's': 0}
@@ -317,7 +319,7 @@ Checked 2026-12-26 19:08 UTC against the published database (data 8578165c4fd03c
 - `uf32e8563464f` drun 1797963441-90 - impossible run: qc = -2700
 - `relay-gy0hud` osummon o164778 - impossible value
 
-## Held (12910)
+## Held (12972)
 
 - `relay-5dmfb49rvidg` item 17404 - name 'Bière mélangée', the database says 'Blended Bean Brew'
 - `relay-5dmfb49rvidg` item 17407 - name 'Tourte à la viande maison de Graccu', the database says "Graccu's Homemade Meat Pie"
@@ -379,16 +381,26 @@ Checked 2026-12-26 19:08 UTC against the published database (data 8578165c4fd03c
 - `relay-7diiwlb7g17l` item 15517 - name 'Spiked Chain Wristbands of Magic', the database says 'Spiked Chain Wristbands'
 - `relay-7diiwlb7g17l` item 15519 - name 'Spiked Chain Cloak of the Wolf', the database says 'Spiked Chain Cloak'
 - `relay-7diiwlb7g17l` item 15526 - name "Sentry's Cape of Spirit", the database says "Sentry's Cape"
-- `relay-7diiwlb7g17l` item 2072 - name 'Dwarven Magestaff of Strength', the database says 'Dwarven Magestaff'
+- `relay-7diiwlb7g17l` item 15912 - name "Buccaneer's Orb of Strength", the database says "Buccaneer's Orb"
+- `relay-7diiwlb7g17l` item 2072 - name 'Dwarven Magestaff of the Sorcerer', the database says 'Dwarven Magestaff'
 - `relay-7diiwlb7g17l` item 3740 - name 'Decapitating Sword of Stamina', the database says 'Decapitating Sword'
 - `relay-7diiwlb7g17l` item 4571 - name 'War Knife of Agility', the database says 'War Knife'
 - `relay-7diiwlb7g17l` item 6552 - name "Bard's Tunic of the Monkey", the database says "Bard's Tunic"
 - `relay-7diiwlb7g17l` item 6557 - name "Bard's Boots of Arcane Wrath", the database says "Bard's Boots"
 - `relay-7diiwlb7g17l` item 6570 - name 'Shimmering Sash of Spirit', the database says 'Shimmering Sash'
+- `relay-7diiwlb7g17l` item 6584 - name 'Scouting Tunic of Healing', the database says 'Scouting Tunic'
+- `relay-7diiwlb7g17l` item 6593 - name 'Battleforge Cloak of the Wolf', the database says 'Battleforge Cloak'
 - `relay-7diiwlb7g17l` item 6596 - name 'Battleforge Legguards of Holy Wrath', the database says 'Battleforge Legguards'
+- `relay-7diiwlb7g17l` item 6613 - name "Sage's Bracers of the Physician", the database says "Sage's Bracers"
+- `relay-7diiwlb7g17l` item 7367 - name "Elder's Mantle of the Whale", the database says "Elder's Mantle"
+- `relay-7diiwlb7g17l` item 7413 - name 'Infiltrator Cap of the Bandit', the database says 'Infiltrator Cap'
+- `relay-7diiwlb7g17l` item 7517 - name 'Gossamer Tunic of the Whale', the database says 'Gossamer Tunic'
+- `relay-7diiwlb7g17l` item 9461 - name 'Charged Gear of the Boar', the database says 'Charged Gear of the Elder'
 - `relay-7diiwlb7g17l` item 9773 - name 'Greenweave Robe of the Elder', the database says 'Greenweave Robe'
 - `relay-7diiwlb7g17l` item 9782 - name 'Bandit Jerkin of Healing', the database says 'Bandit Jerkin'
+- `relay-7diiwlb7g17l` item 9803 - name 'Superior Bracers of the Bandit', the database says 'Superior Bracers'
 - `relay-7diiwlb7g17l` item 9805 - name 'Superior Cloak of Fire Protection', the database says 'Superior Cloak'
+- `relay-7diiwlb7g17l` item 9811 - name 'Fortified Bracers of the Boar', the database says 'Fortified Bracers'
 - `relay-7diiwlb7g17l` item 9815 - name 'Fortified Leggings of Strength', the database says 'Fortified Leggings'
 - `relay-7diiwlb7g17l` item 9816 - name 'Fortified Shield of Stamina', the database says 'Fortified Shield'
 - `relay-7diiwlb7g17l` npc 1860 - name 'Mezzgorg', the database says 'Sartaz'
@@ -609,14 +621,4 @@ Checked 2026-12-26 19:08 UTC against the published database (data 8578165c4fd03c
 - `relay-fmh2tcimhii3` item 5239 - name 'Schwarzknochenzauberstab', the database says 'Blackbone Wand'
 - `relay-fmh2tcimhii3` item 5242 - name 'Glutstecken', the database says 'Cinder Wand'
 - `relay-fmh2tcimhii3` item 5482 - name 'Rezept: Kaldorei-Spinnenkebab', the database says 'Recipe: Kaldorei Spider Kabob'
-- `relay-fmh2tcimhii3` item 5516 - name 'Dreschadonfangzahn', the database says 'Threshadon Fang'
-- `relay-fmh2tcimhii3` item 5571 - name 'Kleiner schwarzer Beutel', the database says 'Small Black Pouch'
-- `relay-fmh2tcimhii3` item 5589 - name 'Moosbedeckte Stulpen', the database says 'Moss-covered Gauntlets'
-- `relay-fmh2tcimhii3` item 5601 - name 'Ausgebrüteter Eierbeutel', the database says 'Hatched Egg Sac'
-- `relay-fmh2tcimhii3` item 5741 - name 'Steinbruchstück', the database says 'Rock Chip'
-- `relay-fmh2tcimhii3` item 5772 - name 'Muster: Rote Wolltasche', the database says 'Pattern: Red Woolen Bag'
-- `relay-fmh2tcimhii3` item 6260 - name 'Blauer Farbstoff', the database says 'Blue Dye'
-- `relay-fmh2tcimhii3` item 6268 - name 'Pioniertunika der Magie', the database says 'Pioneer Tunic'
-- `relay-fmh2tcimhii3` item 6272 - name 'Muster: Blaue Leinenrobe', the database says 'Pattern: Blue Linen Robe'
-- `relay-fmh2tcimhii3` item 6318 - name 'Odos Leystab', the database says "Odo's Ley Staff"
-- ... and 12610 more (comb.json has them all)
+- ... and 12672 more (comb.json has them all)
