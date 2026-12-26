@@ -817,6 +817,7 @@ function render() {
   $("#sPath").textContent = s.wowOk ? s.settings.wowPath : "Not found - choose it";
   $("#sCollector").textContent = s.collectorInstalled ? "Installed (ForeverDB_Collector)" : "Not found - it comes with the ForeverDB addon";
   $("#sEvery").value = String(s.settings.everyMinutes); $("#sClear").checked = !!s.settings.clearAfterSend;
+  if (s.platform === "linux") $("#sStartName").textContent = "Start with the computer";
   $("#sStart").checked = !!s.settings.startWithWindows; $("#sTray").checked = !!s.settings.closeToTray;
   const a = s.addon || { installed: {} };
   const av = a.installed && a.installed.ForeverDB;

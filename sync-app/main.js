@@ -12,6 +12,7 @@ const addon = require("./lib/addon");
 const devrepos = require("./lib/devrepos");
 const bugs = require("./lib/bugs");
 const presence = require("./lib/presence");
+const linux = require("./lib/linux");
 const testing = require("./lib/testing");
 const routes = require("./lib/routes");
 const { spawn } = require("child_process");
@@ -91,7 +92,7 @@ function publicState() {
   if (wowOk) batches = col.readBatches(settings.wowPath).filter((b) => !b.error).map(({ block, ...rest }) => rest);
   const sentKey = new Set(history.filter((h) => h.ok).map((h) => h.id + "/" + h.epoch + "/" + h.saved));
   return {
-    version: app.getVersion(), settings: Object.assign({}, settings, { install: undefined }), labels: col.LABELS,
+    version: app.getVersion(), platform: process.platform, settings: Object.assign({}, settings, { install: undefined }), labels: col.LABELS,
     wowOk, collectorInstalled: wowOk && col.collectorInstalled(settings.wowPath),
     batches: batches.map((b) => Object.assign(b, { sent: sentKey.has(b.id + "/" + b.epoch + "/" + b.saved) })),
     history: history.slice(-200).reverse(), bugs: bugPublic(), owner: ownerPublic(), testing: testingSummary(), status, dev: { busy: devState.busy, message: devState.message }, update: Object.assign({}, update, { file: undefined }), addon: addonState, serverReady: !!status.server, downloads: DOWNLOADS,
@@ -273,8 +274,21 @@ async function watchVersion() {
   await checkUpdate(false);
   if (update.state === "none" || update.state === "error") { update = { state: "idle" }; push(); }   // not built yet: keep looking quietly
 }
+// (what the running AppImage put in its own environment must not reach the new one)
+const cleanEnv = () => { const e = Object.assign({}, process.env); for (const k of ["APPIMAGE", "APPDIR", "ARGV0", "OWD"]) delete e[k]; return e; };
 function installUpdate() {
   if (update.state !== "ready" || !update.file || !fs.existsSync(update.file)) return false;
+  if (process.platform === "linux") {
+    // the new AppImage takes this one's place and is started
+    try {
+      const exe = linux.replaceAppImage(process.env.APPIMAGE, update.file);
+      spawn(exe, [], { detached: true, stdio: "ignore", env: cleanEnv() }).unref();
+    } catch (e) { update = { state: "error", error: String(e.message || e) }; push(); return false; }
+    quitting = true;
+    app.releaseSingleInstanceLock();
+    app.quit();
+    return true;
+  }
   // the installer replaces the app and starts it again
   spawn(update.file, ["/S", "--force-run"], { detached: true, stdio: "ignore" }).unref();
   quitting = true;
@@ -297,7 +311,8 @@ function schedule() {
       });
     } catch (e) { watcher = null; }
   }
-  if (app.isPackaged) app.setLoginItemSettings({ openAtLogin: !!settings.startWithWindows, args: ["--hidden"] });
+  if (app.isPackaged && process.platform === "linux") linux.autostart(!!settings.startWithWindows, process.env.APPIMAGE || process.execPath);
+  else if (app.isPackaged) app.setLoginItemSettings({ openAtLogin: !!settings.startWithWindows, args: ["--hidden"] });
 }
 
 function createWindow(hidden) {
@@ -376,7 +391,7 @@ ipcMain.handle("pick-folder", async () => {
   if (r.canceled || !r.filePaths[0]) return { ok: false };
   let p = r.filePaths[0];
   if (!col.isWowPath(p) && col.isWowPath(path.join(p, "_forever_"))) p = path.join(p, "_forever_");
-  if (!col.isWowPath(p)) return { ok: false, error: "That folder has no WTF and Interface folders - pick the _forever_ folder inside World of Warcraft." };
+  if (!col.isWowPath(p)) return { ok: false, error: "That folder has no WTF and Interface folders - pick the _forever_ folder inside World of Warcraft." + (process.platform === "linux" ? " With Wine, Lutris or Bottles it is inside the prefix, under drive_c." : "") };
   settings.wowPath = p; writeJson("settings.json", settings); schedule();
   return { ok: true, state: publicState() };
 });

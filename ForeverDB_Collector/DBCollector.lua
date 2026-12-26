@@ -1759,7 +1759,7 @@ local function showHelp(which)
     text = "Thank you for helping build ForeverDB!\n\nThere are two ways to help:\n\n"
       .. "|cff4fd1c51. In game|r - nothing else to do, just play. What you find is passed to other ForeverDB players in "
       .. "your guild and group, and reaches the database through anyone who uses the sync app.\n\n"
-      .. "|cff4fd1c52. ForeverDB Sync|r (Windows app) - sends what you find straight to the database and shows how much "
+      .. "|cff4fd1c52. ForeverDB Sync|r (app for Windows and Linux) - sends what you find straight to the database and shows how much "
       .. "you've added. Get it from GitHub or the ForeverDB page on CurseForge: copy the " .. link[1] .. " link below with Ctrl+C.",
     button1 = "Done", button2 = C.LINKS[which % #C.LINKS + 1][1] .. " link",
     accept = function() closeWindow(); say("thank you for helping! /dbc help shows the ways to help and the links again.") end,

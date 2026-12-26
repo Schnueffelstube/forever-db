@@ -25,12 +25,15 @@ version and its licence is in `LICENSE-DATA.txt` (shipped in the addon) and in e
 Other players' recordings never go straight into a release. A checkup (`tools/comb.py`) reads every new upload and:
 
 - refuses anything that isn't a ForeverDB_Collector block, from an upload of the wrong shape or size;
+- **uses only recordings made on a WoW Forever client** (game version 1.60 and up, written into every upload by the collector). A
+  recording from any other version of the game, or without a version, is left out;
 - removes impossible values (ids, levels, prices, counts, drop rates, coordinates out of range), items that were
   never in the game;
 - **holds anything unusual until a second, different player uploads it too**: an item far above the creature's level, a
   price far from the item's own, a creature's level or rank far from the known one, an NPC far from every known spot, a
   respawn or flight time that doesn't fit. A copy that another player carried never confirms anything. What is plausible -
-  an ordinary new drop, a new vendor, quest giver or spot - is taken from one player, with how often it was seen beside it;
+  an ordinary new drop, a new vendor, quest giver or spot - is taken from one player on a Forever client, with how often it was
+  seen beside it;
 - takes another name for something the database knows only from the maintainer's own accounts; other players' names only
   fill a name the sources don't have, and only from clients in English;
 - blocks senders whose uploads are mostly junk (what they sent confirms nothing either).
@@ -48,6 +51,8 @@ What it kept, held and removed is in `COMB.md` with every build. A build only us
   spot or details, and the NPCs / objects without a name or spot - what the collector should look for next. Quests
   that were never in the game (marked never implemented, `<UNUSED>` / `<NYI>` / `<TEST>` / `<TXT>` titles, no title and nothing gives it)
   are left out.
+- **What changed** (`CHANGES.md`, short in the release notes): every table compared with the last release - rows added, removed and
+  changed, with examples - and Blizzard's hotfixes that make older recordings out of date.
 - **Release notes** name every source version and the data's hash. A build whose data didn't change isn't published.
 - Every upload to CurseForge is tagged for WoW Forever 1.60.1 only.
 
@@ -77,6 +82,15 @@ of the whole pipeline took four such rounds.
 
 - In game: `/bug` (ForeverDB_Collector) - it sends the report with the game version, zone and Lua errors, and you can
   follow the answer in ForeverDB Sync.
-- On GitHub: open an issue at https://github.com/foreverfraddons/forever-db/issues.
+  For a wrong drop, spawn, price or quest press **Wrong data** there (or `/bug data npc 5288`): the entry, what ForeverDB says and
+  where it comes from are filled in. A report is a lead: it is checked in game or against a second player before anything changes.
+- On GitHub: open an issue at https://github.com/foreverfraddons/forever-db/issues (there is a form for wrong data).
+
+## How drop rates are counted
+
+- A corpse with nothing on it opens no loot window, so recorded rates (`seen`, `gold`, `drop`) are per corpse **with** loot. Since
+  2026-12-26 the collector also counts the empty ones of your own kills (`empty`), so an addon can show either.
+- A quest item only drops for a player who needs it. Since 2026-12-26 its rate is counted over the player's own kills while the
+  quest needed it (`seenq`), empty corpses included, and replaces the older estimate from 20 kills on.
 
 ForeverDB is not affiliated with foreverdb.net or with Blizzard Entertainment.

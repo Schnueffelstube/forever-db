@@ -68,9 +68,51 @@ const rel = (v, extra) => Object.assign({ tag_name: "sync-app-v" + v, assets: [{
   browser_download_url: up.ASSET_PREFIX + v + `/ForeverDB-Sync-Setup-${v}.exe`, digest: "sha256:" + "a".repeat(64) }] }, extra);
 const list = [{ tag_name: "latest", assets: [{ name: "forever.json.gz" }] }, rel("1.0.0"), rel("1.2.0"), rel("1.10.0"), rel("2.0.0", { prerelease: true }),
   { tag_name: "sync-app-v9.9.9", assets: [{ name: "ForeverDB-Sync-Setup-9.9.9.exe", browser_download_url: "https://example.com/evil.exe" }] }];
-check("updater: newest real release wins (1.10.0 over 1.2.0), others ignored", up.pick(list, "1.0.1").version === "1.10.0" && up.pick(list, "1.0.1").sha256.length === 64);
+check("updater: newest real release wins (1.10.0 over 1.2.0), others ignored", up.pick(list, "1.0.1", "win32").version === "1.10.0" && up.pick(list, "1.0.1", "win32").sha256.length === 64);
 check("updater: has the 30-second version check", typeof up.latestVersion === "function");
-check("updater: nothing when already newest", up.pick(list, "1.10.0") === null && up.newer("1.0.1", "1.0.0") && !up.newer("1.0.0", "1.0.0"));
+check("updater: nothing when already newest", up.pick(list, "1.10.0", "win32") === null && up.newer("1.0.1", "1.0.0") && !up.newer("1.0.0", "1.0.0"));
+
+// Linux (1.0.38)
+{
+  const lx = require("../lib/linux");
+  const both = [Object.assign(rel("1.2.0"), {}), rel("1.3.0")];
+  both[0].assets.push({ name: "ForeverDB-Sync-1.2.0.AppImage", browser_download_url: up.ASSET_PREFIX + "1.2.0/ForeverDB-Sync-1.2.0.AppImage" });
+  check("updater: Linux takes the newest release that has an AppImage, Windows the installer", up.pick(both, "1.0.0", "linux").name === "ForeverDB-Sync-1.2.0.AppImage"
+    && up.pick(both, "1.0.0", "win32").name === "ForeverDB-Sync-Setup-1.3.0.exe" && up.pick(both, "1.2.0", "linux") === null);
+  check("the game's own .exe counts, WowUp and others don't", ["Wow.exe", "WowForever.exe", "C:\\x\\Wow-64.exe", "/home/a/World of Warcraft/_forever_/WowClassic.exe"].every(lx.isGame)
+    && !["WowUp.exe", "wowup-cf.exe", "notwow.exe", "wow.txt", "", undefined, "World of Warcraft Launcher.exe"].some(lx.isGame));
+}
+if (process.platform !== "win32") {
+  const lx = require("../lib/linux"), pr = require("../lib/presence");
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), "fdb-lx-"));
+  const game = path.join(home, "Games/battlenet/drive_c/Program Files (x86)/World of Warcraft/_forever_");
+  for (const d of ["WTF", "Interface"]) fs.mkdirSync(path.join(game, d), { recursive: true });
+  fs.mkdirSync(path.join(home, ".steam/steam/steamapps/compatdata/123/pfx"), { recursive: true });
+  fs.mkdirSync(path.join(home, ".local/share/bottles/bottles/WoW"), { recursive: true });
+  const paths = lx.guessWowPaths(home);
+  check("Linux: the game is found in a Lutris prefix; Wine, Bottles and Steam prefixes are looked in", paths.find(col.isWowPath) === game
+    && paths.some((p) => p.includes(".wine/drive_c")) && paths.some((p) => p.includes("compatdata/123/pfx/drive_c")) && paths.some((p) => p.includes("bottles/WoW/drive_c")));
+  const proc = path.join(home, "proc");
+  const p = (id, cmd) => { fs.mkdirSync(path.join(proc, id), { recursive: true }); fs.writeFileSync(path.join(proc, id, "cmdline"), cmd); };
+  p("1", "/sbin/init\0"); p("20", "C:\\Games\\WowUp.exe\0");
+  const before = lx.gameRunning(proc);
+  p("30", "Z:\\Games\\_forever_\\WowForever.exe\0-launch\0"); fs.mkdirSync(path.join(proc, "31"));
+  check("Linux: the running game is seen by its command line", before === false && lx.gameRunning(proc) === true && lx.gameRunning(path.join(home, "none")) === false);
+  const env = {}, exe = path.join(home, 'My "apps"/100%/Sync.AppImage');
+  lx.autostart(true, exe, home, env);
+  const entry = fs.readFileSync(lx.autostartFile(home, env), "utf8");
+  check("Linux: start with the computer writes an autostart entry (hidden, quoted), off takes it away", entry.includes('Exec="' + home + '/My \\\\"apps\\\\"/100%%/Sync.AppImage" --hidden')
+    && lx.autostart(false, exe, home, env) === false && !fs.existsSync(lx.autostartFile(home, env)));
+  const cur = path.join(home, "Sync.AppImage"), dl = path.join(home, "new.bin");
+  fs.writeFileSync(cur, "old"); fs.writeFileSync(dl, "new");
+  lx.replaceAppImage(cur, dl);
+  let refused = "";
+  try { lx.replaceAppImage("", dl); } catch (e) { refused = e.message; }
+  check("Linux: the update takes the old AppImage's place, can be run, nothing left behind", fs.readFileSync(cur, "utf8") === "new" && (process.platform === "win32" || (fs.statSync(cur).mode & 0o111))
+    && !fs.existsSync(cur + ".new") && /download the new AppImage/.test(refused));
+  check("presence still answers", typeof pr.gameRunning().then === "function");
+  fs.rmSync(home, { recursive: true, force: true });
+}
 
 // addon updater: installs a published version's folders from the repo (here: served from this checkout)
 const addon = require("../lib/addon");

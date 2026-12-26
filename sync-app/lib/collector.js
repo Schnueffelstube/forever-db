@@ -17,6 +17,7 @@ const deep = (t, k) => Object.values(t && typeof t === "object" ? t : {}).reduce
 const count = (t, v) => (t === "ah" ? deep(v, "scans") + deep(v, "days") : t === "ahsold" ? deep(v) : size(v));
 
 function guessWowPaths() {
+  if (process.platform === "linux") return require("./linux").guessWowPaths();
   const out = [];
   for (const d of ["C", "D", "E", "F", "G"]) {
     for (const p of ["Program Files (x86)\\World of Warcraft", "Program Files\\World of Warcraft", "World of Warcraft", "Blizzard\\World of Warcraft", "Games\\World of Warcraft"]) {

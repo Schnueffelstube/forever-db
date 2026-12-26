@@ -20,13 +20,15 @@ function newer(a, b) {            // is a newer than b
   for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i];
   return false;
 }
-// the newest installer in a releases list that is newer than `current`
-function pick(releases, current) {
+// the newest installer (Windows) / AppImage (Linux) in a releases list that is newer than `current`
+const ASSET = { win32: /^ForeverDB-Sync-Setup-[\d.]+\.exe$/, linux: /^ForeverDB-Sync-[\d.]+\.AppImage$/ };
+function pick(releases, current, platform = process.platform) {
+  const wanted = ASSET[platform] || ASSET.win32;
   let best = null;
   for (const r of Array.isArray(releases) ? releases : []) {
     const m = /^sync-app-v(\d+\.\d+\.\d+)$/.exec(r && r.tag_name);
     if (!m || r.draft || r.prerelease || !newer(m[1], current)) continue;
-    const asset = (r.assets || []).find((a) => /^ForeverDB-Sync-Setup-[\d.]+\.exe$/.test(a.name)
+    const asset = (r.assets || []).find((a) => wanted.test(a.name)
       && String(a.browser_download_url).startsWith(ASSET_PREFIX + m[1] + "/"));
     if (!asset) continue;
     if (!best || newer(m[1], best.version)) {

@@ -598,7 +598,7 @@ def main():
     fb["vend"] = dict(fb.get("vend") or {}, **{"2512": [1000, 1001], "2516": [1000]})
     fb["iprice"] = {"2512": [10, 0], "2516": [10, 0], "99999": [5, 1]}
     check("newest client: item rows (ItemSparse + Item), prices, details, quests it knows, its creatures",
-          sp["item"]["279981"][:8] == ["Basic Campfire Kit", 1, 0, 4, 0, 8, None, 7808148] and sp["iprice"]["279981"] == [5000, 0]
+          sp["item"]["279981"][:8] == ["Basic Campfire Kit", 1, 0, 4, 0, 8, None, 7808148] and sp["iprice"]["279981"] == [5000, 0, 1]
           and sp["qclient"] == {"1": 1, "50": 1} and sp["npc"]["7380"] == ["Siamese", None, None, None, 0] and "279981" in sp["iinfo"])
     fb["qclient"] = sp["qclient"]
     fb["quest"] = dict(fb.get("quest") or {}, **{"60": ["Old Classic Quest", 10, 5], "61": ["Forever Repeatable", 10, 5],
@@ -1325,6 +1325,18 @@ def suggestion_checks_2(tmp, check):
         check("one file per table, and what every column is", json.loads(z.read("tables/npc.json")) == new["npc"] and json.loads(z.read("tables/loc/deDE.json"))["npc"]["1"] == "Ä"
               and "tables/meta.json" not in z.namelist() and cols["npc"]["columns"][2] == "lowest level" and cols["npc"]["about"] and cols["npc"]["key"] == "npc id" and cols["zzz"] == {"rows": 1, "row": "number"})
     check("one file per table: positions without a name are noticed", T.wrong({"npc": {"1": [1] * 6}, "qg": {"1": [1] * 9}, "gold": {"1": [1] * 4}}) == ["npc: 6 positions, 5 named"])
+    # what players recorded, for QuestieDB's maintainers
+    import questiedb_export as Q
+    qdb = {"npc": {"6": ["Kobold Vermin"], "7": ["Miner"]}, "obj": {"9": ["Crate"]}, "quest": {"60": ["Candles", 5]}, "item": {"900": ["Candle"]}}
+    r1 = {"npc": {"6": ["Kobold Vermin", 1, 2, 0], "7": ["Bergmann", 5, 5, 0]}, "sp": {"c:6": {"1429": [500, 251]}, "x": {}}, "qst": {"60": {"n": "Kerzen", "lv": 5, "g": ["c:6"]}},
+          "loot": {"c:6": {"n": 10, "i": {"900": 3, "16882": 1}}}, "lootq": {"c:6": {"900": {"n": 8, "c": 3}}}, "vend": {"7": {"900": [25, 5], "t": 9}}}
+    r2 = {"npc": {"6": ["Kobold Vermin", 2, 3, 0]}, "loot": {"c:6": {"n": 10, "i": {"900": 1}}}, "sp": {"c:6": {"1429": [500, 251, 10, 10]}}, "qst": {"60": {"g": ["c6"]}}}
+    ex = Q.export([("combed/dbc-u111111111111xaaaaaa-e1.json", "DBCollectorData", r1), ("combed/dbc-u222222222222xaaaaaa-e1.json", "DBCollectorData", r2),
+                   ("combed/dbc-u222222222222xaaaaaa-e2.json", "DBCollectorData", {"npc": {"6": ["Kobold Vermin", 2, 2, 0]}})], qdb)
+    check("export for QuestieDB: only what players met, how many players say so, no names in another language",
+          ex["npc"] == {"6": {"name": "Kobold Vermin", "level": [1, 3], "rank": 0, "players": 2, "spots": {"1429": [[50.0, 25.1], [1.0, 1.0]]}}, "7": {"level": [5, 5], "rank": 0, "players": 1}}
+          and ex["quest"] == {"60": {"level": 5, "startedBy": [["c6", 2]]}} and ex["object"] == {}
+          and ex["item"] == {"900": {"drops": [["c6", 4, 20, 2]], "questDrops": [["c6", 3, 8, 1]], "soldBy": [[7, 25, 5, 1]]}})
     spec = json.load(open(os.path.join(ROOT, "slices", "forever.json")))["tables"]
     texts = T.about(open(os.path.join(ROOT, "README.md"), encoding="utf-8").read())
     none = [t for t in spec if t not in texts and t not in T.ABOUT]

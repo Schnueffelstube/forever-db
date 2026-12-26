@@ -581,7 +581,7 @@ local function finishMessage(r)
   if isSink() then
     text = text .. "ForeverDB Sync sends it after the game saves - type |cffffffff/reload|r (or log out) and it goes out in a few seconds."
   else
-    text = text .. "It goes out with |cffffffffForeverDB Sync|r (the free Windows app). It isn't running on this PC yet, so the report "
+    text = text .. "It goes out with |cffffffffForeverDB Sync|r (the free app for Windows and Linux). It isn't running on this PC yet, so the report "
       .. "waits here until it is. Get it from GitHub (link below, Ctrl+C to copy), then /reload once."
   end
   return text
@@ -898,7 +898,7 @@ local function build()
   end
   f.homeSend = sendBtn(home)
   f.homeSend:SetPoint("TOP", f.homeNote, "BOTTOM", 0, -12)
-  local hint2 = label(home, "Your reports, their status and the developer's answers come through ForeverDB Sync (the free Windows app) after a /reload. "
+  local hint2 = label(home, "Your reports, their status and the developer's answers come through ForeverDB Sync (the free app for Windows and Linux) after a /reload. "
     .. "You can answer the developer and say thanks here or in the app.", "GameFontDisableSmall")
   hint2:SetPoint("BOTTOM", 0, 60)
   hint2:SetWidth(480)
@@ -1133,7 +1133,7 @@ function B:Answer()
   if not o then win.vMsg:SetText("|cffff6060" .. err .. "|r") return end
   win.answerBox:SetText(""); view.shots = {}
   win.vMsg:SetText(oldApp() and ("Saved. " .. OLD_APP) or isSink() and "Saved - it goes to the developer after |cffffffff/reload|r (or logout)."
-    or "Saved - it goes to the developer with ForeverDB Sync (the free Windows app) once it runs on this PC.")
+    or "Saved - it goes to the developer with ForeverDB Sync (the free app for Windows and Linux) once it runs on this PC.")
   win.vReload:Show()
   drawView()
 end
@@ -1331,7 +1331,7 @@ local function status()
       or w == "retry" and ("not sent yet (" .. safe(retryWhy(r)) .. ") - tried again at every sync") or SAY[w], safe(r.title or "?"), r.id))
   end
   for i = 1, min(5, #d.done) do local r = d.done[i]; say(("arrived: \"%s\" - ticket #%s"):format(safe(r.title or "?"), tostring(r.ticket))) end
-  if #d.reports > 0 and not isSink() then say("ForeverDB Sync (Windows app) sends waiting reports: https://github.com/foreverfraddons/forever-db/releases?q=sync-app") end
+  if #d.reports > 0 and not isSink() then say("ForeverDB Sync (app for Windows and Linux) sends waiting reports: https://github.com/foreverfraddons/forever-db/releases?q=sync-app") end
 end
 local function command(msg)
   msg = trim(msg)
