@@ -17,9 +17,9 @@ if DB then
 end
 ```
 
-Every function takes a number (or a numeric string) and returns a **copy** (change it as you like). The `Get...`
+Every function takes a number (or a numeric string; the ones about spots, heights, gaps and secrets take a key like `"c123"` / `"o45"`) and returns a **copy** (change it as you like). The `Get...`
 functions return `nil` when the database doesn't know the id; the list functions (`GetDrops`, `RecipesFor`, `...In`)
-return an empty list, and `QuestFlags` returns `{ letters = "" }`. The raw tables stay in the `ForeverDB` global;
+return an empty list for a number they don't know (`nil` for something that is no number), a name or title can be `nil` when nobody has seen it yet, and `QuestFlags` returns `{ letters = "" }`. The raw tables stay in the `ForeverDB` global;
 their layout is in the README.
 
 ## Versions

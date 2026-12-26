@@ -26,17 +26,23 @@ Other players' recordings never go straight into a release. A checkup (`tools/co
 
 - refuses anything that isn't a ForeverDB_Collector block, from an upload of the wrong shape or size;
 - removes impossible values (ids, levels, prices, counts, drop rates, coordinates out of range), items that were
-  never in the game, and copies of what the database already has;
-- **holds anything unusual until a second, different player confirms it** - one player alone can't add a new drop,
-  rename an NPC or move a quest giver; renames are taken only from the maintainer's own accounts, and other players'
-  names only fill a name the sources don't have;
-- blocks senders whose uploads are mostly junk.
+  never in the game;
+- **holds anything unusual until a second, different player uploads it too**: an item far above the creature's level, a
+  price far from the item's own, a creature's level or rank far from the known one, an NPC far from every known spot, a
+  respawn or flight time that doesn't fit. A copy that another player carried never confirms anything. What is plausible -
+  an ordinary new drop, a new vendor, quest giver or spot - is taken from one player, with how often it was seen beside it;
+- takes another name for something the database knows only from the maintainer's own accounts; other players' names only
+  fill a name the sources don't have, and only from clients in English;
+- blocks senders whose uploads are mostly junk (what they sent confirms nothing either).
 
 What it kept, held and removed is in `COMB.md` with every build. A build only uses what passed.
 
 ## Every build
 
 - **Twice a day and after each checkup that found something**, the database is rebuilt from scratch on GitHub Actions.
+- **Other projects' files are read in a job of their own** that has no key and may not write; only data goes on to the job
+  that publishes (`tools/handover.py`).
+- **A source that suddenly is empty or much smaller stops the release** or keeps its last good copy (`tools/guard.py`).
 - **Cross-check report** (`REPORT.md`): where the sources disagree (names, levels, drop rates), with examples.
 - **Missing-data report** (`COVERAGE.md`, and `gaps` in the database): per zone, the quests without a giver, ender,
   spot or details, and the NPCs / objects without a name or spot - what the collector should look for next. Quests
@@ -52,7 +58,7 @@ code before it:
 
 | Suite | What it covers |
 | --- | --- |
-| `tests/run_tests.py` (325 checks) | the importers, the merge, the build, the checkup, the slices, every hand-correction key, the derived tables (quest flags, gaps, recipes, gathering nodes, rares, treasures, recent drop rates) |
+| `tests/run_tests.py` (380+ checks) | the importers, the merge, the build, the checkup, the slices, every hand-correction key, the derived tables (quest flags, gaps, recipes, gathering nodes, rares, treasures, recent drop rates) |
 | `tests/collector_test.lua` | ForeverDB_Collector in a mock of the game: recording, the database check, sharing, receipts, auction scans, dungeon runs, the install check |
 | `tests/collector_two_test.lua` | two collectors talking to each other: sharing within a guild or group only, late logins, a full guildmate |
 | `tests/api_test.lua` | `ForeverDBAPI` on a test database, and on the real ForeverDB folder of every build before it's published |

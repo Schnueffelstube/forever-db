@@ -389,6 +389,11 @@ def load_combed(folder):
 JUNKBOXES = {16882, 16883, 16884, 16885}
 
 
+def quest_item(db, it):
+    row = (db.get("item") or {}).get(it)
+    return isinstance(row, list) and len(row) > 4 and row[4] == 12
+
+
 def picked(key, it):
     return str(key).startswith("c") and int(it) in JUNKBOXES
 
@@ -428,6 +433,8 @@ def merge_recordings(recs, others=()):
             for it, c in as_dict(e.get("i")).items():
                 if not picked(key, it):
                     a["i"][int(it)] = a["i"].get(int(it), 0) + int(c)
+                    q = a.setdefault("q", {})                # (corpses of the recordings that ever got it: quest items)
+                    q[int(it)] = q.get(int(it), 0) + int(e.get("n") or 0)
         for wk, t in as_dict(r.get("lootw")).items():             # (v8) weekly tallies: recent drop rates
             if not str(wk).isdigit():
                 continue
@@ -1575,7 +1582,11 @@ def build(base, agg):
             continue
         db["seen"][kind + str(sid)] = {it: [int(round(c)), e["n"]] for it, c in e["i"].items()}
         for it, c in e["i"].items():
-            ch = int(round(min(1.0, c / e["n"]) * 10000))
+            # a quest item only drops for somebody on the quest: players who never got one say nothing about its rate
+            n = e["n"]
+            if quest_item(db, it):
+                n = (e.get("q") or {}).get(it) or n
+            ch = int(round(min(1.0, c / n) * 10000))
             lst = db[f].setdefault(it, [])
             cur = next((p for p in lst if p[0] == sid), None)
             if cur is None:

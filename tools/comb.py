@@ -27,6 +27,7 @@ CONFIRM = 2            # different senders that must report an unusual entry bef
 JUNK_MIN = 10          # removed entries before a sender can be blocked whole ...
 JUNK_SHARE = 0.3       # ... when they're at least this share of what it sent
 MAX_ID = 9999999
+FOREIGN = re.compile(r"[\u0370-\u1fff\u2e80-\ud7ff\uf900-\uffef]")
 MAX_LEVEL = 63
 MAX_KILLS = 50000      # corpses in one recording
 LOOTW_WEEKS = 5        # (v8) weekly loot tallies kept (the collector keeps 5)
@@ -967,7 +968,8 @@ class Comb:
             self.note("removed", s, t, k, "bad or test name %s" % shown(name), st)
             return False
         row = self.dbrow(t, k)
-        if self.foreign and not (isinstance(row, list) and row and row[0] == name):
+        # (letters no English name has - Cyrillic, Korean, Chinese - say the same as the client's language, sent since 2026-12-26)
+        if (self.foreign and not (isinstance(row, list) and row and row[0] == name)) or (FOREIGN.search(name) and not self.trusted(s)):
             self.note("held", s, t, k, "a name from a client in another language", st)
             return False
         if isinstance(row, list) and row and row[0] and row[0] not in ("Unknown", "UNKNOWN") and row[0] != name:

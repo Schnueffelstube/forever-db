@@ -1100,6 +1100,11 @@ def audit_2612(tmp, check):
           B.coinless(three) == {1} and gx[3]["n"] == 2 and gx[3]["c"] == 40 and gx[1]["n"] == 3)
     pick = B.merge_recordings([("rec-a", "CommandCenterCollect", {"loot": {"c:5": {"n": 2, "i": {"16884": 1, "7": 1}}, "o:5": {"n": 1, "i": {"16884": 1}}}})])["loot"]
     check("audit D3: junkboxes are no kill loot (a chest may have one)", pick["c:5"]["i"] == {7: 1} and pick["o:5"]["i"] == {16884: 1})
+    qi = [("rec-a", "CommandCenterCollect", {"loot": {"c:5": {"n": 20, "i": {"7": 20}}}}), ("dbc-u111111111111xaaaaaa-e1", "DBCollectorData", {"loot": {"c:5": {"n": 4, "i": {"7": 1, "8": 2}}}})]
+    agg = B.merge_recordings(qi)
+    dbq = {"npc": {5: ["Boar", None, 5, 6, 0]}, "obj": {}, "quest": {}, "item": {7: ["Meat", 1, 0, 5, 7], 8: ["Boar Heart", 1, 0, 1, 12]}, "drop": {8: [[5, 3500]]}}
+    dbq = B.build(dict({t: {} for t in ("odrop", "idrop", "qg", "qe", "vend", "rew", "spw", "spm", "start", "world", "loc", "src", "qtext")}, **dbq), agg)
+    check("audit Ivy 1: a quest item's rate counts only the corpses of players who ever got one", dbq["drop"][8] == [[5, 5000]] and dbq["drop"][7] == [[5, 8750]] and dbq["seen"]["c5"][8] == [2, 24])
     dk = {}
     B.dungeon_tables(dk, [("a", "DBCollectorData", {"id": "a", "kxp": {"9": {"20:1": {"n": 2, "s": 200}}}}), ("b", "DBCollectorData", {"id": "b", "kxp": {"9": {"20:1": {"n": 2, "s": 400}}}})])
     check("audit D4: a kill worth twice the same creature's at the same level was a rested one", dk["kxp"] == {9: {20: 100}})
