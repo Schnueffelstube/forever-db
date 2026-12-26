@@ -620,6 +620,22 @@ do
   fire("MAIL_INBOX_UPDATE"); local first = sales()
   advance(700); fire("MAIL_INBOX_UPDATE")
   check("audit D7: equal sales each count, once", first == 5 and sales() == 5)
+  -- many inboxes of equal sales sent at different times, each opened again and again
+  local wrong = 0
+  for box = 1, 60 do
+    d.ahsold, d.ahseen = {}, {}
+    local n, left = 3 + box % 9, {}
+    for i = 1, n do left[i] = 29.9 - (i - 1) * (((box * 7) % 11) * 100 + 60) / 86400 end       -- (the inbox: newest first)
+    GetInboxNumItems = function() return n end
+    GetInboxHeaderInfo = function(i) return nil, nil, "Auction House", "x", 0, 0, left[i] end
+    for _ = 1, 8 do
+      fire("MAIL_INBOX_UPDATE")
+      T = T + 137; for i = 1, n do left[i] = left[i] - 137 / 86400 end
+    end
+    if sales() ~= n then wrong = wrong + 1 end
+  end
+  check("review: equal sales are counted right however often the mail is opened (" .. wrong .. " of 60 wrong)", wrong == 0)
+  d.ahsold, d.ahseen = {}, {}
   -- a run with a logout in it
   d.drun, d.runCur = {}, nil
   INST = true; fire("PLAYER_ENTERING_WORLD"); for _ = 1, 5 do advance(60) end

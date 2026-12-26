@@ -42,6 +42,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main                      # the newest, also when this run was asked for before a checkup's commit
           persist-credentials: false
 
       - uses: actions/setup-python@v5
@@ -191,6 +192,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
 
       - uses: actions/setup-python@v5

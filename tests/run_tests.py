@@ -1098,6 +1098,10 @@ def audit_2612(tmp, check):
     gx = B.merge_extra(three, {"qst": {}})["gold"]
     check("audit D2: a recording whose coin was never readable doesn't pull the averages down; a few empty purses do count",
           B.coinless(three) == {1} and gx[3]["n"] == 2 and gx[3]["c"] == 40 and gx[1]["n"] == 3)
+    qs = lambda *q: {"qst": {str(i): {"n": "Q"} for i in q}}
+    check("review: a quest the client doesn't know needs our own recording, a trusted one or two players - never one stranger, nor his relay",
+          B.met_quests([("rec-0de876f5e912", "CommandCenterCollect", qs(1)), (U1, "DBCollectorData", qs(2, 3)), (U2, "DBCollectorData", qs(3)), ("dbc-relay-zzzzzzzz", "DBCollectorData", qs(2)),
+                        ("dbc-u999999999999xaaaaaa-e1", "DBCollectorData", qs(4))], ["u999999999999"]) == {1, 3, 4})
     pick = B.merge_recordings([("rec-a", "CommandCenterCollect", {"loot": {"c:5": {"n": 2, "i": {"16884": 1, "7": 1}}, "o:5": {"n": 1, "i": {"16884": 1}}}})])["loot"]
     check("audit D3: junkboxes are no kill loot (a chest may have one)", pick["c:5"]["i"] == {7: 1} and pick["o:5"]["i"] == {16884: 1})
     qi = [("rec-a", "CommandCenterCollect", {"loot": {"c:5": {"n": 20, "i": {"7": 20}}}}), ("dbc-u111111111111xaaaaaa-e1", "DBCollectorData", {"loot": {"c:5": {"n": 4, "i": {"7": 1, "8": 2}}}})]
@@ -1122,7 +1126,10 @@ def audit_2612(tmp, check):
           and EC.named_sales({"r": {"n:\u041b\u0451\u043d": {"d": [2, 1, 50, 25, 25, 0, 0]}, "5": {"d": [1, 1, 10, 10, 10, 1, 5]}, "n:zz": {}}}, ck.names)
           == {"r": {"5": {"d": [3, 2, 60, 10, 25, 1, 5]}, "n:zz": {}}})
     day = lambda *s: EC.day_rows([(i, who, [["5", p, p, 1, 1]]) for i, (who, p) in enumerate(s)])["5"][1]
-    check("audit B14: three scans of one player don't set the price against two others", day(("a", 120), ("x", 900000), ("x", 900000), ("x", 900000)) == 120 and day(("a", 120), ("b", 130), ("x", 1), ("x", 1), ("x", 1)) == 125)
+    check("audit B14: three scans of one player don't set the price against two others", day(("a", 120), ("b", 120), ("x", 900000), ("x", 900000), ("x", 900000)) == 120 and day(("a", 120), ("b", 130), ("x", 1), ("x", 1), ("x", 1)) == 125)
+    check("review: one stranger's scan at 1 copper isn't the day's price: the trusted one, else the usual price, else no price that day",
+          EC.day_rows([(1, "a", [["5", 1000, 1000, 1, 1]]), (2, "x", [["5", 1, 1, 1, 1]])]) == {} and EC.day_price({"a": 1000, "x": 1}, 900) == 1000
+          and EC.day_price({"a": 1000, "x": 1}, None, {"a"}) == 1000 and EC.day_price({"a": 100, "x": 120}) == 110)
     check("audit B15: realms in other letters have their own file; the old names stay",
           EC.slug("Normal|\u0410|1|Horde") != EC.slug("Normal|\u0411|1|Horde") and EC.slug("Normal||6841|Horde") == "Normal_6841_Horde" and EC.slug("?|Forever|?|Horde") == "Forever_Horde")
     old = EC.ingame({"houses": {}}, {}, {"r": {"5": {"2026-01-05": [3, 1, 30, 10, 10, 0, 0]}, "6": {"2026-12-20": [1, 1, 5, 5, 5, 0, 0]}, "n:hi": {"2026-12-20": [1, 1, 5, 5, 5, 0, 0]}}})["ahsales"]
@@ -1172,7 +1179,7 @@ def audit_2612(tmp, check):
     check("audit E3/E5: an empty import or a table that vanished stops, one level down too; 'force' lets it through",
           [g("import", o_, o_), g("import", e_, o_), g("import", js("half.json", {"npc": big["npc"], "spf": {}}), o_), g("import", e_, "none"), g("import", e_, o_, ALLOW_SHRINK="1"),
            g("build", m("n1", npc=95, taxi=90, gaps=1), m("n0", npc=100, taxi=100, gaps=900)), g("build", m("n2", npc=100, taxi=0), m("n0", npc=100, taxi=100)),
-           g("build", m("n3", npc=100), m("n4", npc=100, ahprice=32))] == [0, 1, 1, 1, 0, 0, 1, 1])
+           g("build", m("n3", npc=100), m("n4", npc=100, ahprice=32)), g("build", m("n5", npc=100, ahmid=300), m("n6", npc=100, ahmid=2000))] == [0, 1, 1, 1, 0, 0, 1, 1, 0])
     wd = os.path.join(tmp, "a2612-job"); os.makedirs(os.path.join(wd, "work", "cache")); os.makedirs(os.path.join(wd, "h"))
     for n, t in (("src-att.json", '{"a":1}'), ("evil.py", "x"), ("refs.json", json.dumps({"REF_ATT": "abc123", "REF_SPF": "x\nPATH=/tmp", "PATH": "/tmp"}))):
         open(os.path.join(wd, "h", n), "w").write(t)

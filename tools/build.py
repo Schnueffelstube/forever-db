@@ -2329,6 +2329,22 @@ def dungeon_tables(db, recs):
           % (sum(len(v) for v in runs.values()), len(dstat), len(kxp)))
 
 
+def met_quests(recs, trust=()):
+    """quests somebody really had, from what ForeverDB's collector and Command Center record of them (audit 2026-12-26): our own
+    and trusted recordings say so alone, other players two together - one could send an invented quest"""
+    from comb import sender_of
+    sure, seen = set(), {}
+    for path, var, r in recs:
+        ids = {int(q) for t in ("qst", "qsp", "qsrc", "qwork") for q in as_dict(r.get(t)) if str(q).isdigit()}
+        who_ = sender_of(path)
+        if not from_others(path, var) or (not who_.startswith("relay-") and any(who_ == t or (len(t) >= 8 and who_.startswith(t)) for t in map(str, trust or ()))):
+            sure |= ids
+        elif not who_.startswith("relay-"):
+            for q in ids:
+                seen.setdefault(q, set()).add(who_)
+    return sure | {q for q, w in seen.items() if len(w) >= 2}
+
+
 def more_tables(db, agg, recs=()):
     """tables other addons asked for (claude/forever-db-requests.md)"""
     ts = db.get("tspell") or {}
@@ -2443,8 +2459,7 @@ def more_tables(db, agg, recs=()):
     # quests the game replaced with a newer version: no quest details (qx) while a quest with the same title has
     # them, and nobody met them in game. Left out; qreplaced[old] = new.
     recorded = set((db.get("qinfo") or {}).keys()) | {q for q, e in (db.get("qtext") or {}).items() if isinstance(e, dict) and e.get("rec")}
-    # (what ForeverDB's collector and Command Center record of a quest counts just the same)
-    recorded |= {int(q) for t in ("qst", "qsp", "qsrc", "qwk") for q in (agg.get(t) or {})}
+    recorded |= met_quests(recs, (db.get("_fixes") or {}).get("combtrust"))
     titles = {}
     for q, row in (db.get("quest") or {}).items():
         if isinstance(row, list) and row and isinstance(row[0], str):

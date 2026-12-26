@@ -335,6 +335,8 @@ local function noteInvoices()
     local base, sent = tostring(sig):match("^(.*)|(%d+)#?%d*$")
     if base then known[base] = known[base] or {}; table.insert(known[base], { tonumber(sent), sig }) end
   end
+  -- (newest first, as the inbox is: otherwise one mail could take the match only another one has, and that one counted again)
+  for _, l in pairs(known) do table.sort(l, function(a, b) if a[1] ~= b[1] then return a[1] > b[1] end return a[2] > b[2] end) end
   for i = 1, n do
     local okI, kind, name, _, bid, buyout, deposit, cut, _, _, _, count = pcall(GetInboxInvoiceInfo, i)
     if okI and (kind == "seller" or kind == "buyer") and type(name) == "string" and not secret(name) and type(bid) == "number" then

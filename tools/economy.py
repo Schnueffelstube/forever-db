@@ -297,20 +297,33 @@ def named_sales(sold, names):
 
 
 # ------------------------------------------------------------------ daily history
-def day_rows(scans):
-    """scans = [(t, sender, rows)] of one house and one day -> {item: [FIELDS...]}"""
+def day_price(voices, before=None, trusted=()):
+    """the day's price out of {sender: his median}: the middle one; between two who are far apart a trusted one, else the
+    one nearer to what the item cost before, else nobody can say: None (review 2026-12-26: one scan at 1 copper)"""
+    v = sorted(voices.values())
+    if len(v) != 2 or v[1] <= OUTLIER * v[0]:
+        return statistics.median(v)
+    ours = [p for s, p in voices.items() if s in trusted]
+    if len(ours) == 1:
+        return ours[0]
+    return min(v, key=lambda p: abs(math.log(p / before))) if before else None
+
+
+def day_rows(scans, before=None, trusted=()):
+    """scans = [(t, sender, rows)] of one house and one day -> {item: [FIELDS...]}; before = {item: its last known median}"""
     per = defaultdict(list)
     for t, sender, rows in scans:
         for r in rows:
             per[r[0]].append((t, sender, r))
     out = {}
     for item, obs in per.items():
-        # the day's price = the median of what each player's scans say: one player's many scans are one voice. With only
-        # two who are far apart nobody can say who is right: the lower one (nobody buys at a made-up high price)
+        # the day's price = the median of what each player's scans say: one player's many scans are one voice
         by = defaultdict(list)
         for _, sender, r in obs:
             by[sender].append(r[2])
-        mm = statistics.median_low([statistics.median(v) for v in by.values()])
+        mm = day_price({s: statistics.median(v) for s, v in by.items()}, (before or {}).get(item), trusted)
+        if mm is None:
+            continue                    # (the raw scans are archived: a third player's scan of that day settles it)
         obs = [(t, r) for t, _, r in obs if mm / OUTLIER <= r[2] <= mm * OUTLIER] or [(t, r) for t, _, r in obs]
         rs = [r for _, r in obs]
         full = [r for r in rs if len(r) > 5]
@@ -469,6 +482,8 @@ def main():
             new_days[day_of(e["t"])].append(dict(e, type="sold", rules=rk, sender=sender, sig=sig))
             added_sales += 1
 
+    judge = comb.Comb({}, fixes)
+    trusted = {str(x.get("sender")) for ls in new_days.values() for x in ls if judge.trusted(str(x.get("sender")))}
     touched_houses, touched_rules = set(), set()
     day_lines = {}
     for d, lines in sorted(new_days.items()):
@@ -490,6 +505,7 @@ def main():
         day_lines[d] = allj
         touched_houses |= {e["house"] for e in lines if e["type"] == "scan"}
         touched_rules |= {e["rules"] for e in lines if e["type"] == "sold"}
+        trusted |= {str(e.get("sender")) for e in allj if judge.trusted(str(e.get("sender")))}
 
     # daily history of each touched house (re-made for the touched days from that day's whole archive file)
     histories = {}
@@ -498,13 +514,18 @@ def main():
         e = index["houses"].setdefault(house, {"scans": 0, "days": 0, "senders": []})
         ruleset, realm, rid, side = house.split("|")
         e.update(ruleset=ruleset, realm=realm, realmId=None if rid == "?" else int(rid) if rid.isdigit() else rid, side=side)
-        for d, allj in day_lines.items():
+        for d, allj in sorted(day_lines.items()):
             scans = [(x["t"], x["sender"], [[r.split(":")[0]] + [int(v) for v in r.split(":")[1:13]] +
                                             (r.split(":")[13:14] or []) for r in x["rows"]])
                      for x in allj if x["type"] == "scan" and x["house"] == house]
             if not scans:
                 continue
-            for item, vals in day_rows(scans).items():
+            before = {}
+            for item, byday in hist.items():
+                past = [x for x in byday if x < d]
+                if past:
+                    before[item] = byday[max(past)][1]
+            for item, vals in day_rows(scans, before, trusted).items():
                 hist.setdefault(item, {})[d] = vals
         days = sorted({d for byday in hist.values() for d in byday})
         e["days"] = len(days)
