@@ -1287,9 +1287,9 @@ def suggestion_checks_2(tmp, check):
           d["n"] == "The Deadmines" and [b["n"] for b in d["b"]] == [[644], [642, 643]] and d["b"][0]["i"] == [5, 6] and d["q"] == [166, 168] and d["r"] == [599]
           and d["x"] == [1436, 425, 717] and d["lv"] == 10 and "raid" not in d)
     # R-21 / R-22
-    idb = {"ind": {"c1": [5]}, "indx": {"c1": [9], "c2": [9], "c3": [9], "c4": [9]}, "spw": {"c2": [[0, 1, 1]], "c3": [[0, 1, 1], [36, 1, 1]]}}
+    idb = {"ind": {"c1": [5]}, "indx": {"c1": [9], "c2": [9], "c3": [9], "c4": [9], "c5": [9], "c6": [9]}, "spm": {"c5": {"1422": [1, 1]}, "c6": {"300": [1, 1]}, "c4": {}}, "umap": {"1422": ["Z", 1, 3], 300: ["D", 1, 4]}, "spw": {"c2": [[0, 1, 1]], "c3": [[0, 1, 1], [36, 1, 1]]}}
     B.inside(idb)
-    check("who is inside a dungeon: QuestieDB first, not who only stands in the open", idb["ind"] == {"c1": [5], "c3": [9], "c4": [9]} and "indx" not in idb)
+    check("who is inside a dungeon: QuestieDB first, not who only stands in the open", idb["ind"] == {"c1": [5], "c3": [9], "c4": [9], "c6": [9]} and "indx" not in idb)
     ld = {"npc": {1: ["A"]}, "seen": {"c3": {}}, "item": {10: ["Cloth", 1, 0, 1, 7, 5], 11: ["Hide", 1, 0, 1, 7, 6]},
           "drop": {5: [[1, 0], [2, 0], [2, 100], [3, 0]], 6: [[2, 0]]}, "skin": {10: [[1, 5000]], 11: [[1, 5000]]}}
     n = B.loose_drops(ld)

@@ -671,12 +671,19 @@ local function neededItems()
       else
         -- several: each objective belongs to the item it names, the longest name first ("Large Soran'ruk Fragment" isn't the
         -- "Soran'ruk Fragment"); two items of one name can't be told apart: not counted
+        local names, english = {}, not GetLocale or tostring(clean(GetLocale())):sub(1, 2) == "en"
+        for i, id in ipairs(items) do
+          local okI, name = pcall(function() return C_Item.GetItemNameByID(tonumber(id)) end)
+          name = okI and clean(name) or nil
+          local row = english and type(f.item) == "table" and f.item[tonumber(id)]
+          names[i] = type(name) == "string" and name ~= "" and name or type(row) == "table" and row[1] or nil
+          if not names[i] then open = {} break end         -- (a name the game hasn't loaded yet: this quest waits)
+        end
         for _, o in ipairs(open) do
           local text, best, bestId, twice = clean(o.text), 0, nil, false
-          for _, id in ipairs(items) do
-            local okI, name = pcall(function() return C_Item.GetItemNameByID(tonumber(id)) end)
-            name = okI and clean(name) or nil
-            if type(name) == "string" and name ~= "" and type(text) == "string" and text:find(name, 1, true) and #name >= best then
+          for i, id in ipairs(items) do
+            local name = names[i]
+            if type(text) == "string" and text:find(name, 1, true) and #name >= best then
               twice = #name == best
               best, bestId = #name, tonumber(id)
             end
@@ -715,19 +722,45 @@ local function noteQuestLoot(d, kind, sid, key, needed, got, again)
   end
 end
 -- your own kills: a corpse with nothing on it opens no loot window, so it is looked at a moment after the kill
--- killed[guid] = when; "window" = a loot window showed it; "empty" / "emptyg" = counted as empty (alone / in a group)
+-- killed[guid] = true; "empty" / "emptyg" = counted as empty (alone / in a group); "done" = its quest items are counted
+-- Loot addons can empty the window before LOOT_OPENED: what LOOT_READY showed is kept (ready) and used then. When even that is
+-- empty, looted corpses can't be seen at all: counting only the misses would be worse than nothing, so it stops for the session
 local killed, killedN = {}, 0
-local blindAt = -1              -- when a loot window opened that was empty already: a loot addon was faster, whose corpse is unknown
+local ready, blind = {}, false
+local lootFromReady
+local function gathering() return lastSpell ~= nil and GetTime() - lastSpellAt < 4 end      -- a skinning / mining window, not a kill's
 local function lootReady()
   local ok, n = pcall(GetNumLootItems)
-  for slot = 1, ok and tonumber(clean(n)) or 0 do
+  n = ok and tonumber(clean(n)) or 0
+  if n > 0 then lootFromReady() end
+  if gathering() then return end
+  for slot = 1, n do
+    local link = GetLootSlotLink and clean(GetLootSlotLink(slot))
+    local id = type(link) == "string" and tonumber(link:match("item:(%d+)")) or nil
     local src = GetLootSourceInfo and { pcall(GetLootSourceInfo, slot) } or { false }
     for k = 2, src[1] and #src or 0, 2 do
       local guid = clean(src[k])
-      if type(guid) == "string" and killed[guid] then killed[guid] = "window" end
+      if type(guid) == "string" and killed[guid] then
+        ready[guid] = ready[guid] or {}
+        if id then ready[guid][id] = 1 end
+      end
     end
   end
 end
+-- corpses the window showed but LOOT_OPENED no longer did
+lootFromReady = function()
+  for guid, got in pairs(ready) do
+    local d, st = D(), killed[guid]
+    if st and st ~= "done" and not d.recent[guid] and coreOn() then
+      local kind, sid = parseGUID(guid)
+      if kind == "c" and sid then noteQuestLoot(d, kind, sid, "c:" .. sid, neededItems(), got, st == "empty" or st == "emptyg") end
+      if st == "empty" and d.corpse[sid] then d.corpse[sid].e = max(0, d.corpse[sid].e - 1) end
+      killed[guid] = "done"
+    end
+  end
+  ready = {}
+end
+C.LootClosed = function() lootFromReady() end
 local function onKill(attacker, target)
   attacker, target = clean(attacker), clean(target)
   local me, pet = UnitGUID and clean(UnitGUID("player")), UnitGUID and clean(UnitGUID("pet"))
@@ -737,16 +770,14 @@ local function onKill(attacker, target)
   if killedN >= 200 then
     killed, killedN = {}, 0
   end
-  local at = GetTime()
-  killed[target], killedN = at, killedN + 1
+  killed[target], killedN = true, killedN + 1
   C_Timer.After(1.5, function()
-    if not coreOn() then return end
+    if blind or not coreOn() then return end
     local d = D()
     local ok, has = pcall(CanLootUnit, target)
     has = ok and clean(has)
-    local looted = d.recent[target] ~= nil
-    -- out of sight, or a loot addon emptied it before anybody could look: nobody knows
-    if not looted and (has ~= true and has ~= false or killed[target] == "window" or not has and blindAt >= at) then return end
+    local looted = d.recent[target] ~= nil or killed[target] == "done" or ready[target] ~= nil
+    if not looted and has ~= true and has ~= false then return end      -- out of sight: nobody knows
     local alone = not (IsInGroup and IsInGroup())
     if not looted and not has then killed[target] = alone and "empty" or "emptyg" end
     if alone then                             -- (in a group somebody else may have emptied it)
@@ -762,7 +793,9 @@ local function onLoot()
   local core, extra = coreOn(), extraOn()
   if not (core or extra) or not GetNumLootItems then return end
   local n = GetNumLootItems() or 0
-  if n == 0 then blindAt = GetTime() end
+  if n == 0 and core and not gathering() then
+    if next(ready) then lootFromReady() elseif next(killed) then blind = true end
+  end
   if n == 0 or (IsFishingLoot and IsFishingLoot()) then return end
   local spell = (GetTime() - lastSpellAt < 4) and lastSpell or nil
   lastSpell = nil      -- (audit 2026-12-13) one gather cast = one loot window, not every corpse looted in the next 4 s
@@ -857,13 +890,13 @@ local function onLoot()
           w.n = w.n + 1
           for it, c in pairs(items[guid] or {}) do w.i[it] = (w.i[it] or 0) + c end
           d.lootw[wk][key] = w
-          if kind == "c" and killed[guid] or kind == "o" then       -- (only kills whose empty corpses count as well)
+          if kind == "c" and killed[guid] and killed[guid] ~= "done" and not blind or kind == "o" then       -- (only kills whose empty corpses count as well)
             needed = needed or neededItems()
             -- the game said "nothing on it" a moment too early: that corpse is counted already
             local again = killed[guid] == "empty" or killed[guid] == "emptyg"
             local ce = killed[guid] == "empty" and d.corpse[sid]
             if ce then ce.e = max(0, ce.e - 1) end
-            if again then killed[guid] = "window" end
+            if kind == "c" then killed[guid] = "done" end
             noteQuestLoot(d, kind, sid, key, needed, items[guid] or {}, again)
           end
           if kind ~= "i" then noteSpot(kind, sid) end
@@ -2131,7 +2164,7 @@ local H = {}
 H.PARTY_KILL = onKill
 H.LOOT_READY = lootReady
 H.LOOT_OPENED = function() gossipClear(); pcall(runLoot); if lootDone then return end lootDone = true; onLoot() end
-H.LOOT_CLOSED = function() lootDone = false end
+H.LOOT_CLOSED = function() lootDone = false; C.LootClosed() end
 H.PLAYER_ENTERING_WORLD = function() lootDone = false; runTick() end
 H.ZONE_CHANGED_NEW_AREA = function() runTick() end
 H.CHAT_MSG_COMBAT_XP_GAIN = function(text) onXP(text) end

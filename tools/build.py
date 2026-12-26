@@ -2282,10 +2282,14 @@ def _most(names, db):
 def inside(db):
     """AllTheThings' "who is inside a dungeon" (indx) fills ind where QuestieDB has nothing (R-21) - not for a creature whose known
     spawns are all out in the open: it only belongs to the dungeon's quest or stands before its door"""
-    ind, spw = db.setdefault("ind", {}), db.get("spw") or {}
+    ind, spw, spm, umap = db.setdefault("ind", {}), db.get("spw") or {}, db.get("spm") or {}, db.get("umap") or {}
+    def dungeon(ui):
+        u = umap.get(str(ui)) or umap.get(int(ui))
+        return not isinstance(u, list) or len(u) > 2 and u[2] == 4       # (umap only has the outdoor maps)
     for key, areas in (db.pop("indx", None) or {}).items():
         maps = {g[0] for g in spw.get(key) or () if isinstance(g, list) and g}
-        if key not in ind and (not maps or maps - {0, 1}):
+        spots = [ui for ui, p in (spm.get(key) or {}).items() if p]
+        if key not in ind and (not maps and not spots or maps - {0, 1} or any(dungeon(ui) for ui in spots)):
             ind[key] = areas
 
 

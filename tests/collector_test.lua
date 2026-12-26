@@ -201,20 +201,27 @@ do
   fire("UNIT_SPELLCAST_SUCCEEDED", "player", nil, 8613)
   corpse(773)
   check("skinning isn't counted", q()[773].n == 3)
-  -- (independent review 2026-12-26) a loot addon that empties the window first leaves nothing known, not an empty corpse
+  -- (independent review 2026-12-26) loot addons that empty the window before LOOT_OPENED; the game saying "empty" too early
   advance(3)
   empty = {}
-  q()[773].n, cp.e = 3, 1
-  local before = cp.n
-  kill(true); loot = {}; fire("LOOT_OPENED"); fire("LOOT_CLOSED"); advance(2)
-  check("a window that was empty already: nobody knows, nothing counted", cp.n == before and q()[773].n == 3)
-  advance(5); kill(true)
-  loot = { { link = link(773, "x"), guid = cguid(6, "Q" .. n) } }; fire("LOOT_READY"); loot = {}; advance(2)
-  check("... also when the window was seen before it was emptied", cp.n == before and q()[773].n == 3)
-  advance(5); kill(true); advance(2)
-  check("a real empty one still counts", cp.n == before + 1 and q()[773].n == 4 and q()[773].c == 1)
-  loot = { { link = link(773, "x"), guid = cguid(6, "Q" .. n) } }; fire("LOOT_OPENED"); fire("LOOT_CLOSED")
-  check("the game said empty too early: the corpse is one kill, not two, and not empty", q()[773].n == 4 and q()[773].c == 2 and cp.n == before + 1 and cp.e == 1)
+  local loots = DBCollectorData.loot["c:6"].n
+  local function reset() q()[773].n, q()[773].c, cp.n, cp.e = 3, 1, 10, 1 end
+  local function is(a, b, c, e) return q()[773].n == a and q()[773].c == b and cp.n == c and cp.e == e end
+  local one = function(it) return { { link = link(it, "x"), guid = cguid(6, "Q" .. n) } } end
+  reset(); kill(); loot = one(773); fire("LOOT_READY"); loot = {}; fire("LOOT_OPENED"); fire("LOOT_CLOSED"); advance(2)
+  check("a loot addon was faster: what the window showed first counts", is(4, 2, 11, 1))
+  reset(); kill(); advance(2); loot = one(25); fire("LOOT_READY"); loot = {}; fire("LOOT_CLOSED")
+  check("... also later, and when no window ever opens", is(4, 1, 11, 1))
+  reset(); kill(); loot = one(773); fire("LOOT_READY"); fire("LOOT_READY"); fire("LOOT_OPENED"); fire("LOOT_CLOSED"); advance(2)
+  check("the usual order counts once", is(4, 2, 11, 1))
+  reset(); kill(true); advance(2)
+  check("a real empty one counts", is(4, 1, 11, 2))
+  loot = one(773); fire("LOOT_READY"); fire("LOOT_OPENED"); fire("LOOT_CLOSED")
+  check("the game said empty too early: one kill, not two, and not empty", is(4, 2, 11, 1))
+  reset(); kill(true); advance(2); loot = one(2318)
+  fire("UNIT_SPELLCAST_SUCCEEDED", "player", nil, 8613); fire("LOOT_READY"); fire("LOOT_OPENED"); fire("LOOT_CLOSED"); advance(5)
+  check("skinning an empty corpse leaves it empty", is(4, 1, 11, 2))
+  DBCollectorData.loot["c:6"].n = loots + 1
   DBCollectorData.loot["c:6"].n = DBCollectorData.loot["c:6"].n - 1
   q()[773].n = 3
   -- names inside names, two items of one name, items everybody gets
@@ -226,7 +233,18 @@ do
   corpse(775, 776, 777, 779)
   check("each objective belongs to the item it names; two of one name and things everybody gets aren't counted",
     q()[775] and q()[776] == nil and q()[777] == nil and q()[778] == nil and q()[779] == nil)
+  C_Item.GetItemNameByID = function(id) if id ~= 776 then return ({ [773] = "Gold Dust", [775] = "Rock", [777] = "Pebble", [778] = "Pebble", [779] = "Murloc Eye" })[id] end end
+  objs[62][1].finished = false
+  q()[775] = nil; corpse(775)
+  check("a name the game hasn't loaded yet: that quest waits", q()[775] == nil)
+  DBCollectorData.loot["c:6"].n = DBCollectorData.loot["c:6"].n - 1
   q()[773].n, q()[775], ForeverDB.item[779] = 3, nil, nil
+  -- (last: it lasts for the session) nothing to see even at LOOT_READY
+  reset(); kill(); loot = {}; fire("LOOT_READY"); fire("LOOT_OPENED"); fire("LOOT_CLOSED"); kill(true); advance(2)
+  check("looted corpses can't be seen at all: the empty ones aren't counted either", is(3, 1, 10, 1))
+  loot = one(773); fire("LOOT_READY"); fire("LOOT_OPENED"); fire("LOOT_CLOSED")
+  check("... nor single windows that did show something", is(3, 1, 10, 1))
+  DBCollectorData.loot["c:6"].n = DBCollectorData.loot["c:6"].n - 1
   DBCollectorData.loot["c:6"].n = DBCollectorData.loot["c:6"].n - 1
   for _, i in ipairs({ 776, 777, 779 }) do DBCollectorData.item[i], DBCollectorData.pend["i|" .. i] = nil, nil end
   C_QuestLog.GetInfo = function() error("secret") end
