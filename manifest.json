@@ -39,7 +39,7 @@
   "ftime": 928,
   "ftimeEst": 253,
   "fvend": 350,
-  "gaps": 193,
+  "gaps": 192,
   "gevent": 99,
   "gift": 10,
   "glock": 53,
@@ -85,7 +85,7 @@
   "nspell": 3861,
   "nsvc": 3475,
   "nyi": 506,
-  "obj": 12605,
+  "obj": 12608,
   "odrop": 3788,
   "oskill": 53,
   "osummon": 0,
@@ -179,19 +179,19 @@
   "zsub": 43
  },
  "dropTables": {
-  "built": 1798325790,
-  "kills": 334918,
+  "built": 1798327267,
+  "kills": 335128,
   "mobs": 3824,
-  "submissions": 316
+  "submissions": 317
  },
  "fixes": 122,
  "gaps": {
-  "items without a name that turn up": 22,
+  "items without a name that turn up": 21,
   "npcs with a gap": 68,
   "objects with a gap": 6,
   "quests with a gap": 97
  },
- "hash": "75ea555f416510ca",
+ "hash": "cf249f80b41129e9",
  "ownQuiet": [
   "2026-12-15",
   11
@@ -246,7 +246,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "aa6e2be",
+   "ref": "9c25c6a",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
@@ -270,7 +270,7 @@
    "forever": true,
    "licence": "CC BY-SA 4.0 (data; includes Blackthornes Farmer MIT, EG Link CC BY 4.0, Everloot CC BY-SA 4.0)",
    "name": "droptables",
-   "ref": "991bc43",
+   "ref": "11d8b6b",
    "repo": "valcheffnet/DropTables",
    "title": "Drop Tables (WoW Forever loot counts)"
   },
