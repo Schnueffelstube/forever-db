@@ -525,8 +525,12 @@ def main():
                 past = [x for x in byday if x < d]
                 if past:
                     before[item] = byday[max(past)][1]
+            # (the whole day is made again from its archive file: a price an earlier run put there may be one nobody can say now)
+            for byday in hist.values():
+                byday.pop(d, None)
             for item, vals in day_rows(scans, before, trusted).items():
                 hist.setdefault(item, {})[d] = vals
+        hist = {item: byday for item, byday in hist.items() if byday}
         days = sorted({d for byday in hist.values() for d in byday})
         e["days"] = len(days)
         e["firstDay"], e["lastDay"] = (days[0], days[-1]) if days else (None, None)

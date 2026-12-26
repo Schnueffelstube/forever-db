@@ -1153,6 +1153,12 @@ def audit_2612(tmp, check):
     import gzip as gz
     lines = gz.open(glob.glob(os.path.join(st, "s", "economy-*", "*.gz"))[0], "rt").read().splitlines()
     check("audit B5: a run that stopped before 'seen' was written doesn't count anything twice", len(lines) == 2)
+    od = os.path.join(st, "odd"); os.makedirs(od)
+    scan = lambda who, p, t: open(os.path.join(od, who + ".lua"), "w").write('DBCollectorData = { ["ah"] = { ["Normal||1|Horde"] = { ["scans"] = { ["%d"] = { ["rows"] = "5:%d:%d:1:1" } } } } }' % (t, p, p))
+    noon = now // 86400 * 86400 - 43200
+    odd = lambda: (run("tools/economy.py", "--recordings", od, "--store", os.path.join(st, "o")), json.load(gz.open(os.path.join(st, "o", "economy", "history-Normal_1_Horde.json.gz"))))[1]
+    scan(U1, 1, noon); h1 = odd(); scan(U2, 1000, noon + 60); h2 = odd()
+    check("review: a price that turns out to be one nobody can say is taken back", len(h1.get("5", {})) == 1 and h2 == {})
     # --- importers and the workflow's helpers
     for b in ("9", "10"):
         open(os.path.join(tmp, "a2612", "Item.1.60.1.%s.csv" % b), "w").write("ID\n%s\n" % b)

@@ -627,7 +627,7 @@ do
     local n, left = 3 + box % 9, {}
     for i = 1, n do left[i] = 29.9 - (i - 1) * (((box * 7) % 11) * 100 + 60) / 86400 end       -- (the inbox: newest first)
     GetInboxNumItems = function() return n end
-    GetInboxHeaderInfo = function(i) return nil, nil, "Auction House", "x", 0, 0, left[i] end
+    GetInboxHeaderInfo = function(i) return nil, nil, "Auction House", "x", 0, 0, left[box % 2 == 0 and i or n + 1 - i] end
     for _ = 1, 8 do
       fire("MAIL_INBOX_UPDATE")
       T = T + 137; for i = 1, n do left[i] = left[i] - 137 / 86400 end

@@ -337,7 +337,14 @@ local function noteInvoices()
   end
   -- (newest first, as the inbox is: otherwise one mail could take the match only another one has, and that one counted again)
   for _, l in pairs(known) do table.sort(l, function(a, b) if a[1] ~= b[1] then return a[1] > b[1] end return a[2] > b[2] end) end
+  local order = {}                 -- newest mail first, whatever order the game lists them in
   for i = 1, n do
+    local days = GetInboxHeaderInfo and select(8, pcall(GetInboxHeaderInfo, i))
+    order[i] = { type(days) == "number" and not secret(days) and days or 0, i }
+  end
+  table.sort(order, function(a, b) if a[1] ~= b[1] then return a[1] > b[1] end return a[2] < b[2] end)
+  for _, o in ipairs(order) do
+    local i = o[2]
     local okI, kind, name, _, bid, buyout, deposit, cut, _, _, _, count = pcall(GetInboxInvoiceInfo, i)
     if okI and (kind == "seller" or kind == "buyer") and type(name) == "string" and not secret(name) and type(bid) == "number" then
       local days = GetInboxHeaderInfo and select(8, pcall(GetInboxHeaderInfo, i))   -- ok + 7th value = daysLeft
