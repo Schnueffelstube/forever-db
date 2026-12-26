@@ -668,7 +668,7 @@ def merge_extra(recs, agg):
                          "qtext", "qgreet", "de", "floors", "links", "hz", "dg", "ship", "npcok", "npcmiss")}
     from comb import sender_of, ship_ride
     nocoin = coinless(recs)
-    if nocoin:
+    if nocoin and len(recs) > 1:
         print("money: %d recordings without readable coin left out" % len(nocoin))
     for nr_, (path_, var_, r) in enumerate(recs):
         # where players stood to interact (EverArrow r62 via DBCollectorData.nav.hz): every spot, with who saw it
@@ -1896,7 +1896,10 @@ def profession_spells(db):
     spells = db.get("spell") or {}
     seen = trainer_lists(db, sla, sname)
     fixed = {str(k): v for k, v in (fx.get("skill") or {}).items() if isinstance(v, int) and v > 0} if fx.get("_about_skill") else {}
+    # "a player with that skill knows it already": never learnable later than that (a recorded list or a hand-set skill wins)
+    top = {str(k): v for k, v in (fx.get("skillmax") or {}).items() if isinstance(v, int) and v > 0} if fx.get("_about_skillmax") else {}
     lows = {str(k): r[2] for k, rows in sla.items() for r in (rows or [])[:1] if isinstance(r, list) and len(r) > 2 and r[2]}
+    lows = {k: min(v, top.get(k, v)) for k, v in lows.items()}
     teaches = {str(k): str(v["learn"]) for k, v in (db.get("tspell") or {}).items() if isinstance(v, dict) and v.get("learn")}
     learn = {}
     for tr in (db.get("trainer") or {}).values():
@@ -2228,7 +2231,14 @@ def _median(xs):
 
 def _most(names, db):
     """a dungeon's name out of players' runs: an English one (the area table's) before another language's, then the commonest"""
-    en = {r[0] for r in (db.get("area") or {}).values() if isinstance(r, list) and r}
+    area = {str(k): r[0] for k, r in (db.get("area") or {}).items() if isinstance(r, list) and r}
+    en, other = set(area.values()), {}
+    for lc in (db.get("loc") or {}).values():
+        for k, n in ((lc or {}).get("area") or {}).items():
+            n = n[0] if isinstance(n, list) and n else n
+            if isinstance(n, str) and str(k) in area:
+                other.setdefault(n, area[str(k)])
+    names = [n if n in en else other.get(n, n) for n in names]
     return max(sorted(set(names)), key=lambda n: (n in en, names.count(n))) if names else None
 
 
@@ -2899,7 +2909,7 @@ def main():
         op = gzip.open if a.economy.endswith(".gz") else open
         with op(a.economy, "rt", encoding="utf-8") as f:
             eco = json.load(f)
-        for k in ("ahhouse", "ahprice", "ahsales"):
+        for k in ("ahhouse", "ahprice", "ahsales", "ahday", "ahmid"):
             if isinstance(eco.get(k), dict):
                 db[k] = eco[k]
         print("auction house history: %d houses, %d prices" % (len(db.get("ahhouse") or {}),

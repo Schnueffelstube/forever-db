@@ -1127,6 +1127,18 @@ def audit_2612(tmp, check):
           EC.slug("Normal|\u0410|1|Horde") != EC.slug("Normal|\u0411|1|Horde") and EC.slug("Normal||6841|Horde") == "Normal_6841_Horde" and EC.slug("?|Forever|?|Horde") == "Forever_Horde")
     old = EC.ingame({"houses": {}}, {}, {"r": {"5": {"2026-01-05": [3, 1, 30, 10, 10, 0, 0]}, "6": {"2026-12-20": [1, 1, 5, 5, 5, 0, 0]}, "n:hi": {"2026-12-20": [1, 1, 5, 5, 5, 0, 0]}}})["ahsales"]
     check("audit B24: sales of January aren't 'the last 30 days'; no free text ships", list(old["r"]) == ["6"])
+    ix = {"houses": {"Normal||1|Horde": {"lastDay": "2026-12-26"}, "Normal||1|Neutral": {"lastDay": "2026-12-26"}, "PvP||2|Alliance": {"lastDay": "2026-12-20"}}}
+    dayv = lambda med, p25, qty: [1, med, med, med, p25, med, qty, 1, 0, 0, 0, 1, 1, 0, 0]
+    hs = {"Normal||1|Horde": {"5": {"2026-12-24": dayv(5000, 4000, 80), "2026-12-26": dayv(6000, 5000, 100), "2026-10-01": dayv(9, 9, 9)}, "6": {"2026-12-26": dayv(10, 10, 5)}, "7": {"2026-12-26": dayv(9e6, 9e6, 5)}},
+          "Normal||1|Neutral": {"5": {"2026-12-26": dayv(1, 1, 1)}}, "PvP||2|Alliance": {"5": {"2026-12-20": dayv(1, 1, 1)}}}
+    dy = EC.daily(ix, hs, {"5": ["Linen", 1, 0, 5, 7], "6": ["Meat", 1, 0, 5, 7], "7": ["Sword", 1, 0, 5, 2]})
+    s_ = dy["ahday"]["h"].get("Normal||1|Horde", {}).get("5", "")
+    v_ = [EC.B64.index(c_) for c_ in s_[-3:]] if s_ else [0, 0, 0]
+    import math as _m
+    check("R-20: a month of prices in 3 signs a day (goods worth 20 gold on sale, no neutral house) and the middle price of the fresh houses",
+          dy["ahday"]["last"] == 20813 and list(dy["ahday"]["h"]) == ["Normal||1|Horde"] and list(dy["ahday"]["h"]["Normal||1|Horde"]) == ["5"]
+          and len(s_) == 9 and s_[3:6] == "AAA" and abs(_m.exp((v_[0] + 64 * v_[1] - 1) / 200) - 5000) < 20 and abs(_m.exp(v_[2] / 5) - 100) < 11
+          and dy["ahmid"] == {"5": 6000, "6": 10})
     st = os.path.join(tmp, "a2612-eco"); rd = os.path.join(st, "rec"); os.makedirs(rd)
     open(os.path.join(rd, U1 + ".lua"), "w").write('DBCollectorData = { ["ah"] = { ["Normal||1|Horde"] = { ["scans"] = { ["%d"] = { ["rows"] = "5:9:9:1:1" } } } }, ["ahsold"] = { ["Normal||1"] = { ["s"] = { ["t"] = %d, ["k"] = "seller", ["name"] = "Linen", ["c"] = 2, ["p"] = 50 } } } }' % (now, now))
     eco = lambda: run("tools/economy.py", "--recordings", rd, "--store", os.path.join(st, "s"))

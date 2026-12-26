@@ -330,5 +330,7 @@
  "_about_skill": "Skill a trainer asks for a recipe, read off trainers' own lists in WoW Forever (Questicus request R-19 and ticket T-0042: Simon Tanner in Stormwind; First Aid, Alchemy and Engineering trainers): {recipe spell: skill}. Heavy Leather, Cured Heavy Hide, Heavy Armor Kit, Hillman's Cloak, Heavy Quiver, Heavy Leather Ammo Pouch; Cerulean Dye, Sulfuric Acid, Sandpaper; Lesser Healing Potion, Healing Potion, Simple Poultice, Woolen Tourniquet. A recorded list (trn) wins over it.",
  "skill": {"20649": 125, "3818": 125, "3780": 125, "3760": 125, "9193": 125, "9194": 125, "1249630": 40, "1249633": 40, "1249634": 120, "1244432": 55, "1244433": 110, "1259342": 90, "1259347": 120},
  "_about_notrainer": "Creatures the server databases give a trainer's list but who teach no player: [npc]. 3531 Moonrage Tailor, a hostile worgen in Silverpine Forest (Questicus request R-19).",
- "notrainer": [3531]
+ "notrainer": [3531],
+ "_about_skillmax": "Recipes a player with that much skill had already learned (Questicus request R-19: a warlock with Tailoring 51): learnable no later than that. Woolen Bag, Simple Kilt, Green Linen Shirt, Handstitched Linen Britches, Barbaric Linen Vest. A trainer's recorded list wins and says the exact number.",
+ "skillmax": {"3757": 51, "12046": 51, "2396": 51, "3842": 51, "2395": 51}
 }

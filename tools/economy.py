@@ -30,7 +30,7 @@ Archive (GitHub releases, so git doesn't grow; or a local folder with --store):
   python tools/economy.py --recordings collected app-uploads --db forever.json.gz --fixes fixes.json \
       --repo owner/forever-db          (or --store econ-dir for a local archive)
 """
-import argparse, datetime, gzip, hashlib, io, json, os, re, statistics, subprocess, sys, tempfile, time
+import argparse, datetime, gzip, hashlib, io, json, math, os, re, statistics, subprocess, sys, tempfile, time
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -326,6 +326,43 @@ def day_rows(scans):
     return out
 
 
+DAY_GOODS, DAY_WORTH, DAY_FRESH = {0, 5, 7}, 200000, 4     # consumables / reagents / trade goods; 20 gold on sale at once; days
+B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+
+
+def daycode(price, qty):
+    """one day of one item in 3 signs: price = 2 signs (low one first), 1 + round(200 x ln(copper)); number on sale = 1 sign,
+    round(5 x ln(n)). "AAA" = not seen that day"""
+    p = min(4095, 1 + int(round(200 * math.log(max(1, price)))))
+    return B64[p & 63] + B64[p >> 6] + B64[min(63, int(round(5 * math.log(max(1, qty)))))]
+
+
+def daily(index, histories, items, days_back=30):
+    """R-20 (Questicus): the small price history the base addon ships. ahday = {last = the newest day (days since 1970),
+    h = {house: {item: 3 signs a day, the last one is `last`'s}}} - goods with 20 gold or more on sale at once on some day, no
+    neutral or unknown houses; ahmid = {item: the middle of the houses' median prices, houses seen in the last 4 days}"""
+    num_day = lambda d: (datetime.date.fromisoformat(d) - datetime.date(1970, 1, 1)).days
+    houses = {h: byitem for h, byitem in histories.items() if h.split("|")[0] != "?" and h.split("|")[-1] in ("Alliance", "Horde")}
+    last = max([num_day(index["houses"][h]["lastDay"]) for h in houses if (index.get("houses", {}).get(h) or {}).get("lastDay")] or [0])
+    out, mids = {}, defaultdict(list)
+    for h, byitem in houses.items():
+        for item, byday in byitem.items():
+            row = items.get(str(item)) or items.get(int(item)) if str(item).isdigit() else None
+            if not isinstance(row, list) or len(row) < 5 or row[4] not in DAY_GOODS:
+                continue
+            days = {num_day(d): v for d, v in byday.items()}
+            days = {d: v for d, v in days.items() if last - days_back < d <= last}
+            if not days:
+                continue
+            newest = max(days)
+            if last - newest < DAY_FRESH:
+                mids[item].append(days[newest][1])
+            price = lambda v: v[4] or v[1]
+            if any(price(v) * v[6] >= DAY_WORTH for v in days.values()):
+                out.setdefault(h, {})[item] = "".join(daycode(price(days[d]), days[d][6]) if d in days else "AAA" for d in range(min(days), last + 1))
+    return {"ahday": {"last": last, "h": out} if out else {}, "ahmid": {i: int(statistics.median(v)) for i, v in mids.items()}}
+
+
 def ingame(index, histories, sold, days_back=30):
     """ForeverDB_Full: ahhouse = {house: {ruleset, realm, realmId, side, first, last, scans, days}},
     ahprice = {house: {item: [day, median, min, qty, median 7 days, median 30 days, days seen in 30]}},
@@ -519,7 +556,7 @@ def main():
         for house in index["houses"]:
             if house not in histories:
                 histories[house] = store.get_json("economy", "history-%s.json.gz" % slug(house), {})
-        store.put_json("economy", "ingame.json.gz", ingame(index, histories, sold))
+        store.put_json("economy", "ingame.json.gz", dict(ingame(index, histories, sold), **daily(index, histories, db.get("item") or {})))
 
     lines = ["## Auction house history", "",
              "%d new scans, %d new finished auctions, %d houses in the archive." % (added_scans, added_sales, len(index["houses"]))]
