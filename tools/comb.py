@@ -186,6 +186,7 @@ def sender_of(name):
 
 
 class Comb:
+    foreign = False
     db, _names, blocked, vote_pass, trust = {}, None, frozenset(), True, frozenset()
 
     def __init__(self, db, fixes):
@@ -300,12 +301,17 @@ class Comb:
 
     def file(self, name, var, data, s, st):
         keep = {}
+        self.foreign = isinstance(data.get("loc"), str) and not data["loc"].startswith("en")
         relay_q = var == "QuesticusCollect"
         for t, v in data.items():
             if t in ("recent", "pend", "rpend", "relay", "relayAck", "sink", "ahseen", "runCur", "cleared", "peers",
                      "installSaid", "installAt"):   # the collector's own state
                 continue
             if t in ("ah", "ahsold", "ahscan"):         # auction house: checked and archived by tools/economy.py
+                continue
+            if t == "loc":
+                if isinstance(v, str) and re.fullmatch(r"[a-z]{2}[A-Z]{2}", v):
+                    keep[t] = v
                 continue
             if t in ("v", "id", "epoch", "saved", "build", "t", "on", "asked", "hub"):
                 keep[t] = v
@@ -922,7 +928,9 @@ class Comb:
                     self.note("removed", s, "qst", k, "bad quest title %s" % shown(e["n"]), st)
                     continue
                 row = self.dbrow("quest", qid)
-                if isinstance(row, list) and row and row[0] and row[0] != e["n"]:
+                if self.foreign and not (isinstance(row, list) and row and row[0] == e["n"]):
+                    self.note("held", s, "qst", k, "a title from a client in another language", st)
+                elif isinstance(row, list) and row and row[0] and row[0] != e["n"]:
                     vk = self.unusual("qst", qid, e["n"], s)
                     if not self.ok_rename(vk, s):
                         self.note("held", s, "qst", k, "title %s, the database says %r" % (shown(e["n"]), row[0]), st)
@@ -959,6 +967,9 @@ class Comb:
             self.note("removed", s, t, k, "bad or test name %s" % shown(name), st)
             return False
         row = self.dbrow(t, k)
+        if self.foreign and not (isinstance(row, list) and row and row[0] == name):
+            self.note("held", s, t, k, "a name from a client in another language", st)
+            return False
         if isinstance(row, list) and row and row[0] and row[0] not in ("Unknown", "UNKNOWN") and row[0] != name:
             vk = self.unusual(t, k, name, s)
             if not self.ok_rename(vk, s):
@@ -1148,7 +1159,7 @@ def main():
         os.remove(old)
     kept = 0
     for name, data in sorted(out.items()):
-        if data and any(k not in ("v", "id", "epoch", "saved", "build", "t", "on", "asked", "hub") and v for k, v in data.items()):
+        if data and any(k not in ("v", "id", "epoch", "saved", "build", "t", "on", "asked", "hub", "loc") and v for k, v in data.items()):
             with open(os.path.join(a.out, name + ".json"), "w", encoding="utf-8") as f:
                 json.dump(data, f, separators=(",", ":"), ensure_ascii=False, sort_keys=True)
             kept += 1

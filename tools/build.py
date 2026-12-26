@@ -385,6 +385,34 @@ def load_combed(folder):
     return recs
 
 
+# lockboxes only a rogue's Pick Pocket takes: until 2026-12-26 the collector took a picked pocket for the kill's loot
+JUNKBOXES = {16882, 16883, 16884, 16885}
+
+
+def picked(key, it):
+    return str(key).startswith("c") and int(it) in JUNKBOXES
+
+
+def coinless(recs):
+    """recordings whose money can't be trusted: until 2026-12-26 the collector read coin in English only, and a loot addon that
+    is faster than it leaves none to read - both write "0 copper" for every kill and pull the averages down. A recording is one
+    when creatures that drop coin for others have none in it, nearly always -> {index}"""
+    rows = [{int(k): (e.get("n") or 0, e.get("c") or 0) for k, e in as_dict(r.get("gold")).items()
+             if str(k).isdigit() and isinstance(e, dict) and is_num(e.get("n") or 0) and is_num(e.get("c") or 0)} for _, _, r in recs]
+    coin = {}
+    for i, g in enumerate(rows):
+        for k, (n, c) in g.items():
+            if c > 0:
+                coin.setdefault(k, set()).add(i)
+    bad = set()
+    for i, g in enumerate(rows):
+        shared = [c > 0 for k, (n, c) in g.items() if coin.get(k, set()) - {i}]
+        zero = sum(1 for n, c in g.values() if c <= 0)
+        if (len(shared) >= 5 and sum(shared) <= 0.2 * len(shared)) or (len(shared) < 5 and len(g) >= 10 and zero >= 0.95 * len(g)):
+            bad.add(i)
+    return bad
+
+
 def merge_recordings(recs, others=()):
     """others = paths of other players' (combed) recordings: their names only fill a name nobody else gave
     (audit 2026-12-13: a German client's "Seidenstoff" must never replace "Silk Cloth")."""
@@ -398,7 +426,8 @@ def merge_recordings(recs, others=()):
             a = agg["loot"].setdefault(key, {"n": 0, "i": {}})
             a["n"] += int(e.get("n") or 0)
             for it, c in as_dict(e.get("i")).items():
-                a["i"][int(it)] = a["i"].get(int(it), 0) + int(c)
+                if not picked(key, it):
+                    a["i"][int(it)] = a["i"].get(int(it), 0) + int(c)
         for wk, t in as_dict(r.get("lootw")).items():             # (v8) weekly tallies: recent drop rates
             if not str(wk).isdigit():
                 continue
@@ -407,7 +436,7 @@ def merge_recordings(recs, others=()):
                 a = agg["lootw"].setdefault(int(wk), {}).setdefault(key, {"n": 0, "i": {}})
                 a["n"] += int(e.get("n") or 0)
                 for it, c in as_dict(e.get("i")).items():
-                    if str(it).isdigit():
+                    if str(it).isdigit() and not picked(key, it):
                         a["i"][int(it)] = a["i"].get(int(it), 0) + int(c or 0)
         for npc, lst in as_dict(r.get("vend")).items():
             # per item, the newest recording wins (DBCollector only sends the rows that are new or changed,
@@ -631,7 +660,10 @@ def merge_extra(recs, agg):
                          "rare", "oskill", "itemx", "ctype", "resp", "vendx", "osummon", "zcross", "nspawn", "fpath", "froute", "zcrossDel", "zbord", "walls",
                          "qtext", "qgreet", "de", "floors", "links", "hz", "dg", "ship", "npcok", "npcmiss")}
     from comb import sender_of, ship_ride
-    for path_, var_, r in recs:
+    nocoin = coinless(recs)
+    if nocoin:
+        print("money: %d recordings without readable coin left out" % len(nocoin))
+    for nr_, (path_, var_, r) in enumerate(recs):
         # where players stood to interact (EverArrow r62 via DBCollectorData.nav.hz): every spot, with who saw it
         who_ = sender_of(path_)
         own_ = not from_others(path_, var_)
@@ -683,7 +715,7 @@ def merge_extra(recs, agg):
                 if all(isinstance(e.get(a), (int, float)) for a in ("i", "x", "y", "z")):
                     x["hz"].setdefault(str(key), []).append((int(e["i"]), float(e["x"]), float(e["y"]), float(e["z"]),
                                                             int(e.get("n") or 1), who_))
-        for npc, e in as_dict(r.get("gold")).items():
+        for npc, e in as_dict(r.get("gold")).items() if nr_ not in nocoin else ():
             e = as_dict(e)
             a = x["gold"].setdefault(int(npc), {"n": 0, "c": 0, "lo": None, "hi": None})
             a["n"] += int(e.get("n") or 0)
@@ -2222,6 +2254,9 @@ def dungeon_tables(db, recs):
         out = {}
         for lvl, obs in by.items():
             solo = [o for o in obs if o[2]] or obs          # solo kills say it best; groups only when there are none
+            # (rested XP went in unmarked until 2026-12-26: twice the XP of the same creature at the same level is that)
+            least = min(o[0] for o in solo)
+            solo = [o for o in solo if o[0] <= 1.4 * least]
             tot = sum(o[1] for o in solo)
             out[lvl] = int(round(sum(o[0] * o[1] for o in solo) / tot)) if tot else None
         out = {l: v for l, v in out.items() if v}

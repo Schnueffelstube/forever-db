@@ -106,7 +106,12 @@ local function D()
 end
 C.Data = D
 
-function C:Enabled() return D().on ~= false end
+-- WoW Forever is 1.60 and up: on any other game (the package copied into the wrong folder) nothing is recorded
+local function forever()
+  local v = GetBuildInfo and clean((GetBuildInfo()))
+  return type(v) ~= "string" or v:match("^1%.[6-9]%d") ~= nil
+end
+function C:Enabled() return D().on ~= false and forever() end
 function C:SetEnabled(v) D().on = v and true or false end
 function C:IsHub() return D().hub ~= false end
 -- a "sink" uploads: the sync tool runs on this PC (it stamps DBCollectorSync into Sent.lua on every run)
@@ -323,13 +328,27 @@ local function noteInvoices()
   local ok, n = pcall(GetInboxNumItems)
   if not ok or type(n) ~= "number" or n == 0 then return end
   local d, rk, t0 = D(), C:RulesKey(), now()
+  -- (audit 2026-12-26) the same sale again = same item, price and count sent within 15 minutes of what is known: each known one
+  -- answers for one mail of this inbox, so five equal sales are five, and an inbox left open doesn't make new ones
+  local known, used = {}, {}
+  for sig in pairs(d.ahseen) do
+    local base, sent = tostring(sig):match("^(.*)|(%d+)#?%d*$")
+    if base then known[base] = known[base] or {}; table.insert(known[base], { tonumber(sent), sig }) end
+  end
   for i = 1, n do
     local okI, kind, name, _, bid, buyout, deposit, cut, _, _, _, count = pcall(GetInboxInvoiceInfo, i)
     if okI and (kind == "seller" or kind == "buyer") and type(name) == "string" and not secret(name) and type(bid) == "number" then
       local days = GetInboxHeaderInfo and select(8, pcall(GetInboxHeaderInfo, i))   -- ok + 7th value = daysLeft
       local sent = type(days) == "number" and floor((t0 - (30 - days) * 86400) / 600) * 600 or floor(t0 / 600) * 600
-      local sig = table.concat({ kind, name, bid, count or 1, sent }, "|")
-      if not d.ahseen[sig] then
+      local base = table.concat({ kind, name, bid, count or 1 }, "|")
+      local sig, had = base .. "|" .. sent, false
+      for _, e in ipairs(known[base] or {}) do
+        if not used[e[2]] and abs(e[1] - sent) <= 900 then used[e[2]] = true; had = true; break end
+      end
+      if not had then
+        local k = 1
+        while d.ahseen[sig] do k = k + 1; sig = base .. "|" .. sent .. "#" .. k end
+        used[sig] = true
         d.ahseen[sig] = t0
         d.ahsold[rk] = type(d.ahsold[rk]) == "table" and d.ahsold[rk] or {}
         d.ahsold[rk][sig] = { t = sent, at = t0, k = kind, name = name, c = tonumber(count) or 1, p = bid,
@@ -446,7 +465,7 @@ local function here()
 end
 local function world()
   if not UnitPosition then return nil end
-  local ok, y, x, _, inst = pcall(UnitPosition, "player")
+  local ok, x, y, _, inst = pcall(UnitPosition, "player")      -- (north first, as ForeverDB's spawns; swapped until 2026-12-26)
   if not ok or not x or secret(x) or secret(inst) then return nil end
   return inst, x, y
 end
@@ -549,16 +568,27 @@ end
 ---------------------------------------------------------------------------
 -- Loot (kill loot, skinning, money)
 ---------------------------------------------------------------------------
-local GATHER = { Skinning = "skin", ["Herb Gathering"] = "herb", Mining = "mine", Disenchant = "dis", Fishing = "fish" }
+local GATHER = { Skinning = "skin", ["Herb Gathering"] = "herb", Mining = "mine", Disenchant = "dis", Fishing = "fish", ["Pick Pocket"] = "pick" }
+-- (every rank has the same name) the client's own names of these spells, whatever its language
+local GATHER_ID = { [8613] = "skin", [2366] = "herb", [2575] = "mine", [13262] = "dis", [7620] = "fish", [921] = "pick" }
+local function spellName(id)
+  local f = (C_Spell and C_Spell.GetSpellName) or GetSpellInfo
+  if not f then return nil end
+  local ok, nm = pcall(f, id)
+  return ok and clean(nm) or nil
+end
 local lastSpell, lastSpellAt = nil, 0
 -- disenchanting: the item clicked while Disenchant waits for a target, then the cast, then its loot window
-local DE_SPELL = 13262
 local deTarget, deTargetAt, deItem, deItemAt = nil, 0, nil, 0
 local function onCast(unit, _, spellID)
   if unit ~= "player" or not spellID or secret(spellID) then return end
-  local nm = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(spellID)) or (GetSpellInfo and GetSpellInfo(spellID))
-  if nm and GATHER[nm] then lastSpell, lastSpellAt = GATHER[nm], GetTime() end
-  if spellID == DE_SPELL or (nm and GATHER[nm] == "dis") then
+  local nm = spellName(spellID)
+  local what = GATHER_ID[spellID] or (nm and GATHER[nm])
+  if nm and not what then
+    for id, w in pairs(GATHER_ID) do if spellName(id) == nm then what = w break end end
+  end
+  if what then lastSpell, lastSpellAt = what, GetTime() end
+  if what == "dis" then
     lastSpell, lastSpellAt = "dis", GetTime()
     if deTarget and GetTime() - deTargetAt < 15 then deItem, deItemAt = deTarget, GetTime() end
     deTarget = nil
@@ -584,9 +614,25 @@ local function moneyOf(slot)
   local ok, _, txt = pcall(GetLootSlotInfo, slot)
   txt = ok and clean(txt) or nil
   if type(txt) ~= "string" then return nil end
-  local function n(word) return tonumber(txt:match("(%d+)%s*" .. word)) or 0 end
-  local g = n("Gold") * 10000 + n("Silver") * 100 + n("Copper")
+  -- the client's own words for coin ("%d Silver", "%d Silber" ...)
+  local function n(global, word)
+    local f = rawget(_G, global)
+    local own = type(f) == "string" and f:gsub("|4", ""):gsub("([%(%)%.%%%+%-%*%?%[%]%^%$])", "%%%1"):gsub("%%%%d", "(%%d+)") or nil
+    return tonumber(own and txt:match(own)) or tonumber(txt:match("(%d+)%s*" .. word)) or 0
+  end
+  local g = n("GOLD_AMOUNT", "Gold") * 10000 + n("SILVER_AMOUNT", "Silver") * 100 + n("COPPER_AMOUNT", "Copper")
   return g > 0 and g or nil
+end
+
+-- the name of that very object, or nothing (audit 2026-12-26: whatever the tooltip showed was taken - a player's name, or
+-- a creature's): the unit you'd interact with, or a tooltip that says it is about this object
+function C.ObjectName(guid)
+  if UnitGUID and clean(UnitGUID("softinteract")) == guid then return clean(UnitName and UnitName("softinteract")) end
+  if not (GameTooltip and GameTooltip.GetTooltipData and GameTooltip:IsShown()) then return nil end
+  local ok, t = pcall(GameTooltip.GetTooltipData, GameTooltip)
+  if not ok or type(t) ~= "table" or clean(t.guid) ~= guid or type(t.lines) ~= "table" or type(t.lines[1]) ~= "table" then return nil end
+  local name = clean(t.lines[1].leftText)
+  return type(name) == "string" and not name:find("|", 1, true) and name or nil
 end
 
 local function onLoot()
@@ -596,7 +642,7 @@ local function onLoot()
   if n == 0 or (IsFishingLoot and IsFishingLoot()) then return end
   local spell = (GetTime() - lastSpellAt < 4) and lastSpell or nil
   lastSpell = nil      -- (audit 2026-12-13) one gather cast = one loot window, not every corpse looted in the next 4 s
-  local guids, copper, items, amounts = {}, {}, {}, {}
+  local guids, copper, items, amounts, unread = {}, {}, {}, {}, {}
   for slot = 1, n do
     local id = noteItem(GetLootSlotLink and GetLootSlotLink(slot))
     local typ = GetLootSlotType and GetLootSlotType(slot)
@@ -607,7 +653,15 @@ local function onLoot()
         if type(guid) == "string" then
           guids[guid] = true
           if typ == 2 or (LOOT_SLOT_MONEY and typ == LOOT_SLOT_MONEY) then
-            copper[guid] = (copper[guid] or 0) + (moneyOf(slot) or 0)
+            -- a slot with coin of several corpses says how much is whose, or it's nobody's; coin that can't be read is
+            -- no "0 copper" either: that corpse doesn't count for money (audit 2026-12-26)
+            local all, mine = moneyOf(slot), tonumber(qty)
+            if all and #src > 3 then
+              local sum = 0
+              for j = 3, #src, 2 do sum = sum + (tonumber(clean(src[j])) or 0) end
+              all = sum == all and mine or nil
+            end
+            if all then copper[guid] = (copper[guid] or 0) + all else unread[guid] = true end
           elseif id then
             items[guid] = items[guid] or {}
             items[guid][id] = (items[guid][id] or 0) + 1
@@ -651,9 +705,9 @@ local function onLoot()
           mark("k", sid)
         end
       elseif kind == "c" and spell then
-        -- mining / herbing a corpse: not kill loot, and not a table the database has yet
+        -- mining / herbing a corpse, a picked pocket: not kill loot, and not a table the database has yet
       else
-        if kind == "c" and extra then
+        if kind == "c" and extra and not unread[guid] then
           local g = d.gold[sid] or { n = 0, c = 0 }
           g.n = g.n + 1
           local cp = copper[guid]
@@ -680,7 +734,7 @@ local function onLoot()
           d.lootw[wk][key] = w
           if kind ~= "i" then noteSpot(kind, sid) end
           if kind == "o" then
-            local name = GameTooltipTextLeft1 and GameTooltip and GameTooltip:IsShown() and clean(GameTooltipTextLeft1:GetText())
+            local name = C.ObjectName(guid)
             if name and name ~= "" and not K.obj(sid, name) and not (d.obj[sid] and d.obj[sid][1] == name) then
               d.obj[sid] = { name }
               mark("o", sid)
@@ -695,6 +749,7 @@ end
 ---------------------------------------------------------------------------
 -- Dungeon / raid runs and XP per kill (v6) - for Crawler Compendium and any addon that wants run statistics
 ---------------------------------------------------------------------------
+local RUNS_KEPT = 200
 local RUN_GAP = 15 * 60          -- out of the instance this long = the run is over
 local function instanceNow()
   if not (IsInInstance and GetInstanceInfo) then return nil end
@@ -718,14 +773,26 @@ local function runFinish(r)
   r.out = nil
   if (r.act or 0) < 60 or ((r.k or 0) == 0 and not next(r.b or {})) then return end   -- walked in and out
   d.drun[("%d-%d"):format(r.t0, r.m)] = r
+  -- without the sync app nothing ever takes them away: the newest RUNS_KEPT stay
+  local keys = {}
+  for k, e in pairs(d.drun) do keys[#keys + 1] = { type(e) == "table" and tonumber(e.t0) or 0, k } end
+  if #keys > RUNS_KEPT and not isSink() then
+    table.sort(keys, function(a, b) return a[1] > b[1] end)
+    for i = RUNS_KEPT + 1, #keys do d.drun[keys[i][2]] = nil end
+  end
 end
 -- called on entering the world / changing zone and once a minute: start, continue or end the run
 local function runTick()
   if not C:Enabled() then return end
   local d = D()
   local r, inst, t = d.runCur, instanceNow(), now()
+  -- (this runs once a minute: a longer hole since the last time is time offline, not time inside)
+  if r and r.inAt and r.t1 and t - r.t1 > 180 then
+    r.act, r.inAt, r.out = (r.act or 0) + max(0, r.t1 - r.inAt), nil, r.t1
+    if t - r.t1 >= RUN_GAP then runFinish(r); r = nil end
+  end
   if r and (not inst or inst.m ~= r.m) then
-    if r.inAt then r.act = (r.act or 0) + max(0, t - r.inAt); r.inAt, r.out = nil, t end
+    if r.inAt then r.act = (r.act or 0) + max(0, t - r.inAt); r.inAt, r.out, r.t1 = nil, t, t end
     if inst or t - (r.out or t) >= RUN_GAP then runFinish(r); r = nil end
   end
   if inst then
@@ -768,6 +835,20 @@ local function xpPattern()
   xpPat = "^" .. p
   return xpPat
 end
+-- "(+141 exp Rested bonus, +12 group bonus)" -> 141: every part with a plus but the group's, in the client's own words
+local function restedPart(text)
+  local tail = text:match("%(([^%(%)]*)%)%s*$")
+  if not tail then return 0 end
+  local label = rawget(_G, "COMBATLOG_XPGAIN_FIRSTPERSON_GROUP")
+  label = type(label) == "string" and label:match("%(%+%%d%s*([^%)]+)%)") or "group"
+  local sum = 0
+  for part in (tail .. ","):gmatch("([^,]*),") do
+    local n = tonumber(part:match("%+(%d+)"))
+    if n and not part:find(label, 1, true) and not part:lower():find("group", 1, true) then sum = sum + n end
+  end
+  return sum
+end
+C.RestedPart = restedPart
 local restedBefore = 0
 local function onXP(text)
   if not C:Enabled() or type(text) ~= "string" or secret(text) then return end
@@ -777,13 +858,12 @@ local function onXP(text)
   if not name then name, xp = text:match("^(.+) dies, you gain (%d+) experience") end
   xp = tonumber(xp)
   if not name or not xp or xp <= 0 then return end
-  local bonus = tonumber(text:match("%(%+(%d+)")) or 0
-  local rested = 0
+  local rested = restedPart(text)
   local pool = max(restedBefore, tonumber(clean(GetXPExhaustion and GetXPExhaustion())) or 0)
-  if bonus > 0 and pool > 0 and not text:lower():find("group", 1, true) then rested = bonus end
   local d, lvl, g = D(), myLevel(), groupSize()
   local id = npcByName(name)
-  if id and lvl > 0 then
+  -- (rested, but the line doesn't say how much of it is the bonus: not what the kill gives - some published XP was doubled)
+  if id and lvl > 0 and (rested > 0 or pool == 0) and rested < xp then
     local e = d.kxp[id] or {}
     local key = lvl .. ":" .. g
     local o = e[key] or { n = 0, s = 0 }
@@ -872,11 +952,11 @@ local function onMerchant()
     if item then
       local price, stack, avail = merchantItem(i)
       price, stack, avail = clean(price) or 0, clean(stack) or 1, clean(avail) or -1
-      local lim = avail > 0 and avail or nil
+      local lim = avail >= 0 and avail or nil                -- (0 = sold out just now, still a limited one)
       local cur = list[item]
       local same = type(cur) == "table" and cur[1] == price and cur[2] == stack
       if not same and not (lim == nil and K.vend(id, item, price, stack)) then
-        list[item] = { price, stack, lim }
+        list[item] = { price, stack, lim or (type(cur) == "table" and cur[3] or nil) }
         changed = true
       end
     end
@@ -1198,11 +1278,14 @@ local function store(origin, body)
       key = num(key, 1); if not key then return false end
       e = tbl("de")[key] or { n = 0, i = {}, q = {} }; r.de[key] = e
     end
+    local room = 200                                -- items one creature / object can have here (the row caps don't see them)
+    for _ in pairs(e.i) do room = room - 1 end
     e.n = max(e.n, n)                              -- whole tallies: they only ever grow
     for part in list:gmatch("[^,]+") do
       local it, c, q = part:match("^(%d+):(%d+):?(%d*)$")
       it, c, q = num(it, 1), num(c, 0, 10000000), num(q, 0, 10000000)
-      if it and c then
+      if it and c and (e.i[it] or room > 0) then
+        if not e.i[it] then room = room - 1 end
         e.i[it] = max(e.i[it] or 0, c)
         if kind == "d" and q then e.q = e.q or {}; e.q[it] = max(e.q[it] or 0, q) end
       end
@@ -1334,12 +1417,14 @@ function R.OnMessage(prefix, msg, channel, sender)
   local flag = msg:match("^C([01])$")
   -- (audit 2026-12-13) only players heard on the guild / group channels are peers: a whisper from anyone on the realm
   -- could otherwise fill this player's saved data, or claim to upload and make it drop its own findings
-  local was = peers[sender] and peers[sender].grouped
-  local grouped = channel ~= "WHISPER" or was or member(sender) or false
+  -- (audit 2026-12-26: "not a whisper" let strangers in - battleground / dungeon finder chat, /say, /yell)
+  local OURS = { GUILD = true, OFFICER = true, RAID = true, PARTY = true }
+  local was = peers[sender] and peers[sender].grouped and now() - (peers[sender].at or 0) <= PEER_FRESH
+  local grouped = OURS[channel] or was or member(sender) or false
   -- a collector that just became one of ours gets everything again (anything sent before was thrown away)
   if grouped and not was then told[sender] = nil end
   if msg == "?" then
-    if C:IsHub() and channel ~= "WHISPER" then
+    if C:IsHub() and OURS[channel] then
       peers[sender] = peers[sender] or { at = now() }; peers[sender].grouped = true
       push(helloText(), "WHISPER", sender)
     end
@@ -1631,7 +1716,7 @@ C.FOLDERS = { "ForeverDB_Full", "ForeverDB_Locales", "ForeverDB_Nav", "ForeverDB
 function C:CheckInstall(quiet)
   local issues = {}
   local v = GetBuildInfo and clean((GetBuildInfo()))
-  if type(v) == "string" and not v:match("^1%.60") then
+  if type(v) == "string" and not v:match("^1%.[6-9]%d") then
     issues[#issues + 1] = ("this game client is %s - ForeverDB's data is for WoW Forever (1.60). Install it in the _forever_ folder's AddOns."):format(v)
   end
   local db = addon("ForeverDB")
@@ -1732,6 +1817,8 @@ local ahWorker = CreateFrame("Frame")
 ahWorker:Hide()
 local function pct(p, f) local i = math.max(1, math.min(#p, floor(#p * f + 0.5))) return p[i] end
 local function ahFinish(s)
+  -- the window closed while the list was read, or most of it hadn't arrived: half a house must not replace a whole one
+  if (s.good or 0) < 0.9 * (s.n or 0) then return end
   local rows = {}
   for id, e in pairs(s.items) do
     table.sort(e.p)
@@ -1772,7 +1859,8 @@ ahWorker:SetScript("OnUpdate", function(self)
   for i = s.i, last do
     local ok, _, _, count, _, _, _, _, minBid, _, buyout, bidAmount, _, _, owner, ownerFull, _, itemID =
       pcall(C_AuctionHouse.GetReplicateItemInfo, i)
-    if ok and type(itemID) == "number" and not secret(itemID) then
+    if ok and type(itemID) == "number" and not secret(itemID) and itemID > 0 then
+      s.good = (s.good or 0) + 1
       count = (type(count) == "number" and not secret(count) and count > 0) and count or 1
       local key = variant(i, itemID)
       local okT, tl = false, nil
@@ -1986,6 +2074,7 @@ H.PLAYER_LOGIN = function()
   elseif C.ahWiped then say("your auction house scans reached ForeverDB - cleared them here to keep your saved data small.") end
   local v, b = GetBuildInfo and GetBuildInfo()
   d.build = tostring(v or "") .. "-" .. tostring(b or "")
+  d.loc = GetLocale and clean(GetLocale()) or nil            -- (names are in this language)
   pruneRecent()
   local wk = floor(now() / WEEK)
   for w in pairs(d.lootw) do if not tonumber(w) or tonumber(w) <= wk - LOOTW_WEEKS then d.lootw[w] = nil end end

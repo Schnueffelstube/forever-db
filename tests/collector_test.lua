@@ -555,6 +555,113 @@ do
   GetNumAddOns, GetAddOnInfo, GetAddOnEnableState, GetAddOnMetadata, GetAddOnDependencies, GetAddOnOptionalDependencies = nil, nil, nil, nil, nil, nil
 end
 
+-- the audit of 2026-12-26: one fix, one check
+do
+  local d, realInfo, realSrc, realUnits = DBCollectorData, GetLootSlotInfo, GetLootSourceInfo, units
+  units = {}
+  local function open(slots) loot = slots; fire("LOOT_OPENED"); fire("LOOT_CLOSED") end
+  local function obj(id, n) return "GameObject-0-1-2-3-" .. id .. "-" .. n end
+  -- names of looted objects
+  local tip
+  GameTooltip = { IsShown = function() return tip ~= nil end, GetTooltipData = function() return tip end }
+  GameTooltipTextLeft1 = { GetText = function() return "Someplayer the Patient" end }
+  tip = { guid = "Player-1-1", lines = { { leftText = "Someplayer the Patient" } } }
+  open({ { link = link(9001, "Forever Thing"), guid = obj(88001, "A") } })
+  check("audit D1: a tooltip on somebody else never names the chest", d.obj[88001] == nil and d.loot["o:88001"].n == 1)
+  tip = { guid = obj(88002, "A"), lines = { { leftText = "Old Chest" } } }
+  open({ { link = link(9001, "Forever Thing"), guid = obj(88002, "A") } })
+  check("audit D1: the tooltip of that very chest does", d.obj[88002] and d.obj[88002][1] == "Old Chest")
+  tip = nil
+  -- coin in another language, coin nobody can read, coin of several corpses
+  GOLD_AMOUNT, SILVER_AMOUNT, COPPER_AMOUNT = "%d Gold", "%d Silber", "%d Kupfer"
+  open({ { money = true, txt = "5 Silber\n20 Kupfer", guid = cguid(88010, "A") } })
+  check("audit D2: coin is read in the client's own words", d.gold[88010].c == 520 and d.gold[88010].n == 1)
+  open({ { money = true, txt = "5 ??", guid = cguid(88011, "A") } })
+  check("audit D2: coin that can't be read is not a kill without coin", d.gold[88011] == nil and d.loot["c:88011"].n == 1)
+  GOLD_AMOUNT, SILVER_AMOUNT, COPPER_AMOUNT = nil, nil, nil
+  GetLootSourceInfo = function() return cguid(88012, "A"), 10, cguid(88012, "B"), 20 end
+  open({ { money = true, txt = "30 Copper", guid = cguid(88012, "A") } })
+  check("audit D12: one slot with the coin of two corpses is shared out", d.gold[88012].c == 30 and d.gold[88012].n == 2 and d.gold[88012].lo == 10)
+  GetLootSourceInfo = realSrc
+  -- picking pockets, gathering in another language
+  local realSpell = GetSpellInfo
+  GetSpellInfo = function(id) return id == 921 and "Taschendiebstahl" or (id == 8613 or id == 8617) and "K\195\188rschnerei" or "Etwas" end
+  fire("UNIT_SPELLCAST_SUCCEEDED", "player", nil, 921)
+  open({ { link = link(16884, "Sturdy Junkbox"), guid = cguid(88020, "A") } })
+  check("audit D3: a picked pocket is no kill loot", d.loot["c:88020"] == nil and d.gold[88020] == nil)
+  open({ { link = link(9001, "Forever Thing"), guid = cguid(88020, "A") } })
+  check("audit D3: and the same creature's real loot still counts", d.loot["c:88020"].n == 1 and d.loot["c:88020"].i[9001] == 1)
+  fire("UNIT_SPELLCAST_SUCCEEDED", "player", nil, 8617)
+  open({ { link = link(2318, "Light Leather"), guid = cguid(88021, "A") } })
+  check("audit D6: skinning is skinning in every language and rank", d.loot["c:88021"] == nil and d.skinl[88021].n == 1)
+  GetSpellInfo = realSpell
+  -- rested XP
+  check("audit D4: the rested part of the XP line, with and without a group", C.RestedPart("X dies, you gain 212 experience. (+100 exp Rested bonus, +12 group bonus)") == 100
+    and C.RestedPart("X dies, you gain 112 experience. (+12 group bonus)") == 0 and C.RestedPart("X dies, you gain 283 experience. (+141 exp Rested bonus)") == 141
+    and C.RestedPart("X dies, you gain 80 experience.") == 0)
+  local realEx = GetXPExhaustion
+  units.player = { lvl = 20 }; units.target = { guid = cguid(88030, "A"), name = "Rested Beast", lvl = 20 }
+  fire("PLAYER_TARGET_CHANGED")
+  GetXPExhaustion = function() return 900 end
+  fire("CHAT_MSG_COMBAT_XP_GAIN", "Rested Beast dies, you gain 290 experience.")
+  check("audit D4: rested, but the line doesn't say how much: not taken for what the kill gives", d.kxp[88030] == nil)
+  GetXPExhaustion = realEx; units = {}
+  -- strangers
+  local n0 = #sentMsgs
+  fire("CHAT_MSG_ADDON", "DBCollector", "C1", "YELL", "Stranger-Realm"); fire("CHAT_MSG_ADDON", "DBCollector", "?", "INSTANCE_CHAT", "Stranger-Realm"); advance(20)
+  local to = 0 for i = n0 + 1, #sentMsgs do if sentMsgs[i][4] == "Stranger-Realm" then to = to + 1 end end
+  check("audit D5: a stranger's yell or battleground chat doesn't make him one of ours", to == 0)
+  -- mail: five equal sales are five, the same inbox read again later isn't more
+  d.ahsold, d.ahseen = {}, {}
+  GetInboxNumItems = function() return 5 end
+  GetInboxInvoiceInfo = function() return "seller", "Copper Bar", "Zed", 4500, 5000, 120, 225, 0, 0, 0, 20 end
+  GetInboxHeaderInfo = function() return nil, nil, "Auction House", "x", 0, 0, 29.5 end
+  local function sales() local n = 0 for _, l in pairs(d.ahsold) do for _ in pairs(l) do n = n + 1 end end return n end
+  fire("MAIL_INBOX_UPDATE"); local first = sales()
+  advance(700); fire("MAIL_INBOX_UPDATE")
+  check("audit D7: equal sales each count, once", first == 5 and sales() == 5)
+  -- a run with a logout in it
+  d.drun, d.runCur = {}, nil
+  INST = true; fire("PLAYER_ENTERING_WORLD"); for _ = 1, 5 do advance(60) end
+  local r = C:CurrentRun(); r.k = 3
+  T = T + 36000; INST = nil; fire("PLAYER_ENTERING_WORLD")
+  local k, e = next(d.drun)
+  check("audit D8: hours offline aren't hours in the dungeon", C:CurrentRun() == nil and e and e.act <= 400)
+  -- where the player stands: north first, like ForeverDB's spawns
+  UnitPosition = function() return -9465, 94, 0, 0 end
+  ForeverDB.spw.c88040 = { { 0, -9470, 90 } }
+  open({ { link = link(9001, "Forever Thing"), guid = cguid(88040, "A") } })
+  check("audit D10: a known spawn near the player is recognised", d.sp["c:88040"] == nil)
+  -- the auction house closed halfway
+  local house = { "Normal|x|1|Horde", "x", "Horde", {} }
+  C_AuctionHouse = { GetNumReplicateItems = function() return 100 end, GetReplicateItemInfo = function(i) if i < 40 then return "x", 1, 1, 1, true, 1, 1, 10, 1, 50, 0, "", "", "o", "o", 0, 2589 end end }
+  d.ah = {}
+  fire("AUCTION_HOUSE_SHOW"); fire("REPLICATE_ITEM_LIST_UPDATE")
+  for _, f in ipairs(frames) do if f.OnUpdate then f.OnUpdate(f, 0.01) end end
+  local houses = 0 for _, h in pairs(d.ah) do if h.scans and next(h.scans) then houses = houses + 1 end end
+  check("audit D11: less than nine tenths of a house read is no scan", houses == 0)
+  -- sold out, the wrong game, the next patch
+  merch = { { link = link(9100, "Rare Pattern"), price = 700, stack = 1 } }
+  local realM = GetMerchantItemInfo
+  GetMerchantItemInfo = function() return nil, nil, 700, 1, 0 end
+  local realG = UnitGUID
+  UnitGUID = function() return cguid(88050, "A") end
+  units.npc = { guid = cguid(88050, "A"), name = "Vendor", lvl = 20 }
+  fire("MERCHANT_SHOW"); advance(1)
+  check("audit D18: sold out is still a limited item", d.vend[88050] and d.vend[88050][9100][3] == 0)
+  GetMerchantItemInfo, UnitGUID = realM, realG; units = realUnits
+  local realB = GetBuildInfo
+  GetBuildInfo = function() return "12.0.7", "1" end
+  local wrong = C:Enabled()
+  GetBuildInfo = function() return "1.61.0", "1" end
+  local iss = C:CheckInstall(true)
+  check("audit D9/D17: nothing is recorded on another game; Forever's next patch is still Forever", not wrong and C:Enabled()
+    and not (iss[1] or ""):find("this game client"))
+  GetBuildInfo = realB
+  GameTooltip, GameTooltipTextLeft1, C_AuctionHouse = nil, nil, nil
+  for _, t in ipairs({ "drun", "ah", "ahsold", "ahseen" }) do d[t] = {} end
+end
+
 -- receipt: clear after sending
 fire("PLAYER_LOGOUT")
 local d = DBCollectorData

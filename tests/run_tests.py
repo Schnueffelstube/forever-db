@@ -1092,6 +1092,19 @@ def audit_2612(tmp, check):
     check("audit B23: only an id that fits its file name counts as an uploader's own", CB.upload_ids([(U1 + ".x", "DBCollectorData", {"id": "victim000001"}), (U2, "DBCollectorData", {"id": "bbbbbb111111"})]) == {"bbbbbb111111"})
     check("audit B26/B27: Discordant is a word; a second block behind a space is one", CB.good_text("Discordant Surge") and not CB.good_text("discord.gg/x")
           and FU.other_blocks("DBCollectorData = {}\n CommandCenterCollect = {}") and not FU.other_blocks('DBCollectorData = {\n\t["a"] = 1,\n}\n'))
+    # --- what the collector got wrong before, taken out of what is kept
+    many = lambda c: {"gold": {str(i): {"n": 2, "c": c, "lo": c or None} for i in range(1, 8)}}
+    three = [("dbc-a", "DBCollectorData", many(40)), ("dbc-b", "DBCollectorData", many(0)), ("dbc-c", "DBCollectorData", {"gold": {"1": {"n": 1, "c": 0}, "2": {"n": 1, "c": 30}}})]
+    gx = B.merge_extra(three, {"qst": {}})["gold"]
+    check("audit D2: a recording whose coin was never readable doesn't pull the averages down; a few empty purses do count",
+          B.coinless(three) == {1} and gx[3]["n"] == 2 and gx[3]["c"] == 40 and gx[1]["n"] == 3)
+    pick = B.merge_recordings([("rec-a", "CommandCenterCollect", {"loot": {"c:5": {"n": 2, "i": {"16884": 1, "7": 1}}, "o:5": {"n": 1, "i": {"16884": 1}}}})])["loot"]
+    check("audit D3: junkboxes are no kill loot (a chest may have one)", pick["c:5"]["i"] == {7: 1} and pick["o:5"]["i"] == {16884: 1})
+    dk = {}
+    B.dungeon_tables(dk, [("a", "DBCollectorData", {"id": "a", "kxp": {"9": {"20:1": {"n": 2, "s": 200}}}}), ("b", "DBCollectorData", {"id": "b", "kxp": {"9": {"20:1": {"n": 2, "s": 400}}}})])
+    check("audit D4: a kill worth twice the same creature's at the same level was a rested one", dk["kxp"] == {9: {20: 100}})
+    ru = comb({"obj": {"5": ["Chest"]}, "npc": {}, "quest": {}}, [(U1, {"loc": "ruRU", "obj": {"5": ["Chest"], "6": ["\u0421\u0443\u043d\u0434\u0443\u043a"]}, "qst": {"9": {"n": "\u0414\u0430", "g": ["c:7"]}}})])[0][U1]
+    check("audit D6: names from a client in another language don't become the English ones", ru["obj"] == {"5": ["Chest"]} and ru["qst"] == {"9": {"g": ["c:7"]}})
     # --- the auction archive
     ck = EC.Checker({"item": {"5": ["Linen", 1]}, "loc": {"ruRU": {"item": {"5": "\u041b\u0451\u043d"}}}}, {}, [])
     now = int(__import__("time").time()) - 100
