@@ -40,7 +40,7 @@ PASS = ["qx", "nfac", "dng", "ind", "spwz", "wpath",   # single-source detail ta
         "zbord", "abord", "agrid", "tgrid",
         "qrw", "ptl", "qwk",
         "qgreet",                                                   # questgiver greetings (MaNGOS dumps)
-        "nyi",
+        "nyi", "inst",
         "trainer", "tspell", "vlim",
         "nsvc", "nevent", "gevent",                                 # NPC services (npcflag), event-only creatures (MaNGOS)
         "nspell",                                                   # what mobs cast (MaNGOS spell lists + EventAI)

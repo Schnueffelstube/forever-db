@@ -853,7 +853,7 @@ def audit_checks(tmp, check):
           FU.other_blocks('DBCollectorData = {\n}\nQuesticusCollect = {}\n') and not FU.other_blocks('DBCollectorData = {\n\t["a"] = 1,\n}\n'))
     # 2. relay keys must be a collector id; a broken relay or a broken file doesn't stop anything
     open(os.path.join(up, "dbc-uaaaaaaaaaaaaxcccccc-e1.lua"), "w").write(
-        'DBCollectorData = {\n\t["id"] = "cccccccccccc",\n\t["relay"] = {\n\t\t["x/dbc-16d32a1151c7-e9"] = { ["npc"] = { [7] = {"T", 1, 1, 0, 0} } },'
+        'DBCollectorData = {\n\t["build"] = "1.60.1-71619",\n\t["id"] = "cccccccccccc",\n\t["relay"] = {\n\t\t["x/dbc-16d32a1151c7-e9"] = { ["npc"] = { [7] = {"T", 1, 1, 0, 0} } },'
         '\n\t\t["dddddddddddd"] = { ["npc"] = { [8] = {"R", 1, 1, 0, 0} } },\n\t},\n}\n')
     open(os.path.join(up, "dbc-uaaaaaaaaaaaaxeeeeee-e1.lua"), "w").write('DBCollectorData = {\n\t["relay"] = "oops",\n\t["id"] = "eeeeeeeeeeee",\n}\n')
     open(os.path.join(up, "dbc-uaaaaaaaaaaaaxffffff-e1.lua"), "w").write('DBCollectorData = {\n\t["a"] = ,\n}\n')
@@ -1226,7 +1226,7 @@ def suggestion_checks(tmp, check):
           "qx": {"60": [None] * 9 + [[900, 903]], "61": [None] * 9 + [[901]]}}
     up = {"npc": {"7": ["Kobold Miner", 6, 7, 0, 2]}, "lootq": {
         "c:6": {"900": {"n": 30, "c": 12}, "901": {"n": 0, "c": 0}, "902": {"n": 5, "c": 5}, "903": {"n": 5, "c": 5}},
-        "o:9": {"901": {"n": 4, "c": 4}}, "c:7": {"900": {"n": 3, "c": 4}}, "i:9": {"900": {"n": 3, "c": 3}}}}
+        "o:9": {"901": {"n": 4, "c": 4}}, "c:7": {"900": {"n": 3, "c": 4}}, "i:9": {"900": {"n": 3, "c": 3}}}, "corpse": {"6": {"n": 50, "e": 10}, "7": {"n": 3, "e": 4}, "x": {"n": 1, "e": 0}}}
     files = [("dbc-u111111111111xaaaaaa-e1", "DBCollectorData", dict(up, build="1.60.1-71619")),
              ("dbc-u222222222222xbbbbbb-e1", "DBCollectorData", dict(up, build="1.15.8-60000")),
              ("dbc-u333333333333xcccccc-e1", "DBCollectorData", dict(up, build=None)),
@@ -1240,13 +1240,14 @@ def suggestion_checks(tmp, check):
           and out["dbc-relay-dddddddddddd"]["npc"] and not blocked
           and [r[:3] for r in c.log if r[2] == "build"] == [("held", "u222222222222", "build"), ("held", "u333333333333", "build")])
     check("the checkup keeps quest items a quest asks for, no others, no impossible counts",
-          one["lootq"] == {"c:6": {"900": {"n": 30, "c": 12}}, "o:9": {"901": {"n": 4, "c": 4}}})
+          one["lootq"] == {"c:6": {"900": {"n": 30, "c": 12}}, "o:9": {"901": {"n": 4, "c": 4}}} and one["corpse"] == {"6": {"n": 50, "e": 10}})
     rec = [("combed/dbc-u111111111111xaaaaaa-e1.json", "DBCollectorData",
-            {"loot": {"c:6": {"n": 300, "i": {"900": 12}}}, "lootq": {"c:6": {"900": {"n": 30, "c": 12}, "901": {"n": 10, "c": 9}}, "c:7": {"901": {"n": 25, "c": 0}}}})]
+            {"loot": {"c:6": {"n": 300, "i": {"900": 12}}}, "lootq": {"c:6": {"900": {"n": 30, "c": 12}, "901": {"n": 10, "c": 9}}, "c:7": {"901": {"n": 25, "c": 0}}}, "corpse": {"6": {"n": 50, "e": 10}, "7": {"n": 5, "e": 5}}})]
     o = B.build({"npc": {6: ["Kobold Vermin", None, 1, 2, 0], 7: ["Kobold Miner"]}, "item": {900: ["Candle", 1, 0, 1, 12, 0], 901: ["Dust", 1, 0, 1, 12, 0]},
                  "drop": {900: [[6, 100], [8, 3000]], 901: [[7, 500]]}}, B.merge_recordings(rec))
     check("a quest item's rate comes from the corpses of players who needed it, once there are enough",
           o["drop"][900] == [[6, 4000], [8, 3000]] and o["seenq"] == {"c6": {900: [12, 30]}, "c7": {901: [0, 25]}} and o["seen"]["c6"][900] == [12, 300])
+    check("empty corpses are published beside the rates, not mixed into them", o["empty"] == {6: [10, 50]})
     check("... too few say nothing yet, and none in a few corpses doesn't take a known drop away", o["drop"][901] == [[7, 500]])
     check("one odd quest-item table doesn't stop the build", len(B.usable([("x/dbc-a-e1", "DBCollectorData", {"lootq": {"?": {"5": {"n": 3, "c": 1}}}})])) == 0
           and len(B.usable(rec)) == 1)

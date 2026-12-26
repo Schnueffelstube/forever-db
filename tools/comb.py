@@ -48,6 +48,7 @@ TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "
           "gift",                                                                                 # gossip hand-overs (v7)
           "lootw",                                                                                # weekly loot tallies (v8)
           "lootq",                                                                                # quest items: only corpses looted while needed
+          "corpse",                                                                               # own kills, how many corpses were empty
           "hz",                                                                                   # where players stood to interact (EverArrow r62)
           "dg",                                                                                   # dungeon rooms: landmarks, doors, joins (EverArrow r83)
           "froute",                                                                               # farming loops set by hand (EyeKneed r70)
@@ -776,6 +777,19 @@ class Comb:
                 self.note("ok", s, "lootq", k, "", st)
             if keep:
                 out["%s:%d" % src] = keep
+        return out or None
+
+    def t_corpse(self, tbl, s, st):
+        """{npc: {n, e}}: the player's own kills while alone, and how many corpses were empty"""
+        out = {}
+        for k, e in tbl.items():
+            e = as_dict(e)
+            n, c = e.get("n"), e.get("e")
+            if not good_id(k) or not num(n) or not num(c) or not 0 < n <= MAX_KILLS or not 0 <= c <= n:
+                self.note("removed", s, "corpse", k, "impossible count", st)
+                continue
+            out[str(good_id(k))] = {"n": int(n), "e": int(c)}
+            self.note("ok", s, "corpse", k, "", st)
         return out or None
 
     def t_skinl(self, tbl, s, st):

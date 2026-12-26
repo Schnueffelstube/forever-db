@@ -57,9 +57,12 @@ local C = { version = VERSION, addon = ADDON, takeover = {} }
 _G.DBCollector = C
 
 local TABLES = { "loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "ftime", "ah", "ahsold",
-  "drun", "kxp", "gift", "lootw", "lootq" }
+  "drun", "kxp", "gift", "lootw", "lootq", "corpse" }
 -- lootq[key][item] = { n, c }: a quest's item only drops for somebody who is on the quest and still needs it, so its rate is
--- counted apart: n corpses looted while it was needed, c that had it (2026-12-26; loot keeps counting everything as before)
+-- counted apart: n of your own kills while it was needed (empty corpses too), c that had it (2026-12-26; loot keeps counting
+-- everything as before)
+-- corpse[npc] = { n, e }: your own kills while alone, and how many corpses were empty - those never open a loot window, so loot
+-- and gold are per corpse WITH loot (Vipery's report, 2026-12-26)
 -- (v8) lootw[week][key] = { n, i }: the same loot tallies per week (time() / 604800), the last LOOTW_WEEKS weeks only,
 -- so the database can give a recent drop rate beside the all-time one
 local WEEK, LOOTW_WEEKS = 604800, 5
@@ -700,6 +703,34 @@ local function noteQuestLoot(d, kind, sid, key, needed, got)
     end
   end
 end
+-- your own kills: a corpse with nothing on it opens no loot window, so it is looked at a moment after the kill
+local killed, killedN = {}, 0
+local function onKill(attacker, target)
+  attacker, target = clean(attacker), clean(target)
+  local me, pet = UnitGUID and clean(UnitGUID("player")), UnitGUID and clean(UnitGUID("pet"))
+  if type(attacker) ~= "string" or (attacker ~= me and attacker ~= pet) or not coreOn() or not (CanLootUnit and C_Timer and C_Timer.After) then return end
+  local kind, sid = parseGUID(target)
+  if kind ~= "c" or not sid then return end
+  if killedN >= 200 then
+    killed, killedN = {}, 0
+  end
+  killed[target], killedN = true, killedN + 1
+  C_Timer.After(1.5, function()
+    if not coreOn() then return end
+    local d = D()
+    local ok, has = pcall(CanLootUnit, target)
+    has = ok and clean(has)
+    local looted = d.recent[target] ~= nil
+    if not looted and has ~= true and has ~= false then return end      -- out of sight: nobody knows
+    if not (IsInGroup and IsInGroup()) then                             -- (in a group somebody else may have emptied it)
+      local e = d.corpse[sid] or { n = 0, e = 0 }
+      e.n = e.n + 1
+      if not looted and not has then e.e = e.e + 1 end
+      d.corpse[sid] = e
+    end
+    if not looted and not has then noteQuestLoot(d, "c", sid, "c:" .. sid, neededItems(), {}) end
+  end)
+end
 local function onLoot()
   local core, extra = coreOn(), extraOn()
   if not (core or extra) or not GetNumLootItems then return end
@@ -798,7 +829,7 @@ local function onLoot()
           w.n = w.n + 1
           for it, c in pairs(items[guid] or {}) do w.i[it] = (w.i[it] or 0) + c end
           d.lootw[wk][key] = w
-          if kind == "c" or kind == "o" then
+          if kind == "c" and killed[guid] or kind == "o" then       -- (only kills whose empty corpses count as well)
             needed = needed or neededItems()
             noteQuestLoot(d, kind, sid, key, needed, items[guid] or {})
           end
@@ -2064,6 +2095,7 @@ C.NoteSoftObject = noteSoftObject
 
 local lootDone, lastMo = false, 0
 local H = {}
+H.PARTY_KILL = onKill
 H.LOOT_OPENED = function() gossipClear(); pcall(runLoot); if lootDone then return end lootDone = true; onLoot() end
 H.LOOT_CLOSED = function() lootDone = false end
 H.PLAYER_ENTERING_WORLD = function() lootDone = false; runTick() end

@@ -40,7 +40,7 @@ SPOT_NEAR = 15
 SPOT_MAX = 400            # recorded spots per map (deduplicated SPOT_NEAR apart)
 
 
-DBC_TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "gift", "lootw", "lootq")   # DBCollectorData
+DBC_TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "gift", "lootw", "lootq", "corpse")   # DBCollectorData
 SCHEMA = 1              # meta.schema: tables addons read only gain fields within one schema (API.md)
 QUEST_LOOT_MIN = 20     # corpses looted while a quest item was needed before its rate is published (seenq, drop)
 RECENT_WEEKS = 4        # seenr: loot from the current week and the 3 before it (about the last 30 days)
@@ -109,7 +109,7 @@ def load_recordings(folders):
                     v.pop("rpend", None)
                     recs.append((path, var, v))
                     relay = as_dict(relay) if isinstance(relay, (dict, list)) else {}
-                    if var == "DBCollectorData" and v.get("build") is not None and not forever_client(v):
+                    if var == "DBCollectorData" and not forever_client(v):
                         relay = {}                   # carried by a copy that runs in another game (2026-12-26)
                     for h, r in sorted(relay.items(), key=lambda kv: str(kv[0])):
                         # a relay key is the first collector's id (or Questicus' sender hash); it becomes part of a
@@ -426,7 +426,7 @@ def merge_recordings(recs, others=()):
     """others = paths of other players' (combed) recordings: their names only fill a name nobody else gave
     (audit 2026-12-13: a German client's "Seidenstoff" must never replace "Silk Cloth")."""
     agg = {"loot": {}, "vend": {}, "qst": {}, "npc": {}, "obj": {}, "sp": {}, "item": {}, "qsp": {}, "qsrc": {},
-           "ptl": {}, "qwk": {}, "removed": {}, "svc": {}, "gift": {}, "_oname": set(), "_ovote": {}, "lootw": {}, "lootq": {}}
+           "ptl": {}, "qwk": {}, "removed": {}, "svc": {}, "gift": {}, "_oname": set(), "_ovote": {}, "lootw": {}, "lootq": {}, "corpse": {}}
     others = set(others)
     for path, _, r in recs:
         other = path in others
@@ -456,6 +456,12 @@ def merge_recordings(recs, others=()):
                     a = agg["lootq"].setdefault(key, {}).setdefault(int(it), [0, 0])
                     a[0] += min(int(e["c"]), int(e["n"]))
                     a[1] += int(e["n"])
+        for npc, e in as_dict(r.get("corpse")).items():           # own kills: how many corpses were empty
+            e = as_dict(e)
+            if str(npc).isdigit() and is_num(e.get("n")) and is_num(e.get("e")):
+                a = agg["corpse"].setdefault(int(npc), [0, 0])
+                a[0] += min(int(e["e"]), int(e["n"]))
+                a[1] += int(e["n"])
         for npc, lst in as_dict(r.get("vend")).items():
             # per item, the newest recording wins (DBCollector only sends the rows that are new or changed,
             # so a vendor's list is put together from every recording, not taken whole from the newest)
@@ -1605,6 +1611,8 @@ def build(base, agg):
             else:
                 cur[1] = ch                      # and its chance always replaces the base / Drop Tables one
             lst.sort(key=lambda p: -p[1])
+    # empty corpses (2026-12-26): seen, gold and the recorded chances are per corpse WITH loot; empty = [empty, kills looked at]
+    db["empty"] = {npc: [e, n] for npc, (e, n) in (agg.get("corpse") or {}).items() if n >= QUEST_LOOT_MIN}
     # quest items counted by players who needed them (2026-12-26): the real rate, once enough corpses were looted
     db["seenq"] = {}
     for key, items in (agg.get("lootq") or {}).items():

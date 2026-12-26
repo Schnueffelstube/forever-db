@@ -160,9 +160,16 @@ do
   C_Item.GetItemNameByID = function(id) return ({ [772] = "Large Candle", [773] = "Gold Dust", [774] = "Old Map", [775] = "Rock" })[id] end
   ForeverDB.qx = { [60] = { [10] = { 772 } }, [61] = { [10] = { 773, 774 } }, [62] = { [10] = { 775 } } }
   ForeverDB.drop = { [772] = { { 6, 4000 } } }
-  local n = 0
-  local function corpse(...)
+  local n, empty = 0, {}
+  units.player = { guid = "Player-1-ABC" }
+  CanLootUnit = function(g) if empty[g] == "?" then return nil end return not empty[g], true end
+  local function kill(e, by)
     n = n + 1
+    empty[cguid(6, "Q" .. n)] = e
+    fire("PARTY_KILL", by or "Player-1-ABC", cguid(6, "Q" .. n))
+  end
+  local function corpse(...)
+    kill()
     loot = {}
     for _, it in ipairs({ ... }) do loot[#loot + 1] = { link = link(it, "x"), guid = cguid(6, "Q" .. n) } end
     fire("LOOT_OPENED"); fire("LOOT_CLOSED")
@@ -178,13 +185,27 @@ do
   objs[60][2].finished = true
   corpse(25)
   check("the count stops when the objective is done", q()[772].n == 4 and q()[773].n == 3)
+  -- empty corpses open no window: they count too, but only your own kills, and only when the game can tell
+  kill(true); kill("?"); kill(true, "Player-1-MATE"); advance(2)
+  check("an empty corpse of your own counts for the item you need", q()[773].n == 4 and q()[773].c == 1)
+  local cp = DBCollectorData.corpse[6]
+  check("... and in the kills looked at: 5 looted ones and 1 empty", cp and cp.n == 6 and cp.e == 1)
+  IsInGroup = function() return true end
+  kill(true); advance(2)
+  IsInGroup = function() return false end
+  check("in a group only the quest item counts, somebody else may have emptied the corpse", cp.n == 6 and q()[773].n == 5)
+  loot = { { link = link(773, "x"), guid = cguid(6, "OTHER") } }
+  fire("LOOT_OPENED"); fire("LOOT_CLOSED")
+  check("somebody else's kill isn't counted for the quest item", q()[773].n == 5)
+  q()[773].n = 3
   fire("UNIT_SPELLCAST_SUCCEEDED", "player", nil, 8613)
   corpse(773)
   check("skinning isn't counted", q()[773].n == 3)
   C_QuestLog.GetInfo = function() error("secret") end
   corpse(25)
-  check("a quest log that can't be read stops nothing", q()[773].n == 3 and DBCollectorData.loot["c:6"].n == 7)
+  check("a quest log that can't be read stops nothing", q()[773].n == 3 and DBCollectorData.loot["c:6"].n == 8)
   -- (leave everything as it was for the tests below)
+  units.player, CanLootUnit, DBCollectorData.corpse = nil, nil, {}
   C_QuestLog, C_Item.GetItemNameByID, ForeverDB.qx, ForeverDB.drop = nil, nil, nil, nil
   DBCollectorData.loot["c:6"], DBCollectorData.gold[6] = { n = 1, i = { [25] = 1, [9001] = 1 } }, { n = 1, c = 105, lo = 105, hi = 105 }
   DBCollectorData.lootw[wk]["c:6"] = { n = 1, i = { [25] = 1, [9001] = 1 } }
