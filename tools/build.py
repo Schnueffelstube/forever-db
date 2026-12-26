@@ -63,6 +63,13 @@ def as_dict(v):
     return v or {}
 
 
+def cells(v, stop):
+    """the values 1 .. stop - 1 of a row read as a table (one with a hole in it: {[1] = "Wolf", [3] = 9}); a kept copy
+    has text keys"""
+    v = as_dict(v)
+    return [v.get(k, v.get(str(k))) for k in range(1, stop)]
+
+
 def load_recordings(folders):
     recs = []
     relayed = {}
@@ -134,7 +141,8 @@ def load_recordings(folders):
 def drop_relayed_uploaders(recs):
     """A collector that uploads its own recording (its id is in a dbc-*.lua file) is left out of what other
     players carried for it, or its findings would count twice."""
-    ids = {str(v.get("id")) for _, var, v in recs if var == "DBCollectorData" and v.get("id")}
+    from comb import upload_ids
+    ids = upload_ids(recs)
     out = []
     for path, var, v in recs:
         m = re.match(r"dbc-relay-(\w+)", os.path.basename(path))
@@ -162,8 +170,22 @@ def _is_map(path):
     return len(path) == 1 or (len(path) == 2 and path[0] == "qrw") or (len(path) == 3 and path[0] == "qinfo" and path[2] == "xl")
 
 
+# {table: how deep its entries are} replaced as a whole by the newest: hand-drawn things and timed flights
+WHOLE = {"froute": 2, "fpath": 2, "zbord": 2, "ftime": 2, "walls": 3, "floors": 3, "links": 3}
+# lowest money, lowest level a quest was offered at, "back by then": these only go down
+LOWEST = {("gold", "lo"), ("qinfo", "minlv"), ("resp", "hi")}
+
+
+def num_of(v):
+    return v if isinstance(v, (int, float)) and not isinstance(v, bool) else 0
+
+
+def stamp(e):
+    return num_of(e.get("t")) or num_of(e.get("at"))
+
+
 def high_water(old, new, path=()):
-    """Merge two snapshots of the same recording: numbers never go down, dict keys are only added, spot lists
+    """Merge two snapshots of the same recording: numbers never go down (but LOWEST), dict keys are only added, spot lists
     gain the new spots, other lists / rows and text take the newest non-empty value."""
     # an empty Lua table is read as [], and {[1] = x, [2] = y} as [x, y]. A recorder that starts afresh has {} for every
     # table: that never takes out what was kept (2026-12-25; only NOW_TABLES go empty). A map (_is_map) is one whichever
@@ -174,8 +196,10 @@ def high_water(old, new, path=()):
         if list in (type(old), type(new)) and _is_map(path):
             old, new = json_keys(as_dict(old)), json_keys(as_dict(new))
     if isinstance(old, dict) and isinstance(new, dict):
-        if len(path) == 2 and path[0] == "froute":       # a hand-set loop: one whole entry, the newest (a "del" goes too)
-            return new if (new.get("t") or 0) >= (old.get("t") or 0) else old
+        if len(path) == WHOLE.get(path[0] if path else None):   # one whole entry, the newest (so a "del" goes too)
+            return new if stamp(new) >= stamp(old) else old
+        if len(path) == 2 and path[0] == "qwork":        # an average over n runs: the one over the most
+            return new if num_of(new.get("n")) >= num_of(old.get("n")) else old
         out = dict(old)
         for k, v in new.items():
             out[k] = high_water(old[k], v, path + (k,)) if k in old else v
@@ -215,7 +239,7 @@ def high_water(old, new, path=()):
     if isinstance(old, bool) or isinstance(new, bool):
         return new if new is not None else old
     if isinstance(old, (int, float)) and isinstance(new, (int, float)):
-        return max(old, new)
+        return min(old, new) if len(path) == 3 and (path[0], path[2]) in LOWEST else max(old, new)
     return new if new not in (None, "") else old
 
 
@@ -239,6 +263,13 @@ def name_code(k):
 def no_names(v):
     """Questicus' route log had the character's name as its key before its repo update #339: the number Questicus writes
     now goes in its place, here and in what older versions still send (this repo is public). No step is lost."""
+    if isinstance(v, dict):
+        # a tooltip addon's coloured line taken for a name has a character's name in it (audit 2026-12-26)
+        for t in ("obj", "npc", "item"):
+            rows = v.get(t)
+            bad = [k for k, e in rows.items() if "|c" in str(e[0] if isinstance(e, list) and e else e)] if isinstance(rows, dict) else ()
+            if bad:
+                v = dict(v, **{t: {k: e for k, e in rows.items() if k not in bad}})
     r = v.get("route") if isinstance(v, dict) else None
     if not isinstance(r, dict) or all(str(k).startswith("#") for k in r):
         return v
@@ -281,9 +312,14 @@ def keep_recordings(recs, folder):
         if isinstance(v, dict) and any(k in v for k in AH_TABLES):
             # auction house scans are archived by tools/economy.py (GitHub releases), never kept in git
             v = {k: x for k, x in v.items() if k not in AH_TABLES}
-        merged = high_water(kept[name], v) if name in kept else v
+        try:
+            merged = high_water(kept[name], v) if name in kept else v
+        except (TypeError, ValueError, KeyError, IndexError, AttributeError, RecursionError) as e:
+            print("::warning::%s left out, the kept copy stays: %s" % (name, str(e)[:120]))
+            continue
         if kept.get(name) != merged:
-            kept[name] = merged
+            # (the way a reload gives it back, or the next build would sort ties differently: a release with no news)
+            kept[name] = merged = json.loads(json.dumps(merged, sort_keys=True))
             write(name)
             changed += 1
     print("recordings kept: %d (%d updated) in %s" % (len(kept), changed, folder))
@@ -305,6 +341,23 @@ def newest_time(v, limit):
         elif isinstance(x, (int, float)) and not isinstance(x, bool) and best < x <= limit and x > 1.7e9:
             best = int(x)
     return best
+
+
+def usable(recs):
+    """other players' recordings the build can read, each tried on its own: one odd row the checkup didn't know must
+    never stop every build (audit 2026-12-26)"""
+    out = []
+    for rec in recs:
+        try:
+            agg = merge_recordings([rec], {rec[0]})
+            merge_extra([rec], agg)
+            for t in ("loot", "sp"):
+                for k in agg.get(t) or ():
+                    who(k)
+            out.append(rec)
+        except Exception as e:
+            print("::warning::%s left out of this build: %s %s" % (os.path.basename(str(rec[0])), type(e).__name__, str(e)[:120]))
+    return out
 
 
 def own_quiet(recs, now):
@@ -393,11 +446,12 @@ def merge_recordings(recs, others=()):
                     if v not in a[k]:
                         a[k].append(v)
         for npc, e in as_dict(r.get("npc")).items():
-            e = e if isinstance(e, list) else [as_dict(e).get(k) for k in range(1, 6)]
+            e = e if isinstance(e, list) else cells(e, 6)
             e = (e + [None] * 5)[:5]
             a = agg["npc"].get(int(npc))
             if a is None:
-                agg["npc"][int(npc)] = list(e)
+                # (a level of -1 is "??": too high for that player, not a level)
+                agg["npc"][int(npc)] = [e[0]] + [None if isinstance(v, (int, float)) and v <= 0 else v for v in e[1:3]] + e[3:]
                 if other:
                     agg["_oname"].add(("npc", int(npc)))
             else:
@@ -414,7 +468,7 @@ def merge_recordings(recs, others=()):
                 a[3] = e[3] if e[3] is not None else a[3]
                 a[4] = e[4] if e[4] is not None else a[4]
         for oid, e in as_dict(r.get("obj")).items():
-            e = e if isinstance(e, list) else [as_dict(e).get(1)]
+            e = e if isinstance(e, list) else cells(e, 2)
             if e and e[0] and (not other or int(oid) not in agg["obj"] or ("obj", int(oid)) in agg["_oname"]):
                 agg["obj"][int(oid)] = [e[0]]
                 if other:
@@ -470,7 +524,7 @@ def merge_recordings(recs, others=()):
                 a[0] += s * n
                 a[1] += n
         for it, e in as_dict(r.get("item")).items():
-            e = e if isinstance(e, list) else [as_dict(e).get(1), as_dict(e).get(2)]
+            e = e if isinstance(e, list) else cells(e, 3)
             if e and e[0] and (not other or int(it) not in agg["item"] or ("item", int(it)) in agg["_oname"]):
                 agg["item"][int(it)] = [e[0], e[1] if len(e) > 1 else None]
                 if other:
@@ -487,7 +541,7 @@ def merge_recordings(recs, others=()):
             continue
         for kind in ("npc", "obj", "item"):
             for k, e in as_dict(r.get(kind)).items():
-                name = (e[0] if isinstance(e, list) and e else as_dict(e).get(1)) if e else None
+                name = (e[0] if isinstance(e, list) and e else cells(e, 2)[0]) if e else None
                 if isinstance(name, str) and name and str(k).isdigit():
                     agg["_ovote"].setdefault((kind, int(k)), {}).setdefault(name, set()).add(who_)
     return agg
@@ -577,9 +631,10 @@ def merge_extra(recs, agg):
                          "rare", "oskill", "itemx", "ctype", "resp", "vendx", "osummon", "zcross", "nspawn", "fpath", "froute", "zcrossDel", "zbord", "walls",
                          "qtext", "qgreet", "de", "floors", "links", "hz", "dg", "ship", "npcok", "npcmiss")}
     from comb import sender_of, ship_ride
-    for path_, _, r in recs:
+    for path_, var_, r in recs:
         # where players stood to interact (EverArrow r62 via DBCollectorData.nav.hz): every spot, with who saw it
         who_ = sender_of(path_)
+        own_ = not from_others(path_, var_)
         # dungeon rooms (EverArrow r83 via DBCollectorData.nav.dg, R-7): a nav block is EverArrow's live tally, sent
         # whole each time, so one sender's copies are merged with the highest count (never added up); the build adds
         # senders together. x["dg"][inst][part][key] = {sender: count}
@@ -634,7 +689,7 @@ def merge_extra(recs, agg):
             a["n"] += int(e.get("n") or 0)
             a["c"] += int(e.get("c") or 0)
             for k, f in (("lo", min), ("hi", max)):
-                if e.get(k) is not None:
+                if isinstance(e.get(k), (int, float)):
                     a[k] = e[k] if a[k] is None else f(a[k], e[k])
         for src, dst in (("skinl", "skinl"), ("fishl", "fishl")):
             for key, e in as_dict(r.get(src)).items():
@@ -726,21 +781,21 @@ def merge_extra(recs, agg):
                                                   for j in range(0, len(lst), 2)):
                         lst += [px, py]
         for eid, e in as_dict(r.get("enc")).items():
-            e = e if isinstance(e, list) else [as_dict(e).get(k) for k in range(1, 4)]
+            e = e if isinstance(e, list) else cells(e, 4)
             x["enc"][int(eid)] = e
         for npc, l in as_dict(r.get("rare")).items():
             l = l if isinstance(l, list) else list(as_dict(l).values())
             a = x["rare"].setdefault(int(npc), [])
             for s in l:
-                s = s if isinstance(s, list) else [as_dict(s).get(k) for k in range(1, 5)]
+                s = s if isinstance(s, list) else cells(s, 5)
                 if s and s[0] and s not in a:
                     a.append(s)
         for oid, e in as_dict(r.get("oskill")).items():
-            e = e if isinstance(e, list) else [as_dict(e).get(1), as_dict(e).get(2)]
+            e = e if isinstance(e, list) else cells(e, 3)
             if e and e[0]:
                 x["oskill"][int(oid)] = e
         for it, e in as_dict(r.get("itemx")).items():
-            e = e if isinstance(e, list) else [as_dict(e).get(k) for k in range(1, 10)]
+            e = e if isinstance(e, list) else cells(e, 10)
             if e and e[0]:
                 x["itemx"][int(it)] = e
         # vendors as players saw them (Record.lua): the newest visit of each vendor wins
@@ -830,7 +885,7 @@ def merge_extra(recs, agg):
                 lst = x["zcross"].setdefault((int(cont), str(pk)), [])
                 for j in range(0, len(pts) - 1, 2):
                     if isinstance(pts[j], (int, float)) and isinstance(pts[j + 1], (int, float)):
-                        lst.append((float(pts[j]), float(pts[j + 1])))
+                        lst.append((float(pts[j]), float(pts[j + 1]), who_, own_))
         # respawn times measured at quest spots (Spots.lua): sum / count, shortest, "not back after"
         for key, e in as_dict(r.get("resp")).items():
             e = as_dict(e)
@@ -842,7 +897,7 @@ def merge_extra(recs, agg):
             if e.get("hi"):        # "found back by then": the respawn is at most this
                 a["hi"] = min(a.get("hi") or 1e9, float(e.get("hi")))
         for npc, e in as_dict(r.get("ctype")).items():
-            e = e if isinstance(e, list) else [as_dict(e).get(1), as_dict(e).get(2)]
+            e = e if isinstance(e, list) else cells(e, 3)
             if e and e[0]:
                 x["ctype"][int(npc)] = e
     # an NPC really offering a quest makes it a giver (fixes missing / wrong givers)
@@ -895,7 +950,7 @@ def apply_extra(db, x, names=frozenset()):
     db["fcost"] = {npc: {"at": e.get("at"), "nodes": {str(n): (v if isinstance(v, list) else list(as_dict(v).values()))[:3]
                                                        for n, v in as_dict(e.get("nodes")).items()}}
                    for npc, e in x["fcost"].items()}
-    db["trn"] = {npc: {str(n): (v if isinstance(v, list) else [as_dict(v).get(k) for k in range(1, 5)])
+    db["trn"] = {npc: {str(n): (v if isinstance(v, list) else cells(v, 5))
                        for n, v in as_dict(e.get("s")).items()} for npc, e in x["trn"].items()}
     # class training: every ability's cost and level per class, from class trainers players opened
     # ("Name (Rank 2)" -> [cost copper, level]); older recordings keep the state in the name: dropped
@@ -907,7 +962,7 @@ def apply_extra(db, x, names=frozenset()):
             continue
         t = train.setdefault(str(cls), {})
         for n, v in as_dict(e.get("s")).items():
-            v = v if isinstance(v, list) else [as_dict(v).get(k) for k in range(1, 5)]
+            v = v if isinstance(v, list) else cells(v, 5)
             name = re.sub(r" \((available|unavailable|used)\)$", "", str(n))
             if v and v[0] is not None and len(v) > 1 and v[1] is not None:
                 cur = t.get(name)
@@ -1052,14 +1107,15 @@ def apply_extra(db, x, names=frozenset()):
     zc = {}
     for (cont, pk), pts in sorted(x["zcross"].items()):
         cl = []
-        for px, py in pts:
+        for px, py, sender, own in pts:
             for c in cl:
                 if (c[0] / c[2] - px) ** 2 + (c[1] / c[2] - py) ** 2 < 40 * 40:
-                    c[0] += px; c[1] += py; c[2] += 1
+                    c[0] += px; c[1] += py; c[2] += 1; c[3].add(sender); c[4] = c[4] or own
                     break
             else:
-                cl.append([px, py, 1])
-        cl.sort(key=lambda c: -c[2])
+                cl.append([px, py, 1, {sender}, own])
+        # our own first, then what most different players walked (one player's repeats can't push the others out)
+        cl.sort(key=lambda c: (not c[4], -len(c[3]), -c[2]))
         flat = []
         for c in cl[:12]:
             flat += [int(round(c[0] / c[2])), int(round(c[1] / c[2]))]
@@ -1321,9 +1377,9 @@ def droptables_tables(db, dt):
 
 
 def who(key):
-    """'c:123' -> ('c', 123)"""
-    k, _, i = str(key).partition(":")
-    return k, int(i)
+    """'c:123' or 'c123' -> ('c', 123)"""
+    key = str(key).replace(":", "")
+    return key[:1], int(key[1:])
 
 
 # Undercity (uiMap 1458) lies under Tirisfal's Ruins of Lordaeron: same x / y, only the height tells them apart
@@ -1408,7 +1464,7 @@ def build(base, agg):
     # quests never in the game (fixes.json "q<id>", e.g. 7741 "<NYI> <TXT>"): no quest row, giver, ender or chain
     nyq = {int(k[1:]) for k in (db.get("nyi") or {}) if str(k).startswith("q") and str(k)[1:].isdigit()}
     for q in nyq:
-        for t in ("quest", "qg", "qe", "qx", "qsp", "qtxt"):
+        for t in ("quest", "qg", "qe", "qx", "qsp", "qtext", "qrw"):
             if isinstance(db.get(t), dict):
                 db[t].pop(q, None)
                 db[t].pop(str(q), None)
@@ -1438,7 +1494,7 @@ def build(base, agg):
                     b[0] = n
             elif e[0]:
                 b[0] = e[0]
-            if isinstance(e[1], int) and e[1] != 0:
+            if isinstance(e[1], int) and e[1] > 0:
                 b[2], b[3] = e[1], e[2]
             if e[3] is not None:
                 b[4] = e[3]
@@ -1518,7 +1574,7 @@ def build(base, agg):
             vl = db["vend"].setdefault(it, [])
             if npc not in vl:
                 vl.append(npc)
-            v = v if isinstance(v, list) else [as_dict(v).get(k) for k in range(1, 5)]
+            v = v if isinstance(v, list) else cells(v, 5)
             db["vp"].setdefault(npc, {})[it] = (v + [None] * 4)[:4]
     # gossip hand-overs: gift[key] = [items] (creature "c123" / object "o456"), only for known npcs / objects / items
     for key, items in (agg.get("gift") or {}).items():
@@ -1585,7 +1641,7 @@ def remove_spots(db, removed):
     """Delete spw / spm points near the spots players removed in game."""
     n = 0
     for key, spots in removed.items():
-        world = [(int(float(e.get("i") or -1)), float(e.get("x") or 0), float(e.get("y") or 0)) for e in spots if e.get("i") is not None]
+        world = [(int(float(e["i"])), float(e.get("x") or 0), float(e.get("y") or 0)) for e in spots if e.get("i") is not None]
         maps = [(int(float(e.get("m"))), int(float(e.get("mx"))), int(float(e.get("my")))) for e in spots
                 if e.get("m") not in (None, False) and e.get("mx") is not None and e.get("my") is not None]
         groups = db.get("spw", {}).get(key)
@@ -2127,6 +2183,12 @@ def _median(xs):
     return xs[m] if len(xs) % 2 else (xs[m - 1] + xs[m]) / 2
 
 
+def _most(names, db):
+    """a dungeon's name out of players' runs: an English one (the area table's) before another language's, then the commonest"""
+    en = {r[0] for r in (db.get("area") or {}).values() if isinstance(r, list) and r}
+    return max(sorted(set(names)), key=lambda n: (n in en, names.count(n))) if names else None
+
+
 def dungeon_tables(db, recs):
     """DBCollector v6 runs (drun) and XP per kill (kxp) from every player -> ForeverDB tables:
     dstat["<map>"] (or "<map>:<difficulty>" for difficulties other than 0 / 1) = statistics per dungeon / raid,
@@ -2189,7 +2251,7 @@ def dungeon_tables(db, recs):
                  "ta": _median([(r.get("act") or 0) / 60 for r in sub]), "t": _median([minutes(r) for r in sub if r in cleared])}
             return {k2: (round(v, 1) if isinstance(v, float) else v) for k2, v in o.items() if v is not None}
         e = stats(rs)
-        e.update({"n": next((r["n"] for r in rs if isinstance(r.get("n"), str)), None), "clr": len(cleared), "most": most,
+        e.update({"n": _most([r["n"] for r in rs if isinstance(r.get("n"), str)], db), "clr": len(cleared), "most": most,
                   "dd": round(sum(r.get("dd") or 0 for r in rs) / len(rs), 2),
                   "lv": _median([r.get("lv0") for r in rs]), "g": _median([r.get("g") for r in rs])})
         bosses = {}
@@ -2325,6 +2387,8 @@ def more_tables(db, agg, recs=()):
     # quests the game replaced with a newer version: no quest details (qx) while a quest with the same title has
     # them, and nobody met them in game. Left out; qreplaced[old] = new.
     recorded = set((db.get("qinfo") or {}).keys()) | {q for q, e in (db.get("qtext") or {}).items() if isinstance(e, dict) and e.get("rec")}
+    # (what ForeverDB's collector and Command Center record of a quest counts just the same)
+    recorded |= {int(q) for t in ("qst", "qsp", "qsrc", "qwk") for q in (agg.get(t) or {})}
     titles = {}
     for q, row in (db.get("quest") or {}).items():
         if isinstance(row, list) and row and isinstance(row[0], str):
@@ -2629,6 +2693,11 @@ def apply_fixes(db, path, recorded_sp=None, removed=None):
                 if not any(abs(lst[j] - pts[k]) <= SPOT_NEAR and abs(lst[j + 1] - pts[k + 1]) <= SPOT_NEAR
                            for j in range(0, len(lst) - 1, 2)):
                     lst += [pts[k], pts[k + 1]]
+        for t, k_, m, x, y in db.get("_nspawn") or ():       # new spawn points players saw stay as well
+            if t == "m" and str(k_) == key and not removed_near(removed, key, m, x, y):
+                lst = spm[key].setdefault(int(m), [])
+                if not any(abs(lst[j] - x) <= SPOT_NEAR and abs(lst[j + 1] - y) <= SPOT_NEAR for j in range(0, len(lst) - 1, 2)):
+                    lst += [x, y]
         if key in db.get("spw", {}):
             del db["spw"][key]           # the corrected map spots replace the world spawns too
         n += 1
@@ -2749,7 +2818,7 @@ def main():
     quiet = own_quiet(recs, datetime.datetime.now(datetime.timezone.utc).timestamp())
     if quiet:
         print("::warning::our own recordings stopped: the newest entry is from %s, %d days ago - run CommandCenter-repo\\sync\\sync-recordings.ps1 on the PC" % quiet)
-    combed = drop_relayed_uploaders(load_combed(a.combed))     # a relayed copy of a collector that uploads itself: once
+    combed = usable(drop_relayed_uploaders(load_combed(a.combed)))     # a relayed copy of a collector that uploads itself: once
     recs += combed
     agg = merge_recordings(recs, {p for p, _, _ in combed})
     merge_extra(recs, agg)
@@ -2808,6 +2877,7 @@ def main():
         "hash": h[:16],
         "sources": a.source_note,
         "recordings": len(recs),
+        "removedSpots": (db.get("meta") or {}).get("removedSpots") or 0,
         "ownQuiet": list(quiet) if quiet else None,
         "combed": len(combed),
         "waitingForComb": len(waiting),

@@ -49,6 +49,16 @@ FIELDS = ("min", "median", "mean", "max", "p25", "p75", "qty", "auctions", "minb
 SPAM = re.compile(r"https?:|www\.|\|[cHTKrA]|[<>{}\\]", re.I)
 
 
+# the rule sets the collector writes (DBCollector.lua rulesOf), a realm's name (letters of any language, spaces, ' and -;
+# often empty) and its id: anything else is somebody's own text, which would end up in the addon (audit 2026-12-26)
+RULESET = re.compile(r"(\?|Normal|PvP|Roleplay|RP-PvP|Hardcore)(\+SF)?(\+S\d{1,3})?")
+REALM = re.compile(r"\??|[^\W\d_][\w' ()-]{0,39}")
+
+
+def good_house(rs, realm, rid):
+    return bool(RULESET.fullmatch(rs) and REALM.fullmatch(realm) and re.fullmatch(r"\?|[0-9]{0,9}", rid))
+
+
 def norm_ruleset(rs):
     return re.sub(r"\+S0(?=\+|$)", "", rs) if isinstance(rs, str) else rs
 
@@ -58,7 +68,13 @@ def day_of(t):
 
 
 def slug(house):
-    return re.sub(r"[^A-Za-z0-9+.-]+", "_", house).strip("_") or "house"
+    """a house's file name; a realm in other letters gets a hash of the whole key too, or two would share one file"""
+    s = re.sub(r"[^A-Za-z0-9+.-]+", "_", house).strip("_") or "house"
+    return s if re.fullmatch(r"[A-Za-z0-9+.?|' -]*", house) else s + "_" + hashlib.md5(house.encode("utf-8")).hexdigest()[:8]
+
+
+def as_dict(v):
+    return v if isinstance(v, dict) else {}
 
 
 def num(v):
@@ -137,6 +153,11 @@ class Checker:
         for iid, row in self.items.items():
             if isinstance(row, list) and row and isinstance(row[0], str):
                 self.names.setdefault(row[0].lower(), str(iid))
+        for lc in (db.get("loc") or {}).values():           # mail names the item in the player's language
+            for iid, n in ((lc or {}).get("item") or {}).items():
+                n = n[0] if isinstance(n, list) and n else n
+                if isinstance(n, str):
+                    self.names.setdefault(n.lower(), str(iid))
         self.log = defaultdict(int)
 
     def house_key(self, key, h):
@@ -150,14 +171,16 @@ class Checker:
             rs = norm_ruleset(rules.get("ruleset"))
             if rs and rs != parts[0]:
                 return None, "house %s doesn't match its rules (%s)" % (key, rs)
+            if not good_house(*parts[:3]):
+                return None, "bad house key"
             rid = rules.get("realmId")
             if rid is not None and str(rid) != parts[2]:
                 return None, "house %s doesn't match its realm id (%s)" % (key, rid)
             return key, None
-        if len(parts) >= 2 and parts[1] in SIDES:
+        if len(parts) >= 2 and parts[1] in SIDES and good_house("?", parts[0], "?"):
             ruleset = "Hardcore" if "hc" in parts[2:] else "?"
             return "%s|%s|?|%s" % (ruleset, parts[0], parts[1]), None
-        return None, "bad house key %r" % (key,)
+        return None, "bad house key"
 
     def row(self, r, v):
         f = r.split(":")
@@ -191,7 +214,7 @@ class Checker:
         """-> [(house, rules, t, scan dict with rows as lists)] that passed"""
         out = []
         now = time.time()
-        for key, h in (data.get("ah") or {}).items():
+        for key, h in as_dict(data.get("ah")).items():
             if not isinstance(h, dict):
                 continue
             house, why = self.house_key(key, h)
@@ -201,11 +224,11 @@ class Checker:
             raw = dict(h.get("scans") or {}) if isinstance(h.get("scans"), dict) else {}
             for e in (h.get("days") or {}).values() if isinstance(h.get("days"), dict) else ():
                 if isinstance(e, dict) and num(e.get("t")):
-                    raw.setdefault(str(int(e["t"])), dict(e, v=1))
+                    raw.setdefault(str(e["t"]), dict(e, v=1))
             for t, sc in raw.items():
                 try:
                     t = int(float(t))
-                except ValueError:
+                except (ValueError, OverflowError):
                     continue
                 if not isinstance(sc, dict) or not EARLIEST <= t <= now + 86400 or not isinstance(sc.get("rows"), str):
                     self.log["removed: bad scan"] += 1
@@ -227,12 +250,12 @@ class Checker:
     def sales(self, sender, data):
         out = []
         now = time.time()
-        for rk, lst in (data.get("ahsold") or {}).items():
+        for rk, lst in as_dict(data.get("ahsold")).items():
             parts = str(rk).split("|")
             if len(parts) == 3:
                 parts[0] = norm_ruleset(parts[0])
                 rk = "|".join(parts)
-            if len(parts) != 3 or not isinstance(lst, dict):
+            if len(parts) != 3 or not good_house(*parts) or not isinstance(lst, dict):
                 self.log["removed: bad sales key"] += 1
                 continue
             for sig, e in lst.items():
@@ -251,19 +274,44 @@ class Checker:
         return out
 
 
+def line_id(e):
+    """what makes an archived scan / sale the same one"""
+    if e.get("type") == "scan":
+        return ("scan", e.get("house"), e.get("t"), hashlib.md5(",".join(e.get("rows") or ()).encode()).hexdigest())
+    return ("sold", e.get("rules"), e["sig"]) if e.get("sig") else None      # (lines from before 2026-12-26 have none)
+
+
+def named_sales(sold, names):
+    """sales kept under "n:<name>" (an item named in another language than English) move to the item once a language's
+    name says which it is"""
+    for items in sold.values():
+        for key in [k for k in items if str(k).startswith("n:")]:
+            item = names.get(key[2:].lower())
+            if not item:
+                continue
+            for d, v in items.pop(key).items():
+                w = items.setdefault(item, {}).get(d)
+                items[item][d] = [w[0] + v[0], w[1] + v[1], w[2] + v[2], min(w[3] or v[3], v[3] or w[3]), max(w[4], v[4]),
+                                  w[5] + v[5], w[6] + v[6]] if w else v
+    return sold
+
+
 # ------------------------------------------------------------------ daily history
 def day_rows(scans):
     """scans = [(t, sender, rows)] of one house and one day -> {item: [FIELDS...]}"""
     per = defaultdict(list)
     for t, sender, rows in scans:
         for r in rows:
-            per[r[0]].append((t, r))
+            per[r[0]].append((t, sender, r))
     out = {}
     for item, obs in per.items():
-        meds = [r[2] for _, r in obs]
-        mm = statistics.median(meds)
-        if len(obs) >= 3:
-            obs = [(t, r) for t, r in obs if mm / OUTLIER <= r[2] <= mm * OUTLIER] or obs
+        # the day's price = the median of what each player's scans say: one player's many scans are one voice. With only
+        # two who are far apart nobody can say who is right: the lower one (nobody buys at a made-up high price)
+        by = defaultdict(list)
+        for _, sender, r in obs:
+            by[sender].append(r[2])
+        mm = statistics.median_low([statistics.median(v) for v in by.values()])
+        obs = [(t, r) for t, _, r in obs if mm / OUTLIER <= r[2] <= mm * OUTLIER] or [(t, r) for t, _, r in obs]
         rs = [r for _, r in obs]
         full = [r for r in rs if len(r) > 5]
         med = lambda xs: int(statistics.median(xs)) if xs else 0
@@ -303,10 +351,14 @@ def ingame(index, histories, sold, days_back=30):
         if prices:
             ahprice[house] = prices
     ahsales = {}
+    today = max([d for items in sold.values() for byday in items.values() for d in byday] or ["2026-01-01"])
+    cut = (datetime.date.fromisoformat(today) - datetime.timedelta(days=days_back)).isoformat()
     for rk, items in sold.items():
         out = {}
         for item, byday in items.items():
-            ds = sorted(byday)[-days_back:]
+            if str(item).startswith("n:"):               # a name no item has, in any language: somebody's own text
+                continue
+            ds = sorted(d for d in byday if d > cut)
             n = sum(byday[d][0] for d in ds)
             if n:
                 units = [byday[d][2] / max(1, byday[d][0]) for d in ds if byday[d][0]]
@@ -354,7 +406,12 @@ def main():
         if sender in chk.block:
             chk.log["skipped: blocked sender %s" % sender] += 1
             continue
-        for house, rules, t, sc in chk.scans(sender, data):
+        try:                                # one odd upload never stops the archive for everyone (audit 2026-12-26)
+            scans, sales = chk.scans(sender, data), chk.sales(sender, data)
+        except Exception as e:
+            chk.log["skipped: an upload of %s can't be read (%s)" % (sender, type(e).__name__)] += 1
+            continue
+        for house, rules, t, sc in scans:
             # the same scan can come twice (the PC sync and the sync app, under different sender names): the scan's
             # own content identifies it too
             sid = "%s|%d|%s" % (house, t, sender)
@@ -367,12 +424,12 @@ def main():
                                         "v": sc["v"], "rules": rules, "rows": [":".join(map(str, r)) for r in sc["rows"]]})
             added_scans += 1
             house_new[house] += 1
-        for rk, sig, e in chk.sales(sender, data):
+        for rk, sig, e in sales:
             sid = "sold|%s|%s" % (rk, sig)
             if sid in seen:
                 continue
             seen.add(sid)
-            new_days[day_of(e["t"])].append(dict(e, type="sold", rules=rk, sender=sender))
+            new_days[day_of(e["t"])].append(dict(e, type="sold", rules=rk, sender=sender, sig=sig))
             added_sales += 1
 
     touched_houses, touched_rules = set(), set()
@@ -381,7 +438,15 @@ def main():
         tag, name = "economy-" + d[:7], "ah-%s.jsonl.gz" % d
         old = None if a.rebuild else store.get(tag, name)
         old_lines = gzip.decompress(old).decode("utf-8").splitlines() if old else []
-        allj = [json.loads(x) for x in old_lines if x.strip()] + lines
+        allj = [json.loads(x) for x in old_lines if x.strip()]
+        # (a run that stopped after this file but before seen.json.gz: what is in it already isn't added again)
+        have = {line_id(e) for e in allj}
+        fresh = []
+        for e in lines:
+            if line_id(e) is None or line_id(e) not in have:
+                have.add(line_id(e))
+                fresh.append(e)
+        allj += fresh
         allj.sort(key=lambda e: (e.get("type"), e.get("house") or e.get("rules"), e.get("t")))
         store.put(tag, name, gzip.compress("\n".join(json.dumps(e, separators=(",", ":"), ensure_ascii=False)
                                                      for e in allj).encode("utf-8"), 9, mtime=0))
@@ -415,14 +480,14 @@ def main():
         store.put_json("economy", "history-%s.json.gz" % slug(house), hist)
         histories[house] = hist
 
-    sold = {} if a.rebuild else store.get_json("economy", "sold.json.gz", {})
+    sold = named_sales({} if a.rebuild else store.get_json("economy", "sold.json.gz", {}), chk.names)
     if touched_rules:
         for d, allj in day_lines.items():
             per = defaultdict(lambda: defaultdict(lambda: [0, 0, 0, None, 0, 0, 0]))
             for x in allj:
                 if x["type"] != "sold":
                     continue
-                item = x.get("item") or "n:" + x["name"]
+                item = x.get("item") or chk.names.get(x["name"].lower()) or "n:" + x["name"]
                 v = per[x["rules"]][item]
                 unit = x["p"] // max(1, x["c"])
                 if x["k"] == "seller":

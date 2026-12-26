@@ -3,7 +3,7 @@
   EXPORT_KEY=... python tools/fetch_uploads.py https://<server> app-uploads [folders with our own dbc files ...]
 
 Each upload becomes app-uploads/dbc-u<user>x<collector>-e<batch>.lua. They are DBCollectorData recordings, so
-build.py keeps them in incoming/ and only the weekly checkup (tools/comb.py) lets them into a release.
+build.py keeps them in incoming/ and only the checkup (tools/comb.py) lets them into a release.
 A batch that our own sync already put into one of the given folders (same collector id and batch number) is
 skipped, so a PC that runs both tools isn't counted twice.
 """
@@ -35,7 +35,7 @@ def batches_in(folders):
 def other_blocks(text):
     """another top-level assignment after DBCollectorData's block (e.g. CommandCenterCollect = {...}): an upload is
     one DBCollectorData block, nothing else (audit 2026-12-13)"""
-    return re.search(r"^(?!DBCollectorData\b)[A-Za-z_][A-Za-z0-9_]*\s*=", text, re.M) is not None
+    return re.search(r"^[ \t]*(?!DBCollectorData\b)[A-Za-z_][A-Za-z0-9_]*\s*=", text, re.M) is not None
 
 
 def trust_tag(user, prefixes, full):

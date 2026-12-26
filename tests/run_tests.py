@@ -1,5 +1,5 @@
 """End-to-end check of the pipeline on the tiny sample dump + sample recording."""
-import datetime, json, os, re, shutil, subprocess, sys, tempfile
+import datetime, glob, json, os, re, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -106,7 +106,7 @@ def comb_checks(tmp, check):
     check("build: the newest hand-set loop wins, whatever order the recordings come in", x2["froute"]["2770:85:1"]["t"] == 9)
     check("comb: trusted sender's held entries pass, junk still removed", c["npc"].get("200") and "8000" in c["loot"]["c:100"]["i"]
           and "101" not in c["npc"])
-    check("comb: report written", "Weekly checkup" in open(os.path.join(d, "COMB.md")).read())
+    check("comb: report written", "Checkup of other players" in open(os.path.join(d, "COMB.md")).read())
 
 
 def main():
@@ -187,7 +187,7 @@ def main():
     check("economy: a second run adds nothing twice", raw2.count('"type":"scan"') == 4)
     ing = json.loads(_gz.decompress(open(os.path.join(eco, "store", "economy", "ingame.json.gz"), "rb").read()))
     check("economy: ingame ahprice / ahhouse / ahsales", ing["ahprice"]["RP-PvP|Forever|6936|Neutral"]["2589"][2] == 90
-          and ing["ahhouse"]["RP-PvP|Forever|6936|Neutral"]["ruleset"] == "RP-PvP" and "RP-PvP|Forever|6936" in ing["ahsales"])
+          and ing["ahhouse"]["RP-PvP|Forever|6936|Neutral"]["ruleset"] == "RP-PvP" and ing["ahsales"] == {})          # ("x" is no item in any language: archived, not shipped)
     # auction house tables never go into incoming/ (git)
     kept_dir = os.path.join(tmp, "eco-incoming")
     sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -867,8 +867,9 @@ def audit_checks(tmp, check):
           and CB.sender_of("dbc-relay-kzlo9t3xyoef.DBCollectorData") == "relay-kzlo9t3xyoef")
     c = CB.Comb({"npc": {}}, {"combtrust": ["relay-kzlo9t3xyoef", "u93a104862cce"]})
     k = c.unusual("ftime", "1>2", 60, "relay-aaaaaaaaaaaa"); c.unusual("ftime", "1>2", 60, "relay-bbbbbbbbbbbb")
-    check("audit: two relay ids from one upload don't confirm an entry; a direct sender + a relay do",
-          not c.ok_vote(k, "relay-aaaaaaaaaaaa") and (c.unusual("ftime", "1>2", 60, "u111111111111") and c.ok_vote(k, "u111111111111")))
+    check("audit: two relay ids from one upload don't confirm an entry; nor do a direct sender + a relay (it may be his own); two direct senders do",
+          not c.ok_vote(k, "relay-aaaaaaaaaaaa") and (c.unusual("ftime", "1>2", 60, "u111111111111") and not c.ok_vote(k, "u111111111111"))
+          and (c.unusual("ftime", "1>2", 60, "u222222222222") and c.ok_vote(k, "u111111111111")))
     check("audit: a relayed copy is never trusted, even with a trusted id", not c.trusted("relay-kzlo9t3xyoef") and c.trusted("u93a104862cce"))
     # 5. a collector's relayed copy is left out when its own upload is there (comb and build)
     combed = [("x/dbc-relay-kzlo9t3xyoef.DBCollectorData.json", "DBCollectorData", {"loot": {}}),
@@ -991,6 +992,169 @@ def audit_checks(tmp, check):
             'console.log(a === "DBCollectorData = {}" && b === null ? "OK" : "BAD");\n')
         out = subprocess.run(["node", js, os.path.join(ROOT, "server", "src", "index.js")], capture_output=True, text=True).stdout.strip()
         check("audit R1: the server stops reading an upload past its limit (chunked too)", out == "OK")
+
+
+def audit_2612(tmp, check):
+    """the audit of 2026-12-26: one fix, one check"""
+    import build as B, comb as CB, economy as EC, fetch_uploads as FU, guard as G, handover as HO, import_client as IC, luatable as LT, slice as SL
+    lua = lambda name, text: open(os.path.join(tmp, "a2612", name), "w", encoding="utf-8").write(text)
+    os.makedirs(os.path.join(tmp, "a2612"), exist_ok=True)
+    U1, U2, U3 = "dbc-u111111111111xaaaaaa-e1", "dbc-u222222222222xbbbbbb-e1", "dbc-u333333333333xcccccc-e1"
+
+    def comb(db, files, fixes=None):
+        c = CB.Comb(db, fixes or {})
+        c.files = [(n + ".DBCollectorData", "DBCollectorData", d) for n, d in files]
+        out, st, bl = c.run(c.files)
+        return {n.split(".")[0]: v for n, v in out.items()}, c.log, bl
+    # --- odd uploads never stop anything
+    lua(U1 + ".lua", 'DBCollectorData = { ["a"] = {[1 2]=3} }')
+    lua(U2 + ".lua", 'DBCollectorData = { ["id"] = "bbbbbbzzzzzz", ["gold"] = { [5] = { ["n"] = inf, ["c"] = -nan(ind), ["lo"] = 1.#INF, ["hi"] = 7 } } }')
+    recs = B.load_recordings([os.path.join(tmp, "a2612")])
+    check("audit A1/A9: a broken table is skipped, inf / nan are no value and the rest is read",
+          [r[2].get("gold") for r in recs] == [{5: {"n": None, "c": None, "lo": None, "hi": 7}}])
+    npc = {"npc": {"100": ["Boar", None, 5, 6, 0]}, "item": {"11": ["Meat", 1, 0, 5]}}
+    out, _, _ = comb(npc, [(U1, {"loot": {"c100": {"n": 10, "i": {"11": 5}}}, "sp": {"c100": {"1": [5, 5]}}, "gold": {"100": {"n": 1, "c": 5, "lo": "x", "hi": 6}}}),
+                           (U2, {"gold": {"100": {"n": 1, "c": 5, "lo": 5, "hi": 5}}})])
+    check("audit B1: keys go on in one form, money with a text in it doesn't",
+          list(out[U1]["loot"]) == ["c:100"] and list(out[U1]["sp"]) == ["c:100"] and not out[U1]["gold"] and out[U2]["gold"]["100"]["lo"] == 5)
+    bad = [("x/a.json", "DBCollectorData", {"loot": {"zz": {"n": 1, "i": {}}}}), ("x/b.json", "DBCollectorData", {"resp": {"c1": {"n": "q"}}}), ("x/c.json", "DBCollectorData", {"npc": {"6": ["K", 1, 2, 0, 7]}})]
+    check("audit B1: a combed file the build can't read is left out alone", [r[0] for r in B.usable(bad)] == ["x/c.json"])
+    keep = os.path.join(tmp, "a2612-keep")
+    B.keep_recordings([(U1, "DBCollectorData", {"froute": {"1:2:3": {"t": "a", "i": 0}}, "npc": {"6": ["K"]}})], keep)
+    k = B.keep_recordings([(U1, "DBCollectorData", {"froute": {"1:2:3": {"t": 5, "i": 1}}, "npc": {"7": ["L"]}})], keep)
+    check("audit B6: a time that was a text once doesn't stop the next upload", k[0][2]["froute"]["1:2:3"]["i"] == 1 and set(k[0][2]["npc"]) == {"6", "7"})
+    fresh = B.keep_recordings([(U2, "DBCollectorData", {"loot": {"c:9": {"n": 2, "i": {130: 1, 105: 1}}}})], os.path.join(tmp, "a2612-k2"))
+    check("audit A8: a recording just kept has the order a reload gives", list(fresh[0][2]["loot"]["c:9"]["i"]) == ["105", "130"])
+    # --- what the kept copy keeps
+    hw = B.high_water
+    check("audit A3: lowest money, lowest offered level and 'back by' go down, a flight time follows its date, an average its runs",
+          hw({"gold": {"5": {"n": 2, "c": 50, "lo": 20, "hi": 30}}}, {"gold": {"5": {"n": 3, "c": 55, "lo": 5, "hi": 30}}}) == {"gold": {"5": {"n": 3, "c": 55, "lo": 5, "hi": 30}}}
+          and hw({"qinfo": {"7": {"minlv": 12}}}, {"qinfo": {"7": {"minlv": 8}}}) == {"qinfo": {"7": {"minlv": 8}}}
+          and hw({"resp": {"c5": {"hi": 600, "lo": 5}}}, {"resp": {"c5": {"hi": 300, "lo": 9}}}) == {"resp": {"c5": {"hi": 300, "lo": 9}}}
+          and hw({"ftime": {"1>2": {"s": 200, "at": 1}}}, {"ftime": {"1>2": {"s": 100, "at": 2}}}) == {"ftime": {"1>2": {"s": 100, "at": 2}}}
+          and hw({"qwork": {"5": {"s": 600, "n": 1}}}, {"qwork": {"5": {"s": 200, "n": 5}}}) == {"qwork": {"5": {"s": 200, "n": 5}}})
+    wall = lambda **k: {"walls": {"0": {"w1": k}}, "floors": {"0": {"1519": k}}, "links": {"0": {"l": k}}, "zbord": {"9": k}, "fpath": {"p": k}}
+    check("audit A6: a wall, floor, link, border or path drawn again after it was removed is there, and the other way round",
+          hw(wall(**{"del": True, "t": 5}), wall(n=[1, 2, 3, 4], t=9)) == wall(n=[1, 2, 3, 4], t=9) == hw(wall(n=[1, 2, 3, 4], t=9), wall(**{"del": True, "t": 5})))
+    # --- the build
+    ag = B.merge_recordings([("rec-a", "CommandCenterCollect", {"npc": {"1": ["Boss", -1, -1, 3, 7], "2": {"1": "Wolf", "3": 9}, "3": ["New", -1, -1]}, "loot": {}})])
+    base = {"npc": {1: ["Boss", None, 60, 60, 3]}, "obj": {}, "item": {}, "quest": {}, "drop": {}}
+    check("audit A7/A11: a '??' level is no level; a row with a hole in it keeps its values",
+          ag["npc"][1][1:3] == [None, None] and ag["npc"][2][:3] == ["Wolf", None, 9] and ag["npc"][3][:3] == ["New", None, None])
+    d = {"spw": {"o5": [[0, -100, -200, 900, 900], [1, -100, -200]]}, "spm": {}}
+    B.remove_spots(d, {"o5": [{"i": 0, "x": -100, "y": -200}]})
+    check("audit A4: a spot removed in the Eastern Kingdoms (continent 0) goes, Kalimdor's stays",
+          d["spw"]["o5"] == [[0, 900, 900], [1, -100, -200]] and d["meta"]["removedSpots"] == 1)
+    check("audit A5: a key Lua can't write bare is quoted",
+          SL.lua({"H\u00f6hle": 1, "end": 2, "ok_1": 3, "7": 4}) == '{[7]=4,["H\u00f6hle"]=1,["end"]=2,ok_1=3}')
+    x = {"zcross": {}}
+    zr = [("rec-0de876f5e912", "QuesticusCollect", {"zcross": {"0": {"1-2": [5000, 5000]}}})]
+    zr += [("dbc-u111111111111xaaaaaa-e1", "DBCollectorData", {"zcross": {"0": {"1-2": [v for i in range(12) for v in [i * 100, 0] * 9]}}})]
+    zx = B.merge_extra(zr, {"qst": {}})["zcross"][(0, "1-2")]
+    check("audit B17: crossings carry who walked them (own first, one player's repeats are one voice)",
+          len(zx) == 109 and {p[2:] for p in zx} == {("0de876f5e912", True), ("u111111111111", False)})
+    # --- the checkup
+    epic = {"npc": {"100": ["Boar", None, 5, 5, 0]}, "item": {"10": ["Epic", 4, 60, 70]}}
+    two = {"loot": {"c:100": {"n": 1, "i": {"10": 1}}}}
+    held = lambda files: "10" not in (comb(epic, files)[0][U1]["loot"]["c:100"]["i"])
+    check("audit B2: nobody confirms himself with a relay copy he carries; a second uploader does",
+          held([(U1, two), ("dbc-relay-zzzzzzzz", two)]) and not held([(U1, two), (U2, two)]))
+    junk = {"npc": {str(1000 + i): ["http://spam%d.com" % i, 1, 1] for i in range(12)}}
+    check("audit B19: a blocked sender confirms nothing", held([(U1, two), (U2, dict(two, **junk))]))
+    _, _, bl = comb(epic, [(U1, dict(junk)), (U2, dict(junk))], {"combtrust": ["u111111111111"]})
+    check("audit B18: a trusted account is never blocked as junk", bl == {"u222222222222"})
+    out, log, bl = comb({"npc": {"100": ["Boar", None, 5, 6, 0]}, "resp": {}}, [
+        (U1, {"loot": {"c:100": {"n": 1, "i": {}}}, "resp": dict({"c%d" % i: {"lo": 100, "hi": 200, "n": 0, "s": 0} for i in range(1, 13)}, c50={"lo": 190, "n": 3, "s": 300})}),
+        (U2, {"resp": {"c1": {"lo": 60, "n": 0, "s": 0}}}), (U3, {"resp": {"c9": {"lo": 200, "hi": 100, "n": 0, "s": 0}}})])
+    check("audit B7: 'still gone' / 'back by' rows are no junk, count when two players have them, and stay beside a timing",
+          not bl and not [r for r in log if r[0] == "removed"] and out[U1]["resp"] == {"c1": {"s": 0.0, "n": 0, "lo": 100, "hi": 200}, "c50": {"s": 300.0, "n": 3, "lo": 190}})
+    name = "|cFFfff468Someone|r |cFF1e66d3[58]|r"
+    out, log, _ = comb({"obj": {"5": ["Chest"]}}, [(U1, {"obj": {"5": [name], "6": ["Someone"], "7": ["|Hx|h"]}, "npc": {"5": ["visit www.x.com"]}})])
+    check("audit B8: the public report never repeats a name with colour codes or a link", "Someone" not in json.dumps(log) and "www" not in json.dumps(log) and len(log) == 3)
+    B.keep_recordings([(U3, "DBCollectorData", {"obj": {"5": [name], "6": ["Chest"]}})], keep)
+    check("audit B8: nor does incoming/ keep it", json.load(open(os.path.join(keep, U3 + ".DBCollectorData.json")))["obj"] == {"6": ["Chest"]})
+    out, _, _ = comb(npc, [(U1, {"vend": {"100": {"t": 1e18, "11": [10, 1, "visit my-site.example", {"a": 1}], "12": [5, 1, 3]}},
+                                 "drun": {"1-33": {"m": 33, "t0": 1, "act": 900, "n": "gold here", "last": "n:gold here", "b": {"n:gold here": 5, "n:Boar": 6, "585": 7}}}})])
+    run_ = out[U1]["drun"]["1-33"]
+    check("audit B11/B12: no visit from the future, no text of a player's own in a vendor row or a dungeon run",
+          "t" not in out[U1]["vend"]["100"] and out[U1]["vend"]["100"]["11"] == [10, 1] and "n" not in run_ and "last" not in run_ and run_["b"] == {"n:Boar": 6, "585": 7})
+    lv = lambda *r: comb({"npc": {"100": ["Boar", None, 5, 6, 0]}}, [(U1, {"npc": {"100": ["Boar"] + list(r)}})])[0][U1]["npc"]["100"]
+    check("audit B3: one player can't make a boar a level 63 boss; a level or two more is fine",
+          lv(63, 63, 4, 7) == ["Boar", None, None, None, 7] and lv(5, 8, 0, 7) == ["Boar", 5, 8, 0, 7])
+    ft = lambda s: {"ftime": {"1>2": {"s": s, "at": 1}}}
+    est = lambda db: [bool(v["ftime"]) for v in comb(db, [(U1, ft(140)), (U2, ft(141))])[0].values()]
+    check("audit B20: an estimated flight time gives way to two players, a timed one doesn't",
+          est({"ftimeEst": {"1>2": 100}}) == [True, True] and est({"ftime": {"1>2": 100}}) == [False, False])
+    rel = [("qrec-16d32a1151c7-relay-abcdef.QuesticusCollect", "QuesticusCollect", {"nspawn": {"c100": [{"i": 0, "x": -9000, "y": 9000}]}, "zcross": {"x": {"1-2": [1, 2]}}, "resp": {"c101": "x"}, "osummon": {"o5": 9}})]
+    c = CB.Comb({"npc": {"100": ["Boar"], "101": ["B"]}, "spwz": {"c100": [[0, 1, 1, 1]]}}, {}); c.files = rel
+    ro = c.run(rel)[0][rel[0][0]]
+    check("audit B16: what Questicus relays is checked like anybody's", not ro["nspawn"] and not ro["zcross"] and not ro["resp"] and ro["osummon"] == {"o5": 1})
+    check("audit B23: only an id that fits its file name counts as an uploader's own", CB.upload_ids([(U1 + ".x", "DBCollectorData", {"id": "victim000001"}), (U2, "DBCollectorData", {"id": "bbbbbb111111"})]) == {"bbbbbb111111"})
+    check("audit B26/B27: Discordant is a word; a second block behind a space is one", CB.good_text("Discordant Surge") and not CB.good_text("discord.gg/x")
+          and FU.other_blocks("DBCollectorData = {}\n CommandCenterCollect = {}") and not FU.other_blocks('DBCollectorData = {\n\t["a"] = 1,\n}\n'))
+    # --- the auction archive
+    ck = EC.Checker({"item": {"5": ["Linen", 1]}, "loc": {"ruRU": {"item": {"5": "\u041b\u0451\u043d"}}}}, {}, [])
+    now = int(__import__("time").time()) - 100
+    sc = lambda key, t=now, rows="5:120:120:1:1": {"ah": {key: {"scans": {str(t): {"rows": rows}}}}}
+    good = lambda d_: len(ck.scans("u1", d_))
+    check("audit B4/B13: a scan time of inf, a list, made-up houses are left out; real realms in any letters stay",
+          [good(sc("Normal||6841|Horde")), good(sc("RP-PvP+SF|\u0413\u043e\u0440\u0434\u0443\u043d\u043d\u0438|77|Neutral")), good(sc("Normal|VISIT my-site.example|1|Horde")),
+           good(sc("Normal||\u00b2|Horde")), good(sc("Normal|%s|1|Horde" % ("a" * 300))), good(sc("Normal||1|Horde", "inf")), good({"ah": [{"scans": {}}]})] == [1, 1, 0, 0, 0, 0, 0])
+    check("audit B13: an item named in another language is that item", ck.names["\u043b\u0451\u043d"] == "5"
+          and EC.named_sales({"r": {"n:\u041b\u0451\u043d": {"d": [2, 1, 50, 25, 25, 0, 0]}, "5": {"d": [1, 1, 10, 10, 10, 1, 5]}, "n:zz": {}}}, ck.names)
+          == {"r": {"5": {"d": [3, 2, 60, 10, 25, 1, 5]}, "n:zz": {}}})
+    day = lambda *s: EC.day_rows([(i, who, [["5", p, p, 1, 1]]) for i, (who, p) in enumerate(s)])["5"][1]
+    check("audit B14: three scans of one player don't set the price against two others", day(("a", 120), ("x", 900000), ("x", 900000), ("x", 900000)) == 120 and day(("a", 120), ("b", 130), ("x", 1), ("x", 1), ("x", 1)) == 125)
+    check("audit B15: realms in other letters have their own file; the old names stay",
+          EC.slug("Normal|\u0410|1|Horde") != EC.slug("Normal|\u0411|1|Horde") and EC.slug("Normal||6841|Horde") == "Normal_6841_Horde" and EC.slug("?|Forever|?|Horde") == "Forever_Horde")
+    old = EC.ingame({"houses": {}}, {}, {"r": {"5": {"2026-01-05": [3, 1, 30, 10, 10, 0, 0]}, "6": {"2026-12-20": [1, 1, 5, 5, 5, 0, 0]}, "n:hi": {"2026-12-20": [1, 1, 5, 5, 5, 0, 0]}}})["ahsales"]
+    check("audit B24: sales of January aren't 'the last 30 days'; no free text ships", list(old["r"]) == ["6"])
+    st = os.path.join(tmp, "a2612-eco"); rd = os.path.join(st, "rec"); os.makedirs(rd)
+    open(os.path.join(rd, U1 + ".lua"), "w").write('DBCollectorData = { ["ah"] = { ["Normal||1|Horde"] = { ["scans"] = { ["%d"] = { ["rows"] = "5:9:9:1:1" } } } }, ["ahsold"] = { ["Normal||1"] = { ["s"] = { ["t"] = %d, ["k"] = "seller", ["name"] = "Linen", ["c"] = 2, ["p"] = 50 } } } }' % (now, now))
+    eco = lambda: run("tools/economy.py", "--recordings", rd, "--store", os.path.join(st, "s"))
+    eco(); os.remove(os.path.join(st, "s", "economy", "seen.json.gz")); eco()
+    import gzip as gz
+    lines = gz.open(glob.glob(os.path.join(st, "s", "economy-*", "*.gz"))[0], "rt").read().splitlines()
+    check("audit B5: a run that stopped before 'seen' was written doesn't count anything twice", len(lines) == 2)
+    # --- importers and the workflow's helpers
+    for b in ("9", "10"):
+        open(os.path.join(tmp, "a2612", "Item.1.60.1.%s.csv" % b), "w").write("ID\n%s\n" % b)
+    check("audit B25: client build .10 is newer than .9", IC.table(os.path.join(tmp, "a2612"), "Item") == ([{"ID": "10"}], "1.60.1.10"))
+    kv = os.path.join(tmp, "a2612-kov"); os.makedirs(kv)
+    p = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "import_kovarel.py"), os.path.join(kv, "o.json"), "--files", kv], capture_output=True, text=True)
+    check("audit B21: Kovarel pages that can't be read write nothing", p.returncode != 0 and not os.path.exists(os.path.join(kv, "o.json")))
+    import import_terrain as IT
+    import io
+    fs, was = IT.Files(os.path.join(tmp, "a2612-ter"), "1.60.1.1", None), IT.urllib.request.urlopen
+    try:
+        IT.urllib.request.urlopen = lambda *a, **k: io.BytesIO(b"busy")
+        tiny = fs.get(5)
+        IT.urllib.request.urlopen = lambda *a, **k: io.BytesIO(b"x" * 500)
+        later = fs.get(5)
+    finally:
+        IT.urllib.request.urlopen = was
+    check("audit B9: a tiny terrain answer isn't kept and counts as failed", tiny is None and fs.failed == 1 and later == b"x" * 500)
+    js = lambda n, v: (json.dump(v, open(os.path.join(tmp, "a2612", n), "w")), os.path.join(tmp, "a2612", n))[1]
+    big = {"npc": {str(i): 1 for i in range(100)}, "spf": {"Routes": {str(i): 1 for i in range(100)}}}
+    g = lambda what, new, old_, **env: subprocess.run([sys.executable, os.path.join(ROOT, "tools", "guard.py"), what, new, old_], capture_output=True, env=dict(os.environ, **env)).returncode
+    o_, e_ = js("old.json", big), js("empty.json", {"npc": {}, "spf": {"Routes": {}}})
+    m = lambda n, **c: js(n, {"meta": {"counts": c}, "counts": c})
+    check("audit E3/E5: an empty import or a table that vanished stops, one level down too; 'force' lets it through",
+          [g("import", o_, o_), g("import", e_, o_), g("import", js("half.json", {"npc": big["npc"], "spf": {}}), o_), g("import", e_, "none"), g("import", e_, o_, ALLOW_SHRINK="1"),
+           g("build", m("n1", npc=95, taxi=90, gaps=1), m("n0", npc=100, taxi=100, gaps=900)), g("build", m("n2", npc=100, taxi=0), m("n0", npc=100, taxi=100)),
+           g("build", m("n3", npc=100), m("n4", npc=100, ahprice=32))] == [0, 1, 1, 1, 0, 0, 1, 1])
+    wd = os.path.join(tmp, "a2612-job"); os.makedirs(os.path.join(wd, "work", "cache")); os.makedirs(os.path.join(wd, "h"))
+    for n, t in (("src-att.json", '{"a":1}'), ("evil.py", "x"), ("refs.json", json.dumps({"REF_ATT": "abc123", "REF_SPF": "x\nPATH=/tmp", "PATH": "/tmp"}))):
+        open(os.path.join(wd, "h", n), "w").write(t)
+    p = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "handover.py"), "take", "h"], cwd=wd, env=dict(os.environ, GITHUB_ENV=os.path.join(wd, "env")), capture_output=True)
+    check("audit E1: only known data files and clean versions reach the job that publishes",
+          p.returncode == 0 and open(os.path.join(wd, "env")).read() == "REF_ATT=abc123\n" and os.listdir(os.path.join(wd, "work", "cache")) == ["src-att.json"])
+    wf = open(os.path.join(ROOT, ".github", "workflows", "build.yml")).read()
+    first, second = wf[wf.index("  sources:"):wf.index("\n  build:")], wf[wf.index("\n  build:"):]
+    check("audit E1: the job that runs other projects' Lua has no key and may not write",
+          "secrets." not in first and "contents: write" not in first and "persist-credentials: false" in first and "tools/lua/" not in second and "tools/att/" not in second)
+    pk = open(os.path.join(ROOT, ".pkgmeta")).read()
+    check("audit E9: fixes.json and the feed aren't in the players' package", "  - fixes.json\n" in pk and "  - feed\n" in pk)
 
 
 def feature_checks(tmp, check):
@@ -1615,6 +1779,7 @@ def feature_checks(tmp, check):
     old_ = [("a.json", "QuesticusCollect", {"trn": {"1": {"t": now_ - 11 * 86400, "s": [1]}}, "x": [now_ + 9 * 86400, True, 3]})]
     check("own recordings that stopped coming in are reported, new ones aren't, nor a wrong clock's",
           (B.own_quiet(old_, now_) or (0, 0))[1] == 11 and B.own_quiet(old_ + [("b", "c", {"t": now_ - 3600})], now_) is None and B.own_quiet([], now_) is None)
+    audit_2612(tmp, check)
     # secrets: only with a source line
     fx = os.path.join(tmp, "fx-secret.json")
     json.dump({"secret": {"o200": "Behind the falls", "o300": "No source"}, "_about_secret_o200": "warcraft.wiki.gg/wiki/X"}, open(fx, "w"))
