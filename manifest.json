@@ -127,7 +127,7 @@
   "rprice": 1517,
   "sbuild": 1,
   "secret": 0,
-  "seen": 4097,
+  "seen": 4099,
   "seenq": 0,
   "seenr": 2292,
   "seff": 4008,
@@ -145,7 +145,7 @@
   "spell": 33186,
   "spf": 34,
   "spfar": 67,
-  "spm": 9008,
+  "spm": 9009,
   "spw": 15878,
   "spwz": 15111,
   "spz": 16548,
@@ -179,9 +179,9 @@
   "zsub": 43
  },
  "dropTables": {
-  "built": 1798362950,
-  "kills": 355033,
-  "mobs": 3839,
+  "built": 1798367991,
+  "kills": 356548,
+  "mobs": 3840,
   "submissions": 329
  },
  "fixes": 122,
@@ -191,7 +191,7 @@
   "objects with a gap": 6,
   "quests with a gap": 96
  },
- "hash": "147188df84973fa5",
+ "hash": "defb9d1d295ca29a",
  "ownQuiet": null,
  "recorded": {
   "newSpawns": 4,
@@ -205,7 +205,7 @@
    "forever": true,
    "licence": "GPL-3.0 (see LICENSE-DATA.txt)",
    "name": "questie",
-   "ref": "f310acf",
+   "ref": "a7c1ed2",
    "repo": "Questie/QuestieDB",
    "title": "QuestieDB (WoW Forever)"
   },
@@ -267,7 +267,7 @@
    "forever": true,
    "licence": "CC BY-SA 4.0 (data; includes Blackthornes Farmer MIT, EG Link CC BY 4.0, Everloot CC BY-SA 4.0)",
    "name": "droptables",
-   "ref": "3835aa7",
+   "ref": "4dda6fa",
    "repo": "valcheffnet/DropTables",
    "title": "Drop Tables (WoW Forever loot counts)"
   },
