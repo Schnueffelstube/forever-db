@@ -47,7 +47,7 @@
   "gnode": 152,
   "gofish": 33,
   "gofocus": 2805,
-  "gold": 3145,
+  "gold": 3153,
   "golock": 830,
   "hol": 23,
   "hotfix": 7,
@@ -58,7 +58,7 @@
   "iflight": 2,
   "ihz": 1128,
   "iinfo": 19470,
-  "ind": 942,
+  "ind": 946,
   "inst": 31,
   "iprice": 17618,
   "iset": 545,
@@ -83,7 +83,7 @@
   "nimm": 69,
   "nkick": 52,
   "note": 6,
-  "npc": 15114,
+  "npc": 15117,
   "npcgone": 0,
   "npcok": 1637,
   "nrep": 1416,
@@ -133,7 +133,7 @@
   "rprice": 1517,
   "sbuild": 1,
   "secret": 0,
-  "seen": 4101,
+  "seen": 4116,
   "seenq": 0,
   "seenr": 2292,
   "seff": 4008,
@@ -151,7 +151,7 @@
   "spell": 33186,
   "spf": 34,
   "spfar": 67,
-  "spm": 9011,
+  "spm": 9014,
   "spw": 15907,
   "spwz": 15111,
   "spz": 16548,
@@ -185,10 +185,10 @@
   "zsub": 43
  },
  "dropTables": {
-  "built": 1798377003,
-  "kills": 359157,
-  "mobs": 3842,
-  "submissions": 333
+  "built": 1798379076,
+  "kills": 367753,
+  "mobs": 3852,
+  "submissions": 337
  },
  "fixes": 122,
  "gaps": {
@@ -197,21 +197,21 @@
   "objects with a gap": 6,
   "quests with a gap": 96
  },
- "hash": "43f1a8315630e06c",
+ "hash": "c7e861210ffa2bfe",
  "ownQuiet": null,
  "recorded": {
   "newSpawns": 4,
   "questRewardsFromGame": 421
  },
  "recordings": 73,
- "removedSpots": 27,
+ "removedSpots": 26,
  "schema": 1,
  "sourceList": [
   {
    "forever": true,
    "licence": "GPL-3.0 (see LICENSE-DATA.txt)",
    "name": "questie",
-   "ref": "a7c1ed2",
+   "ref": "0d50b8d",
    "repo": "Questie/QuestieDB",
    "title": "QuestieDB (WoW Forever)"
   },
@@ -249,7 +249,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "fc510b4",
+   "ref": "aaace29",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
@@ -273,7 +273,7 @@
    "forever": true,
    "licence": "CC BY-SA 4.0 (data; includes Blackthornes Farmer MIT, EG Link CC BY 4.0, Everloot CC BY-SA 4.0)",
    "name": "droptables",
-   "ref": "54135d8",
+   "ref": "517fc4c",
    "repo": "valcheffnet/DropTables",
    "title": "Drop Tables (WoW Forever loot counts)"
   },
@@ -302,5 +302,5 @@
   }
  ],
  "sources": "WoW Forever client tables + AllTheThings + QuestieDB (Forever) + VMaNGOS + cMaNGOS classic-db + pfQuest + LegacyForever + Shortest Path Forever, cross-checked, + Drop Tables + Kovarel reputation reference (with permission) + WoW Forever in-game recordings",
- "waitingForComb": 78
+ "waitingForComb": 79
 }
