@@ -25,6 +25,8 @@ Wowhead is **not** scraped (their terms forbid it). Note: QuestieDB's *generated
 was built by the Questie team from Wowhead's Forever pages; set the repository variable
 `QUESTIE_GENERATED` to `off` to leave that part out (traces and hand-written fixes stay).
 
+**No guess work, ever: every value and every map change needs proof, and what isn't known stays empty. All rules: [RULES.md](RULES.md).**
+
 **The rule: WoW Forever's own data and what players record in game always win, and are never overwritten.**
 - The Forever client tables win every field they have; then the other Forever sources (QuestieDB Forever, AllTheThings); the 1.12 server databases only fill what's missing.
 - Recordings (Command Center's Collector, Questicus) replace the sources and Drop Tables for everything they cover, from the first loot: names, levels, drop chances, money, skinning, fishing, quest rewards, givers, map spots. Drop Tables (other players' counts) replaces a base rate after 20 kills.
