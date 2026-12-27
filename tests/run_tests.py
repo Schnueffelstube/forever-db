@@ -1004,7 +1004,7 @@ def audit_checks(tmp, check):
             'const mk = (c) => new Request("http://x", { method: "POST", duplex: "half", body: new ReadableStream({ start(k) { for (const x of c) k.enqueue(new TextEncoder().encode(x)); k.close(); } }) });\n'
             'const a = await readCapped(mk(["DBCollectorData = {", "}"]), 100), b = await readCapped(mk(["a".repeat(60), "b".repeat(60)]), 100);\n'
             'console.log(a === "DBCollectorData = {}" && b === null ? "OK" : "BAD");\n')
-        out = subprocess.run(["node", js, os.path.join(ROOT, "server", "src", "index.js")], capture_output=True, text=True).stdout.strip()
+        out = subprocess.run(["node", js, os.path.join(ROOT, "server", "src", "body.js")], capture_output=True, text=True).stdout.strip()
         check("audit R1: the server stops reading an upload past its limit (chunked too)", out == "OK")
 
 
@@ -1502,12 +1502,12 @@ def feature_checks(tmp, check):
                "go": {"Mast Room>Goblin Foundry": 2, "Mast Room": 1, "A>A": 1, "A>B>C": 1},
                "door": {"Mast Room": 1, "Mast Room\n": 1}},
         "0x": {"at": {}}, "-5": {}}}}
-    cmb4 = CB.Comb({}, {})
+    cmb4 = CB.Comb({"npc": {"644": ["Rhahk'Zor"]}}, {})
     cmb4.files = []
     out4, _, _ = cmb4.run([("dbc-u444444444444xdddddd-e1", "DBCollectorData", CB.lift_nav(json.loads(json.dumps(dgup))))])
     dg4 = (list(out4.values())[0] or {}).get("dg") or {}
     check("R-7: comb keeps real rooms / landmarks / joins, drops escapes, empty names, bad keys, zero counts and bad map ids",
-          list(dg4) == ["36"] and dg4["36"]["at"] == {"Mast Room": {"c657": 2, "n:Rhahk'Zor": 1, "n:Bob": 4, "q:Defias Pirate slain": 3}}
+          list(dg4) == ["36"] and dg4["36"]["at"] == {"Mast Room": {"c657": 2, "n:Rhahk'Zor": 1, "q:Defias Pirate slain": 3}}
           and dg4["36"]["go"] == {"Mast Room>Goblin Foundry": 2} and dg4["36"]["door"] == {"Mast Room": 1})
     recs7 = [("combed/dbc-u555555555555xeeeeee-e1.DBCollectorData.json", "DBCollectorData",
               {"dg": {"36": {"at": {"Mast Room": {"c657": 2, "n:Bob": 4, "n:Rhahk'Zor": 1}}, "go": {"A>B": 1}, "door": {"Mast Room": 1}}}}),
@@ -1533,9 +1533,70 @@ def feature_checks(tmp, check):
     two = {"36": {"at": {"Lost Room": {"q:Some objective": {"u1": 1, "u2": 1}}}, "go": {"Lost Room>Mast Room": {"u1": 1, "u2": 1}}}}
     check("review: what 2 players sent ships whatever the text",
           F.dungeon_learn(two, set()) == {"36": {"at": {"Lost Room": {"q:Some objective": 2}}, "go": {"Lost Room>Mast Room": 2}}})
+    # R-23: "n:" landmarks can be a player who shared a quest inside
+    C = B.name_code
+    check("R-23: the number of a name is the same in build and features", F.name_codes({"Hogger", "Маршал", "Rhahk'Zor"}) == {C(n): n for n in ("Hogger", "Маршал", "Rhahk'Zor")})
+    three = {"36": {"at": {"Mast Room": {"n:Bobthemage": {"u1": 5, "u2": 5, "u3": 1}, "n:" + C("Bobthemage"): {"u1": 5, "u2": 5},
+                                         "n:" + C("Rhahk'Zor"): {"u1": 2}, "n:Rhahk'Zor": {"u1": 3}}}}}
+    check("R-23: a name the game doesn't have never ships, however many sent it; a kept number turns back, one player's copies aren't added up",
+          F.dungeon_learn(three, {"Rhahk'Zor", "Mast Room"}) == {"36": {"at": {"Mast Room": {"n:Rhahk'Zor": 3}}}})
+    raw23 = {"nav": {"dg": {"36": {"at": {"Mast Room": {"n:Bobthemage": 2, "n:Rhahk'Zor": 1, "c657": 4, "q:Text": 1}}, "go": {"A>B": 1}}}, "resp": {"c1": {"n": 1, "s": 60}}}, "npc": {"6": ["K"]}}
+    want23 = {"36": {"at": {"Mast Room": {"n:" + C("Bobthemage"): 2, "n:" + C("Rhahk'Zor"): 1, "c657": 4, "q:Text": 1}}, "go": {"A>B": 1}}}
+    n23 = B.no_names(raw23)
+    check("R-23: kept files hold the names' numbers, nothing else changes, a clean one isn't rewritten",
+          n23["nav"]["dg"] == want23 and n23["nav"]["resp"] == raw23["nav"]["resp"] and n23["npc"] == raw23["npc"] and "Bobthemage" in str(raw23)
+          and B.no_names(n23) is n23 and B.no_names({"dg": raw23["nav"]["dg"]})["dg"] == want23)
+    with tempfile.TemporaryDirectory() as d23:
+        with open(os.path.join(d23, "dbc-u1-e1.DBCollectorData.json"), "w") as f23:
+            json.dump(raw23, f23)
+        fresh23 = {"nav": {"dg": {"36": {"at": {"Mast Room": {"n:Bobthemage": 3}}}}}}
+        B.keep_recordings([("x/dbc-u1-e1.lua", "DBCollectorData", fresh23)], d23)
+        txt23 = open(os.path.join(d23, "dbc-u1-e1.DBCollectorData.json")).read()
+        check("R-23: a kept file is cleaned and a new upload meets it under the number",
+              "Bobthemage" not in txt23 and json.loads(txt23)["nav"]["dg"]["36"]["at"]["Mast Room"] == {"n:" + C("Bobthemage"): 3, "n:" + C("Rhahk'Zor"): 1, "c657": 4, "q:Text": 1})
+    cm23 = CB.Comb({"npc": {"644": ["Rhahk'Zor"]}}, {})
+    cm23.files = []
+    o23, _, _ = cm23.run([("dbc-u444444444444xdddddd-e1", "DBCollectorData", CB.lift_nav(json.loads(json.dumps(n23))))])
+    check("R-23: the checkup turns known numbers back and leaves the others out, without calling the sender's data junk or naming anybody",
+          list(o23.values())[0]["dg"]["36"]["at"] == {"Mast Room": {"n:Rhahk'Zor": 1, "c657": 4, "q:Text": 1}}
+          and not [r for r in cm23.log if r[0] == "removed"] and [r for r in cm23.log if r[0] == "held" and "1 names" in str(r)] and "Bobthemage" not in str(cm23.log))
+    odd23 = [{"dg": [{"at": {"R": {"n:Zed": 1}}}]}, {"nav": {"dg": [{"at": {"R": {"n:Zed": 1}}}]}}, {"dg": {"36": [{"R": {"n:Zed": 1}}]}},
+             {"dg": {"36": {"at": [{"n:Zed": 1}], "go": {"A>B": 1}}}}, {"dg": {"36": {"at": {"R": ["n:Zed"], "S": {"c1": 1}}}}}, {"dg": {"36": {"at": {"R": {"n:#Zed": 1}}}}}]
+    got23 = [B.no_names(o) for o in odd23]
+    check("R-23 review: no shape of an upload keeps a name as text; joins and good rooms stay, a second pass changes nothing",
+          "Zed" not in str(got23) and got23[3]["dg"]["36"]["go"] == {"A>B": 1} and got23[4]["dg"]["36"]["at"]["S"] == {"c1": 1}
+          and all(B.no_names(g) is g for g in got23))
+    mix23 = B.no_names({"dg": {"36": {"at": {"R": {"n:Zed": "3", "n:" + C("Zed"): 2, "c1": 1}}, "doors": {"X": {"n": 1}}}}})["dg"]["36"]
+    check("R-23 review: a number sent as text can't stop a build, other parts of a dungeon's row stay",
+          mix23 == {"at": {"R": {"n:" + C("Zed"): "3", "c1": 1}}, "doors": {"X": {"n": 1}}})
+    bad23 = [{"36": {"at": "x"}}, {"36": {"at": 3}}, {"36": {"at": {"R": "x"}}}, {"36": {"at": {"R": 3}}}, "x", 7, True, {"36": True}, {"36": {"at": [{"n:Zed": 1}]}},
+             {"36": {"at": {"R": [4, 5]}}}, [{"at": {"R": {"n:Zed": 1}}}]]
+    with tempfile.TemporaryDirectory() as d23:
+        ups = [("x/dbc-ubad%02d-e1.lua" % q, "DBCollectorData", {t: g, "npc": {"6": ["K"]}}) for q, b in enumerate(bad23) for t, g in (("dg", b),)]
+        ups += [("x/dbc-unav%02d-e1.lua" % q, "DBCollectorData", {"nav": {"dg": b}, "npc": {"6": ["K"]}}) for q, b in enumerate(bad23)]
+        for _ in range(3):
+            kept23 = B.keep_recordings(ups + [("x/dbc-ugood-e1.lua", "DBCollectorData", {"npc": {"7": ["L"]}})], d23)
+        check("R-23 review 2: an upload of any shape never stops the others, also the second time it comes",
+              len(kept23) == 2 * len(bad23) + 1 and all(v["npc"] for _, _, v in kept23) and "Zed" not in str(kept23))
+    k23 = F.known_names({"npc": {1: ["Hogger"]}, "ctree": {"9": ["Amethrax", 1]}})
+    check("R-23 review: bosses only the client's achievements name are known, short encounter names too; two names on one number: neither",
+          {"Hogger", "Amethrax", "Kirtonos"} == k23 and F.name_codes({"血帆袭击者", "血斧袭击者", "Hogger", "HOGGER"}) in ({C("Hogger"): "HOGGER", C("血帆袭击者"): None}, {C("Hogger"): "HOGGER"}))
+    def resp23(*rows):
+        recs = [("combed/dbc-u%012dxaaaaaa-e1.DBCollectorData.json" % i, "DBCollectorData", {"resp": {"c5": r}}) for i, r in enumerate(rows)]
+        ag = {}
+        B.merge_extra(recs, ag)
+        db23 = {"zbord": {}, "npc": {}, "spw": {}, "spm": {}}
+        try:
+            B.apply_extra(db23, ag["x"])
+        except Exception:
+            pass
+        return db23.get("resp", {}).get("c5")
+    check("R-23: respawns: 3+ timings before a single short one, of single ones the longest, more 3+ ones averaged, under 20 s none",
+          resp23({"n": 4, "s": 1200}, {"n": 1, "s": 60}) == 300 and resp23({"n": 1, "s": 60}, {"n": 2, "s": 600}) == 300
+          and resp23({"n": 3, "s": 900}, {"n": 3, "s": 1200}) == 350 and resp23({"n": 1, "s": 12}) is None and resp23({"n": 1, "s": 12}, {"n": 1, "s": 90}) == 90)
     kn = F.known_names({"npc": {1: ["Hogger"]}, "obj": {2: ["Mailbox"]}, "area": {3: ["The Deadmines", 0]},
                         "loc": {"deDE": {"area": {"3": "Die Todesminen"}, "obj": {"2": "Briefkasten"}}}})
-    check("review: known names: NPCs, objects, areas in every locale", kn == {"Hogger", "Mailbox", "The Deadmines", "Die Todesminen", "Briefkasten"})
+    check("review: known names: NPCs, objects, areas in every locale", kn == {"Hogger", "Mailbox", "The Deadmines", "Die Todesminen", "Briefkasten", "Kirtonos"})
     cmb5 = CB.Comb({}, {})
     cmb5.files = []
     bad5 = {"id": "cccccccccccc", "nav": {"dg": {"36": {"at": {"Mast Room": {"c657": float("inf"), "c1": float("nan"), "c2": 1}},

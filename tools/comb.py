@@ -197,7 +197,7 @@ def sender_of(name):
 
 class Comb:
     foreign = False
-    db, _names, _qitems, blocked, vote_pass, trust = {}, None, None, frozenset(), True, frozenset()
+    db, _names, _codes, _qitems, blocked, vote_pass, trust = {}, None, None, None, frozenset(), True, frozenset()
 
     def __init__(self, db, fixes):
         self.db = db
@@ -210,7 +210,7 @@ class Comb:
         self.maps, self.found = None, defaultdict(set)      # nspawn: map rows; (npc, continent) -> {(x, y, sender)}
         self.inc_items, self.inc_npcs = set(), set()
         self.log = []                     # (outcome, sender, table, key, reason)
-        self.blocked, self.vote_pass, self._names, self._qitems = set(), True, None, None
+        self.blocked, self.vote_pass, self._names, self._codes, self._qitems = set(), True, None, None, None
 
     def trusted(self, s):
         """a combtrust entry is a sender id or the start of one (a sync-app user "u<user hash>" covers every
@@ -261,6 +261,15 @@ class Comb:
                             self._names.add(n)
             self._names |= {e.get("n") for e in as_dict(self.db.get("dstat")).values() if isinstance(e, dict)}
         return isinstance(s, str) and s in self._names
+
+    def dg_known(self, k):
+        """an "n:<name>" / "n:#<number>" dungeon landmark -> with the name the game has, None when it has none (R-23)"""
+        from features import dg_name, name_codes
+        self.known_text("")
+        if self._codes is None:
+            self._codes = name_codes({n for n in self._names if isinstance(n, str)}) if k[2:3] == "#" else None
+        k = dg_name(k, self._codes or {})
+        return k if k and self.known_text(k[2:]) else None
 
     def ok_rename(self, key, sender):
         """a name / title that differs from the database's: only the owner's own recordings change it. Others'
@@ -556,7 +565,8 @@ class Comb:
     def t_dg(self, tbl, s, st):
         """dungeon rooms (EverArrow r83, R-7): {"<instance map id>": {at = {[room] = {[landmark] = n}}, go = {["A>B"] = n},
         door = {[room] = n}}} - from anyone, checked: a real map id, room names the game could show (1-64 characters,
-        no control characters or "|" escapes), landmark keys c<npc> / o<object> / n:<name> / q:<objective>, counts
+        no control characters or "|" escapes), landmark keys c<npc> / o<object> / n:<name> (only a name the game
+        has: a quest shared inside brought players' names, R-23) / q:<objective>, counts
         1-100000, at most DG_INST instances, DG_ROOMS rooms, DG_KEYS landmarks a room, DG_GO joins. What ships is
         decided by the build (2+ players, or 3+ times when every text in it is a name the game has)."""
         out = {}
@@ -565,7 +575,7 @@ class Comb:
                 self.note("removed", s, "dg", inst, "not a map id", st)
                 continue
             e = as_dict(e)
-            row, bad = {}, 0
+            row, bad, others = {}, 0, 0
             at = {}
             for room, keys in list(as_dict(e.get("at")).items())[:DG_ROOMS]:
                 if not dg_text(room):
@@ -573,7 +583,13 @@ class Comb:
                     continue
                 ks = {}
                 for k, n in list(as_dict(keys).items())[:DG_KEYS]:
-                    if dg_key(k) and dg_n(n):
+                    if str(k)[:2] == "n:" and dg_n(n) and (str(k)[2:3] == "#" or dg_key(k)):
+                        k = self.dg_known(str(k))
+                        if not k:
+                            others += 1
+                            continue
+                        ks[k] = max(ks.get(k, 0), int(n))
+                    elif dg_key(k) and dg_n(n):
                         ks[str(k)] = int(n)
                     else:
                         bad += 1
@@ -597,6 +613,8 @@ class Comb:
                     row[t] = v
             if bad:
                 self.note("removed", s, "dg", inst, "%d entries that aren't room names / landmarks / counts" % bad, st)
+            if others:                 # (no junk of the sender's; the names themselves are never written down)
+                self.note("held", s, "dg", inst, "%d names the game doesn't have (may be players)" % others, st)
             if row:
                 out[str(int(inst))] = row
                 self.note("ok", s, "dg", inst, "", st)

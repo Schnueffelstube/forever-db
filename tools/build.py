@@ -259,9 +259,53 @@ def json_keys(v):
 def name_code(k):
     """Questicus' number for a character (its Author.lua hash of "name-realm", lower case): "#719441572" """
     h = 5381
-    for b in str(k).encode("utf-8").lower():         # (bytes: only A-Z go down, like Lua's lower)
+    for b in str(k).encode("utf-8", "replace").lower():         # (bytes: only A-Z go down, like Lua's lower)
         h = (h * 33 + b) % 4294967296
     return "#%d" % h
+
+
+def dg_codes(v):
+    """EverArrow before r124 noted who offered a quest inside a dungeon by name ("n:<name>" in nav.dg): also a player who shared
+    one. The kept files are public, so they hold the name's number ("n:#719441572"); the checkup and the build turn it back for
+    the names the game has (features.dg_name) (R-23)"""
+    def tbl(t):                                  # (text keys, or a list's numbers would meet the kept file's texts)
+        if isinstance(t, list):
+            return {str(n + 1): e for n, e in enumerate(t)}
+        return t if isinstance(t, dict) else {}
+
+    def plain(k):
+        return str(k)[:2] == "n:" and not re.fullmatch(r"n:#\d{1,10}", str(k))
+
+    def rooms(dg):
+        out = {}
+        for inst, e in tbl(dg).items():
+            at = e.get("at") if isinstance(e, dict) else None
+            odd = (not isinstance(e, dict) and e != []) or (at is not None and (not isinstance(at, dict) or any(not isinstance(ks, dict) or not all(is_num(n) for n in ks.values()) for ks in at.values())))
+            if odd or any(plain(k) for ks in tbl(at).values() for k in ks):
+                new = {}                         # (rows of another shape are no landmarks: nothing reads them)
+                for room, ks in tbl(at).items():
+                    row = {}
+                    for k, n in tbl(ks).items():
+                        if is_num(n):
+                            k = "n:" + name_code(k[2:]) if plain(k) else k
+                            row[k] = max(row.get(k, n), n, key=float)
+                    new[room] = row
+                e = dict(e) if isinstance(e, dict) else {}
+                if at is not None:
+                    e["at"] = new
+            out[inst] = e
+        return out if not isinstance(dg, dict) or any(out[i] is not dg[i] for i in dg) else dg
+
+    nav = v.get("nav")
+    if isinstance(nav, dict) and nav.get("dg"):
+        dg = rooms(nav["dg"])
+        if dg is not nav["dg"]:
+            v = dict(v, nav=dict(nav, dg=dg))
+    if v.get("dg"):
+        dg = rooms(v["dg"])
+        if dg is not v["dg"]:
+            v = dict(v, dg=dg)
+    return v
 
 
 def no_names(v):
@@ -274,6 +318,8 @@ def no_names(v):
             bad = [k for k, e in rows.items() if "|c" in str(e[0] if isinstance(e, list) and e else e)] if isinstance(rows, dict) else ()
             if bad:
                 v = dict(v, **{t: {k: e for k, e in rows.items() if k not in bad}})
+    if isinstance(v, dict):
+        v = dg_codes(v)
     r = v.get("route") if isinstance(v, dict) else None
     if not isinstance(r, dict) or all(str(k).startswith("#") for k in r):
         return v
@@ -312,18 +358,20 @@ def keep_recordings(recs, folder):
             changed += 1
     for path, var, v in recs:
         name = "%s.%s" % (os.path.splitext(os.path.basename(path))[0], var)
-        v = no_names(json_keys(v))
-        if isinstance(v, dict) and any(k in v for k in AH_TABLES):
-            # auction house scans are archived by tools/economy.py (GitHub releases), never kept in git
-            v = {k: x for k, x in v.items() if k not in AH_TABLES}
         try:
+            v = no_names(json_keys(v))
+            if isinstance(v, dict) and any(k in v for k in AH_TABLES):
+                # auction house scans are archived by tools/economy.py (GitHub releases), never kept in git
+                v = {k: x for k, x in v.items() if k not in AH_TABLES}
             merged = high_water(kept[name], v) if name in kept else v
+            if kept.get(name) != merged:
+                # (the way a reload gives it back, or the next build would sort ties differently: a release with no news)
+                merged = json.loads(json.dumps(merged, sort_keys=True))
         except (TypeError, ValueError, KeyError, IndexError, AttributeError, RecursionError) as e:
             print("::warning::%s left out, the kept copy stays: %s" % (name, str(e)[:120]))
             continue
         if kept.get(name) != merged:
-            # (the way a reload gives it back, or the next build would sort ties differently: a release with no news)
-            kept[name] = merged = json.loads(json.dumps(merged, sort_keys=True))
+            kept[name] = merged
             write(name)
             changed += 1
     print("recordings kept: %d (%d updated) in %s" % (len(kept), changed, folder))
@@ -950,6 +998,12 @@ def merge_extra(recs, agg):
             a["n"] += int(e.get("n") or 0)
             a["s"] += float(e.get("s") or 0)
             a["lo"] = max(a["lo"], float(e.get("lo") or 0))
+            if a.get("by") is None:
+                a["by"] = {}
+            if (e.get("n") or 0) > 0:
+                g = a["by"].setdefault(who_, [0, 0.0])
+                g[0] += int(e["n"])
+                g[1] += float(e.get("s") or 0)
             if e.get("hi"):        # "found back by then": the respawn is at most this
                 a["hi"] = min(a.get("hi") or 1e9, float(e.get("hi")))
         for npc, e in as_dict(r.get("ctype")).items():
@@ -1102,8 +1156,12 @@ def apply_extra(db, x, names=frozenset()):
     for key, a in x["resp"].items():
         # (timings under 20 s are another mob of the kind wandering past; "not back after" far beyond the
         # timed respawn means it came back at another spawn point, not later)
-        if a["n"] > 0 and a["s"] / a["n"] < 20:
-            a["n"], a["s"] = 0, 0.0
+        # (EverArrow before r124 could time one mob on another of the kind, which is too short: who timed it 3+ times counts
+        # before a single timing, and of single ones the longest - R-23)
+        by = [g for g in (a.get("by") or {}).values() if g[0] > 0 and g[1] / g[0] >= 20]
+        sure = [g for g in by if g[0] >= 3]
+        by = sure or sorted(by, key=lambda g: g[1] / g[0])[-1:]
+        a["n"], a["s"] = sum(g[0] for g in by), sum(g[1] for g in by)
         if a.get("hi") and a["hi"] < 20:
             a["hi"] = None
         if a["n"] > 0:

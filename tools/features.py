@@ -902,6 +902,9 @@ def npc_names(db):
     return names
 
 
+ENCOUNTERS = {"Kirtonos"}         # DungeonEncounter names that aren't the creature's (Kirtonos the Herald)
+
+
 def known_names(db):
     """names the game itself has, in every locale: NPCs, objects and areas - the texts a single player may add to idg"""
     names = npc_names(db)
@@ -916,7 +919,33 @@ def known_names(db):
                 n = n[0] if isinstance(n, list) and n else n
                 if isinstance(n, str):
                     names.add(n)
-    return names
+    # bosses the client only names in its achievements (Forever's new dungeons), and encounters under a short name (R-23)
+    for row in (db.get("ctree") or {}).values():
+        n = _name(row)
+        if isinstance(n, str) and n:
+            names.add(n)
+    return names | ENCOUNTERS if names else names
+
+
+def name_codes(names):
+    """{number of a name (build.name_code): the name}: turns the "n:#<number>" landmarks of the kept recordings back"""
+    out = {}
+    for n in sorted(names):
+        h = 5381
+        for b in n.encode("utf-8", "replace").lower():
+            h = (h * 33 + b) % 4294967296
+        k = "#%d" % h
+        if k in out and (out[k] or "").lower() != n.lower():
+            out[k] = None                        # (two different names on one number: neither)
+        else:
+            out.setdefault(k, n)
+    return out
+
+
+def dg_name(k, codes):
+    """an "n:" landmark with the name the game has for it, None when it has none (then it may be a player's)"""
+    n = codes.get(k[2:]) if k[2:3] == "#" else k[2:]
+    return "n:" + n if n else None
 
 
 def dungeon_learn(dg, names=frozenset()):
@@ -925,7 +954,24 @@ def dungeon_learn(dg, names=frozenset()):
     senders' counts added up. An entry ships when DG_PLAYERS+ players saw it or n >= DG_TIMES - but every text in it
     (the room names, a "n:<name>" / "q:<objective>" landmark) must be a name the game has (names: NPCs, objects, areas
     in any locale) or DG_PLAYERS+ players must have sent it, so one player can't put a name or a message in the
-    release (review, R-7)."""
+    release (review, R-7). A "n:<name>" the game doesn't have never ships, however many sent it: it can be a player who
+    shared a quest inside (R-23)."""
+    names = frozenset(names)
+    codes = name_codes(names) if any(str(k)[:3] == "n:#" for e in dg.values() for ks in (e.get("at") or {}).values() for k in ks) else {}
+
+    def real(keys):
+        out = {}
+        for k, c in keys.items():
+            k = str(k)
+            if k[:2] == "n:":
+                k = dg_name(k, codes)
+                if not k or k[2:] not in names:
+                    continue
+            g = out.setdefault(k, {})
+            for w, n in c.items():
+                g[w] = max(g.get(w, 0), n)
+        return out
+
     def ok(c, *texts):
         players, n = len(c), sum(c.values())
         if players >= DG_PLAYERS:
@@ -941,7 +987,7 @@ def dungeon_learn(dg, names=frozenset()):
         row = {}
         at = {}
         for room, keys in (e.get("at") or {}).items():
-            ks = {k: sum(c.values()) for k, c in keys.items() if ok(c, room, *lm_text(k))}
+            ks = {k: sum(c.values()) for k, c in real(keys).items() if ok(c, room, *lm_text(k))}
             if ks:
                 at[room] = ks
         if at:
