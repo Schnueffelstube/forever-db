@@ -1442,7 +1442,10 @@ async function devFollowTick() {
 const REPO_FOLDER = { BOAB: ["CCBOAB"], Testerfr: ["GuineaPig", "CCTester"], "Psst-": ["PsstMessenger", "CCMessenger"] };
 function releaseVersions(wow) {
   const out = devrepos.versions(wow, ["Questicus", "EyeKneed", "iNeed", "HealAssist", "GuildRaffle", "EverArrow", "AltOrders", "WelcomeMat", "ItemRightClickMenu",
-    "CCBOAB", "GuineaPig", "CCTester", "PsstMessenger", "CCMessenger"]);
+    "CCBOAB", "GuineaPig", "CCTester", "PsstMessenger", "CCMessenger",
+    // The Collective's addons (requests-sync-app R-13; each folder is named as its repository)
+    "AnySecond", "BadIdea", "Baseline", "BlahBlah", "BuddySystem", "CatToy", "Convene", "EverybodyIn", "FreshPaint", "GoodHabits",
+    "EyeContact", "HappyDance", "Keyline", "RunningOnEmpty", "ShelfLife", "StageName", "TheCollective", "Tidbits"]);
   for (const [repo, folders] of Object.entries(REPO_FOLDER)) { const f = folders.find((x) => out[x]); if (f) out[repo] = out[f]; }
   return out;
 }
