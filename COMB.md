@@ -1,11 +1,11 @@
 # Checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-26 23:32 UTC against the published database (data 75ea555f416510ca). Only what passed goes into the next release; held entries are checked again every 30 minutes, nothing in incoming/ is ever deleted.
+Checked 2026-12-27 02:25 UTC against the published database (data cf249f80b41129e9). Only what passed goes into the next release; held entries are checked again every 30 minutes, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 58288 |
-| held (unusual ones wait for 2 players; other names and hand-drawn things are only taken from the maintainer) | 13232 |
+| kept | 58800 |
+| held (unusual ones wait for 2 players; other names and hand-drawn things are only taken from the maintainer) | 13370 |
 | removed (junk / fake) | 8 |
 | recordings checked | 78 |
 
@@ -14,7 +14,7 @@ Checked 2026-12-26 23:32 UTC against the published database (data 75ea555f416510
 | sender | kept | held | removed | |
 |---|---|---|---|---|
 | relay-5dmfb49rvidg | 19 | 47 | 0 |  |
-| relay-7diiwlb7g17l | 1151 | 39 | 0 |  |
+| relay-7diiwlb7g17l | 1156 | 40 | 0 |  |
 | relay-e99rmfaltjmr | 1027 | 43 | 0 |  |
 | relay-fmh2tcimhii3 | 450 | 429 | 0 |  |
 | relay-gy0hud | 13 | 14 | 0 |  |
@@ -28,25 +28,25 @@ Checked 2026-12-26 23:32 UTC against the published database (data 75ea555f416510
 | u291dfdc68f12 | 998 | 34 | 0 |  |
 | u3f88c0b30b7f | 262 | 4 | 0 |  |
 | u4d75d9779c1b | 4378 | 108 | 0 |  |
-| u4f815cc1a4b6 | 2209 | 76 | 0 |  |
-| u526e7d695fad | 4503 | 155 | 2 |  |
+| u4f815cc1a4b6 | 2235 | 75 | 0 |  |
+| u526e7d695fad | 4539 | 156 | 2 |  |
 | u61d6b1f8015a | 1133 | 24 | 0 |  |
-| u673856c8f840 | 2974 | 150 | 1 |  |
+| u673856c8f840 | 2998 | 151 | 1 |  |
 | u6dc422ef42ba | 873 | 22 | 0 |  |
 | u6f984c61879d | 1643 | 66 | 1 |  |
-| u84d7aaace3be | 5377 | 213 | 1 |  |
+| u84d7aaace3be | 5448 | 214 | 1 |  |
 | u8c967cb1ffe0 | 999 | 1768 | 0 |  |
-| u93a104862cce | 3104 | 0 | 2 |  |
-| u9d49447a6009 | 4713 | 2886 | 0 |  |
+| u93a104862cce | 3106 | 2 | 2 |  |
+| u9d49447a6009 | 4750 | 2898 | 0 |  |
 | ua33bbe570418 | 2534 | 57 | 0 |  |
 | uaa16cc386245 | 190 | 14 | 0 |  |
 | uae51eaa1f37e | 582 | 841 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
-| ucf7276ec3c14 | 7241 | 151 | 0 |  |
-| ud6ffba990f0b | 2483 | 1708 | 0 |  |
+| ucf7276ec3c14 | 7367 | 151 | 0 |  |
+| ud6ffba990f0b | 2621 | 1751 | 0 |  |
 | udee98454002d | 1276 | 32 | 0 |  |
 | ue5e94c147cc3 | 1610 | 78 | 0 |  |
-| uf32e8563464f | 4361 | 3942 | 1 |  |
+| uf32e8563464f | 4408 | 4020 | 1 |  |
 | uf501b02fd5d1 | 0 | 4 | 0 |  |
 | ufd99585026ee | 176 | 2 | 0 |  |
 
@@ -61,7 +61,7 @@ Checked 2026-12-26 23:32 UTC against the published database (data 75ea555f416510
 - `u93a104862cce` drun 1798091225-389 - impossible run: time inside
 - `uf32e8563464f` drun 1797963441-90 - impossible run: qc
 
-## Held (13232)
+## Held (13370)
 
 - `relay-5dmfb49rvidg` item 17404 - name 'Bière mélangée', the database says 'Blended Bean Brew'
 - `relay-5dmfb49rvidg` item 17407 - name 'Tourte à la viande maison de Graccu', the database says "Graccu's Homemade Meat Pie"
@@ -149,6 +149,7 @@ Checked 2026-12-26 23:32 UTC against the published database (data 75ea555f416510
 - `relay-7diiwlb7g17l` npc 1863 - name 'Anrah', the database says 'Bronriel'
 - `relay-7diiwlb7g17l` npc 271481 - name 'Captive Fire Elemental', the database says 'Renegade Fire Elemental'
 - `relay-7diiwlb7g17l` obj 2849 - another name, the database says 'Battered Chest'
+- `relay-7diiwlb7g17l` obj 696357 - another name, the database says 'Banc en pierre'
 - `relay-e99rmfaltjmr` item 10088 - name 'Gothic Plate Girdle of Spirit', the database says 'Gothic Plate Girdle'
 - `relay-e99rmfaltjmr` item 11118 - name 'Archaedic Stone of the Boar', the database says 'Archaedic Stone of the Wolf'
 - `relay-e99rmfaltjmr` item 14258 - name 'Bloodwoven Cord of Stamina', the database says 'Bloodwoven Cord'
@@ -362,5 +363,4 @@ Checked 2026-12-26 23:32 UTC against the published database (data 75ea555f416510
 - `relay-fmh2tcimhii3` item 5220 - name 'Knarzklauenfangzahn', the database says 'Gnarlpine Fang'
 - `relay-fmh2tcimhii3` item 5239 - name 'Schwarzknochenzauberstab', the database says 'Blackbone Wand'
 - `relay-fmh2tcimhii3` item 5242 - name 'Glutstecken', the database says 'Cinder Wand'
-- `relay-fmh2tcimhii3` item 5482 - name 'Rezept: Kaldorei-Spinnenkebab', the database says 'Recipe: Kaldorei Spider Kabob'
-- ... and 12932 more (comb.json has them all)
+- ... and 13070 more (comb.json has them all)
