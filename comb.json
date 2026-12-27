@@ -1,7 +1,7 @@
 {
  "blocked": [],
- "checked": 80,
- "combed": 69,
+ "checked": 81,
+ "combed": 72,
  "log": [
   [
    "held",
@@ -6552,6 +6552,13 @@
    "held",
    "u4d75d9779c1b",
    "item",
+   "14168",
+   "name \"Buccaneer's Gloves of Intellect\", the database says \"Buccaneer's Gloves\""
+  ],
+  [
+   "held",
+   "u4d75d9779c1b",
+   "item",
    "14174",
    "name \"Buccaneer's Boots of Stamina\", the database says \"Buccaneer's Boots\""
   ],
@@ -6603,6 +6610,13 @@
    "item",
    "15215",
    "name 'Furious Falchion of the Boar', the database says 'Furious Falchion'"
+  ],
+  [
+   "held",
+   "u4d75d9779c1b",
+   "item",
+   "15222",
+   "name 'Barbed Club of Frost Protection', the database says 'Barbed Club'"
   ],
   [
    "held",
@@ -6797,6 +6811,13 @@
    "held",
    "u4d75d9779c1b",
    "item",
+   "6554",
+   "name \"Bard's Gloves of the Whale\", the database says \"Bard's Gloves\""
+  ],
+  [
+   "held",
+   "u4d75d9779c1b",
+   "item",
    "6558",
    "name \"Bard's Belt of the Falcon\", the database says \"Bard's Belt\""
   ],
@@ -6811,8 +6832,22 @@
    "held",
    "u4d75d9779c1b",
    "item",
+   "6565",
+   "name 'Shimmering Gloves of Magic', the database says 'Shimmering Gloves'"
+  ],
+  [
+   "held",
+   "u4d75d9779c1b",
+   "item",
    "6583",
    "name 'Scouting Bracers of Magic', the database says 'Scouting Bracers'"
+  ],
+  [
+   "held",
+   "u4d75d9779c1b",
+   "item",
+   "6584",
+   "name 'Scouting Tunic of Defense', the database says 'Scouting Tunic'"
   ],
   [
    "held",
@@ -6960,6 +6995,20 @@
    "item",
    "9786",
    "name \"Raider's Cloak of Frost Protection\", the database says \"Raider's Cloak\""
+  ],
+  [
+   "held",
+   "u4d75d9779c1b",
+   "item",
+   "9801",
+   "name 'Superior Belt of Stamina', the database says 'Superior Belt'"
+  ],
+  [
+   "held",
+   "u4d75d9779c1b",
+   "item",
+   "9802",
+   "name 'Superior Boots of the Beast', the database says 'Superior Boots'"
   ],
   [
    "held",
@@ -9107,15 +9156,176 @@
    "held",
    "u673856c8f840",
    "cfact",
-   "2955",
+   "10184",
+   "6 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "cfact",
+   "10806",
    "2 facts nobody else saw yet (needs 2 players)"
   ],
   [
    "held",
    "u673856c8f840",
+   "cfact",
+   "12129",
+   "4 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "cfact",
+   "267197",
+   "4 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "cfact",
+   "3821",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "cfact",
+   "4328",
+   "4 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "cfact",
+   "4334",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "cfact",
+   "4345",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "cfact",
+   "6193",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "cfact",
+   "6195",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "cfact",
+   "7448",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "cfact",
+   "7449",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "cfact",
+   "7458",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840",
    "clog",
-   "2955",
-   "4 places on map 1 over 60 yd from every known spawn (needs 2 players)"
+   "10806",
+   "1 places on map 1 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "clog",
+   "11262",
+   "42 places on map 249 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "clog",
+   "4328",
+   "3 places on map 1 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "clog",
+   "4334",
+   "1 places on map 1 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "clog",
+   "4345",
+   "2 places on map 1 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "clog",
+   "6195",
+   "1 places on map 1 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "clog",
+   "7443",
+   "13 places on map 1 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "clog",
+   "7448",
+   "1 places on map 1 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "clog",
+   "7449",
+   "1 places on map 1 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "clog",
+   "7451",
+   "7 places on map 1 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "clog",
+   "7455",
+   "9 places on map 1 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "clog",
+   "7458",
+   "20 places on map 1 over 60 yd from every known spawn (needs 2 players)"
   ],
   [
    "removed",
@@ -9290,7 +9500,14 @@
    "u673856c8f840",
    "item",
    "10255",
-   "name \"Master's Belt of the Physician\", the database says \"Master's Belt\""
+   "name \"Master's Belt of the Eagle\", the database says \"Master's Belt\""
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "item",
+   "10272",
+   "name 'Masterwork Circlet of Intellect', the database says 'Masterwork Circlet'"
   ],
   [
    "held",
@@ -10032,7 +10249,7 @@
    "u673856c8f840",
    "resp",
    "c7451",
-   "only seen gone / back, not timed (needs 2 players)"
+   "26 s from 2 timing(s) (needs 3, or 2 players)"
   ],
   [
    "held",
@@ -11034,6 +11251,13 @@
    "item",
    "15124",
    "name 'Robust Cloak of Spirit', the database says 'Robust Cloak'"
+  ],
+  [
+   "held",
+   "u84d7aaace3be",
+   "item",
+   "15126",
+   "name 'Robust Leggings of the Bear', the database says 'Robust Leggings'"
   ],
   [
    "held",
@@ -12544,6 +12768,13 @@
    "held",
    "u8c967cb1ffe0",
    "item",
+   "118",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
    "11847",
    "a name from a client in another language"
   ],
@@ -12727,6 +12958,13 @@
    "u8c967cb1ffe0",
    "item",
    "1417",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "1429",
    "a name from a client in another language"
   ],
   [
@@ -13286,6 +13524,13 @@
    "held",
    "u8c967cb1ffe0",
    "item",
+   "211786",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
    "21191",
    "a name from a client in another language"
   ],
@@ -13539,6 +13784,34 @@
    "u8c967cb1ffe0",
    "item",
    "2447",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "246164",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "246165",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "246213",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "246265",
    "a name from a client in another language"
   ],
   [
@@ -14280,6 +14553,13 @@
    "held",
    "u8c967cb1ffe0",
    "item",
+   "2859",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
    "286200",
    "a name from a client in another language"
   ],
@@ -14309,6 +14589,13 @@
    "u8c967cb1ffe0",
    "item",
    "287071",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "2875",
    "a name from a client in another language"
   ],
   [
@@ -14378,6 +14665,20 @@
    "held",
    "u8c967cb1ffe0",
    "item",
+   "2963",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "2964",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
    "2996",
    "a name from a client in another language"
   ],
@@ -14386,6 +14687,13 @@
    "u8c967cb1ffe0",
    "item",
    "2997",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "3013",
    "a name from a client in another language"
   ],
   [
@@ -14449,6 +14757,13 @@
    "u8c967cb1ffe0",
    "item",
    "3162",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "3239",
    "a name from a client in another language"
   ],
   [
@@ -14560,6 +14875,13 @@
    "held",
    "u8c967cb1ffe0",
    "item",
+   "3327",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
    "3371",
    "a name from a client in another language"
   ],
@@ -14568,6 +14890,13 @@
    "u8c967cb1ffe0",
    "item",
    "3372",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "3373",
    "a name from a client in another language"
   ],
   [
@@ -15134,6 +15463,27 @@
    "held",
    "u8c967cb1ffe0",
    "item",
+   "4537",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "4538",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "4539",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
    "4540",
    "a name from a client in another language"
   ],
@@ -15184,6 +15534,13 @@
    "u8c967cb1ffe0",
    "item",
    "4601",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "4602",
    "a name from a client in another language"
   ],
   [
@@ -15282,6 +15639,27 @@
    "u8c967cb1ffe0",
    "item",
    "5253",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "5486",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "5488",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "5523",
    "a name from a client in another language"
   ],
   [
@@ -15806,6 +16184,13 @@
    "held",
    "u8c967cb1ffe0",
    "item",
+   "8953",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
    "922",
    "a name from a client in another language"
   ],
@@ -15996,6 +16381,20 @@
    "u8c967cb1ffe0",
    "npc",
    "1015",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "10176",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "10181",
    "a name from a client in another language"
   ],
   [
@@ -16919,6 +17318,27 @@
    "held",
    "u8c967cb1ffe0",
    "npc",
+   "1543",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "1544",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "1545",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
    "1547",
    "a name from a client in another language"
   ],
@@ -17067,6 +17487,13 @@
    "u8c967cb1ffe0",
    "npc",
    "15705",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "15706",
    "a name from a client in another language"
   ],
   [
@@ -17773,6 +18200,13 @@
    "held",
    "u8c967cb1ffe0",
    "npc",
+   "2425",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
    "2429",
    "a name from a client in another language"
   ],
@@ -17809,6 +18243,41 @@
    "u8c967cb1ffe0",
    "npc",
    "246152",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "246349",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "246378",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "246389",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "246393",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "246394",
    "a name from a client in another language"
   ],
   [
@@ -17955,6 +18424,20 @@
    "held",
    "u8c967cb1ffe0",
    "npc",
+   "250282",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "250283",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
    "2505",
    "a name from a client in another language"
   ],
@@ -17962,7 +18445,49 @@
    "held",
    "u8c967cb1ffe0",
    "npc",
+   "250539",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "250541",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
    "251001",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "251361",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "251362",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "251366",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "251379",
    "a name from a client in another language"
   ],
   [
@@ -18214,6 +18739,13 @@
    "held",
    "u8c967cb1ffe0",
    "npc",
+   "256575",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
    "256658",
    "a name from a client in another language"
   ],
@@ -18368,6 +18900,13 @@
    "held",
    "u8c967cb1ffe0",
    "npc",
+   "259190",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
    "2592",
    "a name from a client in another language"
   ],
@@ -18396,6 +18935,27 @@
    "held",
    "u8c967cb1ffe0",
    "npc",
+   "259431",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "259433",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "259434",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
    "259842",
    "a name from a client in another language"
   ],
@@ -18410,7 +18970,28 @@
    "held",
    "u8c967cb1ffe0",
    "npc",
+   "260102",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "260428",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
    "260429",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "260430",
    "a name from a client in another language"
   ],
   [
@@ -18718,6 +19299,13 @@
    "held",
    "u8c967cb1ffe0",
    "npc",
+   "271080",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
    "271460",
    "a name from a client in another language"
   ],
@@ -18851,7 +19439,28 @@
    "held",
    "u8c967cb1ffe0",
    "npc",
+   "274845",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
    "274853",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "274912",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "274913",
    "a name from a client in another language"
   ],
   [
@@ -18872,7 +19481,28 @@
    "held",
    "u8c967cb1ffe0",
    "npc",
+   "275103",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
    "275487",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "276067",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "276110",
    "a name from a client in another language"
   ],
   [
@@ -18964,6 +19594,13 @@
    "u8c967cb1ffe0",
    "npc",
    "2773",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "277730",
    "a name from a client in another language"
   ],
   [
@@ -19551,6 +20188,13 @@
    "held",
    "u8c967cb1ffe0",
    "npc",
+   "3461",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
    "3463",
    "a name from a client in another language"
   ],
@@ -19587,6 +20231,20 @@
    "u8c967cb1ffe0",
    "npc",
    "3480",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "3481",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "3482",
    "a name from a client in another language"
   ],
   [
@@ -19860,6 +20518,13 @@
    "u8c967cb1ffe0",
    "npc",
    "3928",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "3934",
    "a name from a client in another language"
   ],
   [
@@ -20391,6 +21056,13 @@
    "held",
    "u8c967cb1ffe0",
    "npc",
+   "4721",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
    "4726",
    "a name from a client in another language"
   ],
@@ -20700,6 +21372,13 @@
    "u8c967cb1ffe0",
    "npc",
    "595",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "5952",
    "a name from a client in another language"
   ],
   [
@@ -22736,6 +23415,13 @@
    "held",
    "u8c967cb1ffe0",
    "obj",
+   "36727",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "obj",
    "3696",
    "a name from a client in another language"
   ],
@@ -22890,6 +23576,13 @@
    "held",
    "u8c967cb1ffe0",
    "obj",
+   "554626",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "obj",
    "556646",
    "a name from a client in another language"
   ],
@@ -22947,6 +23640,13 @@
    "u8c967cb1ffe0",
    "obj",
    "630868",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "obj",
+   "630885",
    "a name from a client in another language"
   ],
   [
@@ -24003,6 +24703,13 @@
    "held",
    "u8c967cb1ffe0",
    "qst",
+   "5725",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "qst",
    "573",
    "a title from a client in another language"
   ],
@@ -24088,6 +24795,13 @@
    "u8c967cb1ffe0",
    "qst",
    "589",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "qst",
+   "590",
    "a title from a client in another language"
   ],
   [
@@ -24535,6 +25249,34 @@
    "held",
    "u8c967cb1ffe0",
    "qst",
+   "91285",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "qst",
+   "91294",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "qst",
+   "91316",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "qst",
+   "91317",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "qst",
    "91900",
    "a title from a client in another language"
   ],
@@ -24543,6 +25285,27 @@
    "u8c967cb1ffe0",
    "qst",
    "92878",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "qst",
+   "94427",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "qst",
+   "94434",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "qst",
+   "94435",
    "a title from a client in another language"
   ],
   [
@@ -24627,6 +25390,13 @@
    "u8c967cb1ffe0",
    "qst",
    "95791",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "qst",
+   "95803",
    "a title from a client in another language"
   ],
   [
@@ -52458,6 +53228,13 @@
    "held",
    "ucf7276ec3c14",
    "item",
+   "3195",
+   "name 'Barbaric Battle Axe of the Eagle', the database says 'Barbaric Battle Axe'"
+  ],
+  [
+   "held",
+   "ucf7276ec3c14",
+   "item",
    "3197",
    "name 'Stonecutter Claymore of the Gorilla', the database says 'Stonecutter Claymore'"
   ],
@@ -52509,6 +53286,13 @@
    "item",
    "6541",
    "name 'Willow Gloves of the Owl', the database says 'Willow Gloves'"
+  ],
+  [
+   "held",
+   "ucf7276ec3c14",
+   "item",
+   "6547",
+   "name \"Soldier's Gauntlets of the Eagle\", the database says \"Soldier's Gauntlets\""
   ],
   [
    "held",
@@ -68341,6 +69125,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "13478",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "13501",
    "a name from a client in another language"
   ],
@@ -68677,6 +69468,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "14481",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "14489",
    "a name from a client in another language"
   ],
@@ -68727,6 +69525,13 @@
    "uf32e8563464f",
    "item",
    "14522",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "14526",
    "a name from a client in another language"
   ],
   [
@@ -69356,6 +70161,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "15740",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "15756",
    "a name from a client in another language"
   ],
@@ -69441,6 +70253,27 @@
    "uf32e8563464f",
    "item",
    "16042",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "16046",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "16047",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "16050",
    "a name from a client in another language"
   ],
   [
@@ -70645,6 +71478,13 @@
    "uf32e8563464f",
    "item",
    "18647",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "18652",
    "a name from a client in another language"
   ],
   [
@@ -72234,6 +73074,13 @@
    "uf32e8563464f",
    "item",
    "250077",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "250173",
    "a name from a client in another language"
   ],
   [
@@ -75243,6 +76090,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "4357",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "4361",
    "a name from a client in another language"
   ],
@@ -75937,6 +76791,13 @@
    "uf32e8563464f",
    "item",
    "5640",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "5642",
    "a name from a client in another language"
   ],
   [
@@ -77854,6 +78715,13 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "10637",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "10638",
    "a name from a client in another language"
   ],
@@ -78134,6 +79002,13 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "11046",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "11055",
    "a name from a client in another language"
   ],
@@ -78232,7 +79107,21 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "11185",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "11188",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "11189",
    "a name from a client in another language"
   ],
   [
@@ -78562,6 +79451,13 @@
    "uf32e8563464f",
    "npc",
    "11752",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "11753",
    "a name from a client in another language"
   ],
   [
@@ -79983,6 +80879,13 @@
    "uf32e8563464f",
    "npc",
    "1822",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "185317",
    "a name from a client in another language"
   ],
   [
@@ -84245,6 +85148,13 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "3328",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "3330",
    "a name from a client in another language"
   ],
@@ -84288,6 +85198,13 @@
    "uf32e8563464f",
    "npc",
    "3346",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "3348",
    "a name from a client in another language"
   ],
   [
@@ -87977,6 +88894,13 @@
    "uf32e8563464f",
    "npc",
    "5950",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "5951",
    "a name from a client in another language"
   ],
   [
@@ -92631,6 +93555,20 @@
    "held",
    "uf32e8563464f",
    "obj",
+   "657018",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "obj",
+   "657019",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "obj",
    "658115",
    "a name from a client in another language"
   ],
@@ -95773,9 +96711,135 @@
   [
    "held",
    "uf501b02fd5d1",
+   "item",
+   "287073",
+   "name 'Hache d\u2019Orwin', the database says \"Orwin's Axe\""
+  ],
+  [
+   "held",
+   "uf501b02fd5d1",
+   "item",
+   "4540",
+   "name 'Morceau de pain rassis', the database says 'Tough Hunk of Bread'"
+  ],
+  [
+   "held",
+   "uf501b02fd5d1",
+   "item",
+   "4541",
+   "name 'Pain sorti du four', the database says 'Freshly Baked Bread'"
+  ],
+  [
+   "held",
+   "uf501b02fd5d1",
+   "item",
+   "4542",
+   "name 'Pain de ma\u00efs moelleux', the database says 'Moist Cornbread'"
+  ],
+  [
+   "held",
+   "uf501b02fd5d1",
+   "item",
+   "4544",
+   "name 'Pain \u00e9pic\u00e9 de Mulgore', the database says 'Mulgore Spice Bread'"
+  ],
+  [
+   "held",
+   "uf501b02fd5d1",
+   "item",
+   "4601",
+   "name 'Pain de banane doux', the database says 'Soft Banana Bread'"
+  ],
+  [
+   "held",
+   "uf501b02fd5d1",
+   "item",
+   "8950",
+   "name 'Tarte aux cerises maison', the database says 'Homemade Cherry Pie'"
+  ],
+  [
+   "held",
+   "uf501b02fd5d1",
+   "item",
+   "9658",
+   "name 'Bottes des Maharishi', the database says 'Boots of the Maharishi'"
+  ],
+  [
+   "held",
+   "uf501b02fd5d1",
+   "item",
+   "9660",
+   "name \"Cape d'astronome\", the database says 'Stargazer Cloak'"
+  ],
+  [
+   "held",
+   "uf501b02fd5d1",
    "npc",
    "267525",
    "name 'Sifflote Pulv\u00e9riz', the database says 'Wizzik Dustfizz'"
+  ],
+  [
+   "held",
+   "uf501b02fd5d1",
+   "npc",
+   "273256",
+   "name 'Arrgrah Lamuraille', the database says 'Arrgrah Stonewall'"
+  ],
+  [
+   "held",
+   "uf501b02fd5d1",
+   "npc",
+   "3084",
+   "name 'Gardienne des Hauts', the database says 'Bluffwatcher'"
+  ],
+  [
+   "held",
+   "uf501b02fd5d1",
+   "npc",
+   "3238",
+   "name 'Orageux', the database says 'Stormhide'"
+  ],
+  [
+   "held",
+   "uf501b02fd5d1",
+   "npc",
+   "3239",
+   "name 'T\u00eate-tonnerre', the database says 'Thunderhead'"
+  ],
+  [
+   "held",
+   "uf501b02fd5d1",
+   "npc",
+   "3466",
+   "name 'Coursier zh\u00e9vra', the database says 'Zhevra Courser'"
+  ],
+  [
+   "held",
+   "uf501b02fd5d1",
+   "npc",
+   "4124",
+   "name 'Puma des pointes', the database says 'Needles Cougar'"
+  ],
+  [
+   "held",
+   "uf501b02fd5d1",
+   "npc",
+   "5251",
+   "name 'Trappeur Griffebois', the database says 'Woodpaw Trapper'"
+  ],
+  [
+   "held",
+   "uf501b02fd5d1",
+   "npc",
+   "5253",
+   "name 'Brute Griffebois', the database says 'Woodpaw Brute'"
+  ],
+  [
+   "held",
+   "uf501b02fd5d1",
+   "npc",
+   "5268",
+   "name 'Ours Ferpoil', the database says 'Ironfur Bear'"
   ],
   [
    "held",
@@ -95795,8 +96859,1625 @@
    "held",
    "uf501b02fd5d1",
    "npc",
+   "7386",
+   "name 'Chaton blanc', the database says 'White Kitten'"
+  ],
+  [
+   "held",
+   "uf501b02fd5d1",
+   "npc",
+   "7737",
+   "name 'Aubergiste Greul', the database says 'Innkeeper Greul'"
+  ],
+  [
+   "held",
+   "uf501b02fd5d1",
+   "npc",
+   "8147",
+   "name 'Brave du Camp Mojache', the database says 'Camp Mojache Brave'"
+  ],
+  [
+   "held",
+   "uf501b02fd5d1",
+   "npc",
+   "8722",
+   "name 'Commissaire-priseur Gullem', the database says 'Auctioneer Gullem'"
+  ],
+  [
+   "held",
+   "uf501b02fd5d1",
+   "npc",
    "9460",
    "name 'Cogneur de Gadgetzan', the database says 'Gadgetzan Bruiser'"
+  ],
+  [
+   "held",
+   "uf501b02fd5d1",
+   "obj",
+   "143985",
+   "another name, the database says 'Mailbox'"
+  ],
+  [
+   "held",
+   "uf501b02fd5d1",
+   "obj",
+   "176499",
+   "another name, the database says 'Portal to Orgrimmar'"
+  ],
+  [
+   "held",
+   "uf501b02fd5d1",
+   "obj",
+   "656399",
+   "another name, the database says 'Guild Vault'"
+  ],
+  [
+   "held",
+   "uf501b02fd5d1",
+   "qst",
+   "2987",
+   "title 'Cobalt Gordunni', the database says 'Gordunni Cobalt'"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "1557",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "1907",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "245999",
+   "8 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "246003",
+   "8 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "246008",
+   "10 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "246016",
+   "11 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "246017",
+   "3 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "246020",
+   "14 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "246600",
+   "6 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "246602",
+   "5 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "246664",
+   "6 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "246683",
+   "5 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "246748",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "246888",
+   "3 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "246890",
+   "3 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "246931",
+   "4 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "246990",
+   "3 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "246992",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "246993",
+   "7 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "247001",
+   "8 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "247003",
+   "6 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "247016",
+   "4 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "247032",
+   "7 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "247126",
+   "8 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "250689",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "removed",
+   "ufd99585026ee",
+   "cfact",
+   "250868",
+   "1 impossible facts"
+  ],
+  [
+   "removed",
+   "ufd99585026ee",
+   "cfact",
+   "250873",
+   "1 impossible facts"
+  ],
+  [
+   "removed",
+   "ufd99585026ee",
+   "cfact",
+   "250926",
+   "2 impossible facts"
+  ],
+  [
+   "removed",
+   "ufd99585026ee",
+   "cfact",
+   "250937",
+   "1 impossible facts"
+  ],
+  [
+   "removed",
+   "ufd99585026ee",
+   "cfact",
+   "251115",
+   "1 impossible facts"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "251115",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "removed",
+   "ufd99585026ee",
+   "cfact",
+   "251143",
+   "2 impossible facts"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "251143",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "removed",
+   "ufd99585026ee",
+   "cfact",
+   "251145",
+   "1 impossible facts"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "251145",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "removed",
+   "ufd99585026ee",
+   "cfact",
+   "251160",
+   "2 impossible facts"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "251160",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "removed",
+   "ufd99585026ee",
+   "cfact",
+   "251169",
+   "1 impossible facts"
+  ],
+  [
+   "removed",
+   "ufd99585026ee",
+   "cfact",
+   "251245",
+   "2 impossible facts"
+  ],
+  [
+   "removed",
+   "ufd99585026ee",
+   "cfact",
+   "251374",
+   "1 impossible facts"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "251374",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "removed",
+   "ufd99585026ee",
+   "cfact",
+   "251402",
+   "1 impossible facts"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "251402",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "removed",
+   "ufd99585026ee",
+   "cfact",
+   "251404",
+   "1 impossible facts"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "251404",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "removed",
+   "ufd99585026ee",
+   "cfact",
+   "251448",
+   "1 impossible facts"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "251448",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "removed",
+   "ufd99585026ee",
+   "cfact",
+   "251451",
+   "1 impossible facts"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "251451",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "removed",
+   "ufd99585026ee",
+   "cfact",
+   "251661",
+   "2 impossible facts"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "254856",
+   "5 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "255065",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "255066",
+   "4 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "255068",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "255069",
+   "3 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "255070",
+   "4 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "255071",
+   "3 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "255072",
+   "5 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "removed",
+   "ufd99585026ee",
+   "cfact",
+   "256935",
+   "1 impossible facts"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "256935",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "269134",
+   "4 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "269175",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "269475",
+   "4 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "3098",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "3974",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "3975",
+   "20 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "3976",
+   "20 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "3977",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "3983",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4075",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4283",
+   "3 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4286",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4287",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4288",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4289",
+   "5 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4290",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4291",
+   "5 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4292",
+   "4 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4293",
+   "3 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4294",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4295",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4296",
+   "4 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4297",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4298",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4299",
+   "4 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4300",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4301",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4302",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4303",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4304",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4306",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4308",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4420",
+   "3 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4421",
+   "4 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4422",
+   "3 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4424",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4427",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4428",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4435",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4436",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4437",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4438",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4440",
+   "4 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4442",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4508",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4511",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4512",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4514",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4515",
+   "4 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4516",
+   "3 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4517",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4518",
+   "4 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4519",
+   "3 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4520",
+   "4 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4522",
+   "3 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4523",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4525",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4530",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4531",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4532",
+   "3 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4538",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4539",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4540",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4541",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4542",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4543",
+   "4 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4623",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "4625",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "5888",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "6035",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "6168",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "6426",
+   "4 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "6427",
+   "3 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "6487",
+   "28 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "6493",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "6575",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "cfact",
+   "687",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "1502",
+   "4 places on map 0 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "1512",
+   "6 places on map 0 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "245999",
+   "1 places on map 2959 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "246003",
+   "1 places on map 2959 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "246008",
+   "1 places on map 2959 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "246016",
+   "1 places on map 2959 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "246017",
+   "1 places on map 2959 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "246020",
+   "1 places on map 2959 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "246600",
+   "1 places on map 2959 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "246602",
+   "17 places on map 2959 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "246664",
+   "10 places on map 2959 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "246683",
+   "7 places on map 2959 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "246748",
+   "1 places on map 2959 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "246888",
+   "3 places on map 2959 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "246890",
+   "21 places on map 2959 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "246931",
+   "2 places on map 2959 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "246990",
+   "1 places on map 2959 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "246992",
+   "1 places on map 2959 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "246993",
+   "1 places on map 2959 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "247001",
+   "6 places on map 2959 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "247003",
+   "5 places on map 2959 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "247016",
+   "12 places on map 2959 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "247032",
+   "1 places on map 2959 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "247126",
+   "2 places on map 2959 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "250484",
+   "2 places on map 2999 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "250618",
+   "8 places on map 2999 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "250622",
+   "2 places on map 2999 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "250624",
+   "10 places on map 2999 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "250626",
+   "4 places on map 2999 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "250627",
+   "7 places on map 2999 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "250629",
+   "1 places on map 2999 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "250630",
+   "3 places on map 2999 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "250631",
+   "1 places on map 2999 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "250657",
+   "1 places on map 2999 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "250689",
+   "1 places on map 2999 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "removed",
+   "ufd99585026ee",
+   "clog",
+   "250868",
+   "1 impossible places"
+  ],
+  [
+   "removed",
+   "ufd99585026ee",
+   "clog",
+   "250873",
+   "1 impossible places"
+  ],
+  [
+   "removed",
+   "ufd99585026ee",
+   "clog",
+   "250926",
+   "1 impossible places"
+  ],
+  [
+   "removed",
+   "ufd99585026ee",
+   "clog",
+   "250937",
+   "1 impossible places"
+  ],
+  [
+   "removed",
+   "ufd99585026ee",
+   "clog",
+   "251115",
+   "1 impossible places"
+  ],
+  [
+   "removed",
+   "ufd99585026ee",
+   "clog",
+   "251143",
+   "1 impossible places"
+  ],
+  [
+   "removed",
+   "ufd99585026ee",
+   "clog",
+   "251145",
+   "1 impossible places"
+  ],
+  [
+   "removed",
+   "ufd99585026ee",
+   "clog",
+   "251160",
+   "1 impossible places"
+  ],
+  [
+   "removed",
+   "ufd99585026ee",
+   "clog",
+   "251169",
+   "1 impossible places"
+  ],
+  [
+   "removed",
+   "ufd99585026ee",
+   "clog",
+   "251245",
+   "1 impossible places"
+  ],
+  [
+   "removed",
+   "ufd99585026ee",
+   "clog",
+   "251374",
+   "1 impossible places"
+  ],
+  [
+   "removed",
+   "ufd99585026ee",
+   "clog",
+   "251402",
+   "1 impossible places"
+  ],
+  [
+   "removed",
+   "ufd99585026ee",
+   "clog",
+   "251404",
+   "1 impossible places"
+  ],
+  [
+   "removed",
+   "ufd99585026ee",
+   "clog",
+   "251448",
+   "1 impossible places"
+  ],
+  [
+   "removed",
+   "ufd99585026ee",
+   "clog",
+   "251451",
+   "1 impossible places"
+  ],
+  [
+   "removed",
+   "ufd99585026ee",
+   "clog",
+   "251661",
+   "1 impossible places"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "254856",
+   "12 places on map 2959 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "255065",
+   "3 places on map 2959 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "255066",
+   "22 places on map 2959 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "255068",
+   "3 places on map 2959 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "255069",
+   "7 places on map 2959 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "255070",
+   "2 places on map 2959 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "255071",
+   "3 places on map 2959 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "255072",
+   "4 places on map 2959 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "256097",
+   "1 places on map 2999 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "removed",
+   "ufd99585026ee",
+   "clog",
+   "256935",
+   "1 impossible places"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "269134",
+   "9 places on map 2959 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "269175",
+   "1 places on map 0 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "269475",
+   "2 places on map 2959 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "2955",
+   "2 places on map 1 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "3098",
+   "1 places on map 1 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "4075",
+   "2 places on map 0 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "4075",
+   "7 places on map 189 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "4297",
+   "1 places on map 189 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "4298",
+   "1 places on map 189 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "4299",
+   "1 places on map 189 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "4308",
+   "39 places on map 189 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "4436",
+   "1 places on map 47 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "4440",
+   "1 places on map 47 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "4442",
+   "2 places on map 47 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "4508",
+   "1 places on map 47 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "4514",
+   "2 places on map 47 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "4516",
+   "1 places on map 47 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "4519",
+   "1 places on map 47 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "4525",
+   "1 places on map 47 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "4531",
+   "2 places on map 47 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "4541",
+   "2 places on map 47 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "6035",
+   "1 places on map 47 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "6168",
+   "1 places on map 47 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "6575",
+   "20 places on map 189 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "ufd99585026ee",
+   "clog",
+   "687",
+   "1 places on map 0 over 60 yd from every known spawn (needs 2 players)"
   ],
   [
    "held",
@@ -96014,12 +98695,12 @@
   },
   "u3f88c0b30b7f": {
    "held": 4,
-   "ok": 262,
+   "ok": 284,
    "removed": 0
   },
   "u4d75d9779c1b": {
-   "held": 109,
-   "ok": 4450,
+   "held": 116,
+   "ok": 4623,
    "removed": 0
   },
   "u4f815cc1a4b6": {
@@ -96029,7 +98710,7 @@
   },
   "u526e7d695fad": {
    "held": 164,
-   "ok": 4651,
+   "ok": 4652,
    "removed": 2
   },
   "u61d6b1f8015a": {
@@ -96038,8 +98719,8 @@
    "removed": 0
   },
   "u673856c8f840": {
-   "held": 154,
-   "ok": 3125,
+   "held": 178,
+   "ok": 3198,
    "removed": 1
   },
   "u6dc422ef42ba": {
@@ -96053,18 +98734,18 @@
    "removed": 1
   },
   "u84d7aaace3be": {
-   "held": 227,
-   "ok": 5798,
+   "held": 228,
+   "ok": 5981,
    "removed": 1
   },
   "u8c967cb1ffe0": {
-   "held": 1768,
-   "ok": 999,
+   "held": 1846,
+   "ok": 1126,
    "removed": 0
   },
   "u93a104862cce": {
    "held": 3,
-   "ok": 3749,
+   "ok": 3797,
    "removed": 3
   },
   "u9d49447a6009": {
@@ -96093,8 +98774,8 @@
    "removed": 0
   },
   "ucf7276ec3c14": {
-   "held": 154,
-   "ok": 7466,
+   "held": 156,
+   "ok": 7492,
    "removed": 0
   },
   "ud6ffba990f0b": {
@@ -96113,19 +98794,19 @@
    "removed": 0
   },
   "uf32e8563464f": {
-   "held": 4110,
-   "ok": 4498,
+   "held": 4132,
+   "ok": 4576,
    "removed": 1
   },
   "uf501b02fd5d1": {
-   "held": 4,
-   "ok": 0,
+   "held": 30,
+   "ok": 8,
    "removed": 0
   },
   "ufd99585026ee": {
-   "held": 2,
-   "ok": 176,
-   "removed": 0
+   "held": 191,
+   "ok": 322,
+   "removed": 34
   }
  }
 }

@@ -1,13 +1,13 @@
 # Checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-27 16:39 UTC against the published database (data c7e861210ffa2bfe). Only what passed goes into the next release; held entries are checked again every 30 minutes, nothing in incoming/ is ever deleted.
+Checked 2026-12-27 21:02 UTC against the published database (data 7eae3aaa8ffe711b). Only what passed goes into the next release; held entries are checked again every 30 minutes, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 61085 |
-| held (unusual ones wait for 2 players; other names and hand-drawn things are only taken from the maintainer) | 13697 |
-| removed (junk / fake) | 9 |
-| recordings checked | 80 |
+| kept | 61970 |
+| held (unusual ones wait for 2 players; other names and hand-drawn things are only taken from the maintainer) | 14046 |
+| removed (junk / fake) | 43 |
+| recordings checked | 81 |
 
 ## Senders
 
@@ -26,31 +26,31 @@ Checked 2026-12-27 16:39 UTC against the published database (data c7e861210ffa2b
 | relay-z7lstn | 5 | 2 | 0 |  |
 | u13260d0f8fca | 39 | 0 | 0 |  |
 | u291dfdc68f12 | 998 | 34 | 0 |  |
-| u3f88c0b30b7f | 262 | 4 | 0 |  |
-| u4d75d9779c1b | 4450 | 109 | 0 |  |
+| u3f88c0b30b7f | 284 | 4 | 0 |  |
+| u4d75d9779c1b | 4623 | 116 | 0 |  |
 | u4f815cc1a4b6 | 2401 | 82 | 0 |  |
-| u526e7d695fad | 4651 | 164 | 2 |  |
+| u526e7d695fad | 4652 | 164 | 2 |  |
 | u61d6b1f8015a | 1133 | 24 | 0 |  |
-| u673856c8f840 | 3125 | 154 | 1 |  |
+| u673856c8f840 | 3198 | 178 | 1 |  |
 | u6dc422ef42ba | 873 | 22 | 0 |  |
 | u6f984c61879d | 1643 | 66 | 1 |  |
-| u84d7aaace3be | 5798 | 227 | 1 |  |
-| u8c967cb1ffe0 | 999 | 1768 | 0 |  |
-| u93a104862cce | 3749 | 3 | 3 |  |
+| u84d7aaace3be | 5981 | 228 | 1 |  |
+| u8c967cb1ffe0 | 1126 | 1846 | 0 |  |
+| u93a104862cce | 3797 | 3 | 3 |  |
 | u9d49447a6009 | 5039 | 2965 | 0 |  |
 | ua33bbe570418 | 2534 | 57 | 0 |  |
 | uaa16cc386245 | 257 | 20 | 0 |  |
 | uae51eaa1f37e | 582 | 841 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
-| ucf7276ec3c14 | 7466 | 154 | 0 |  |
+| ucf7276ec3c14 | 7492 | 156 | 0 |  |
 | ud6ffba990f0b | 2856 | 1877 | 0 |  |
 | udee98454002d | 1276 | 32 | 0 |  |
 | ue5e94c147cc3 | 1610 | 78 | 0 |  |
-| uf32e8563464f | 4498 | 4110 | 1 |  |
-| uf501b02fd5d1 | 0 | 4 | 0 |  |
-| ufd99585026ee | 176 | 2 | 0 |  |
+| uf32e8563464f | 4576 | 4132 | 1 |  |
+| uf501b02fd5d1 | 8 | 30 | 0 |  |
+| ufd99585026ee | 322 | 191 | 34 |  |
 
-## Removed (9)
+## Removed (43)
 
 - `u526e7d695fad` dg 90 - 4 entries that aren't room names / landmarks / counts
 - `u526e7d695fad` drun 1798312699-90 - impossible run: qc
@@ -61,8 +61,42 @@ Checked 2026-12-27 16:39 UTC against the published database (data c7e861210ffa2b
 - `u93a104862cce` dg 2999 - 1 entries that aren't room names / landmarks / counts
 - `u93a104862cce` drun 1798091225-389 - impossible run: time inside
 - `uf32e8563464f` drun 1797963441-90 - impossible run: qc
+- `ufd99585026ee` cfact 250868 - 1 impossible facts
+- `ufd99585026ee` cfact 250873 - 1 impossible facts
+- `ufd99585026ee` cfact 250926 - 2 impossible facts
+- `ufd99585026ee` cfact 250937 - 1 impossible facts
+- `ufd99585026ee` cfact 251115 - 1 impossible facts
+- `ufd99585026ee` cfact 251143 - 2 impossible facts
+- `ufd99585026ee` cfact 251145 - 1 impossible facts
+- `ufd99585026ee` cfact 251160 - 2 impossible facts
+- `ufd99585026ee` cfact 251169 - 1 impossible facts
+- `ufd99585026ee` cfact 251245 - 2 impossible facts
+- `ufd99585026ee` cfact 251374 - 1 impossible facts
+- `ufd99585026ee` cfact 251402 - 1 impossible facts
+- `ufd99585026ee` cfact 251404 - 1 impossible facts
+- `ufd99585026ee` cfact 251448 - 1 impossible facts
+- `ufd99585026ee` cfact 251451 - 1 impossible facts
+- `ufd99585026ee` cfact 251661 - 2 impossible facts
+- `ufd99585026ee` cfact 256935 - 1 impossible facts
+- `ufd99585026ee` clog 250868 - 1 impossible places
+- `ufd99585026ee` clog 250873 - 1 impossible places
+- `ufd99585026ee` clog 250926 - 1 impossible places
+- `ufd99585026ee` clog 250937 - 1 impossible places
+- `ufd99585026ee` clog 251115 - 1 impossible places
+- `ufd99585026ee` clog 251143 - 1 impossible places
+- `ufd99585026ee` clog 251145 - 1 impossible places
+- `ufd99585026ee` clog 251160 - 1 impossible places
+- `ufd99585026ee` clog 251169 - 1 impossible places
+- `ufd99585026ee` clog 251245 - 1 impossible places
+- `ufd99585026ee` clog 251374 - 1 impossible places
+- `ufd99585026ee` clog 251402 - 1 impossible places
+- `ufd99585026ee` clog 251404 - 1 impossible places
+- `ufd99585026ee` clog 251448 - 1 impossible places
+- `ufd99585026ee` clog 251451 - 1 impossible places
+- `ufd99585026ee` clog 251661 - 1 impossible places
+- `ufd99585026ee` clog 256935 - 1 impossible places
 
-## Held (13697)
+## Held (14046)
 
 - `relay-5dmfb49rvidg` item 17404 - name 'Bière mélangée', the database says 'Blended Bean Brew'
 - `relay-5dmfb49rvidg` item 17407 - name 'Tourte à la viande maison de Graccu', the database says "Graccu's Homemade Meat Pie"
@@ -364,4 +398,4 @@ Checked 2026-12-27 16:39 UTC against the published database (data c7e861210ffa2b
 - `relay-fmh2tcimhii3` item 5137 - name 'Heller Augapfel', the database says 'Bright Eyeball'
 - `relay-fmh2tcimhii3` item 5206 - name 'Boglingwurzel', the database says 'Bogling Root'
 - `relay-fmh2tcimhii3` item 5220 - name 'Knarzklauenfangzahn', the database says 'Gnarlpine Fang'
-- ... and 13397 more (comb.json has them all)
+- ... and 13746 more (comb.json has them all)
