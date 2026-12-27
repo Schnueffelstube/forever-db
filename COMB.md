@@ -1,13 +1,13 @@
 # Checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-27 09:28 UTC against the published database (data c431326c6f5a9b7f). Only what passed goes into the next release; held entries are checked again every 30 minutes, nothing in incoming/ is ever deleted.
+Checked 2026-12-27 16:39 UTC against the published database (data c7e861210ffa2bfe). Only what passed goes into the next release; held entries are checked again every 30 minutes, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 59561 |
-| held (unusual ones wait for 2 players; other names and hand-drawn things are only taken from the maintainer) | 13526 |
+| kept | 61085 |
+| held (unusual ones wait for 2 players; other names and hand-drawn things are only taken from the maintainer) | 13697 |
 | removed (junk / fake) | 9 |
-| recordings checked | 78 |
+| recordings checked | 80 |
 
 ## Senders
 
@@ -27,26 +27,26 @@ Checked 2026-12-27 09:28 UTC against the published database (data c431326c6f5a9b
 | u13260d0f8fca | 39 | 0 | 0 |  |
 | u291dfdc68f12 | 998 | 34 | 0 |  |
 | u3f88c0b30b7f | 262 | 4 | 0 |  |
-| u4d75d9779c1b | 4378 | 108 | 0 |  |
-| u4f815cc1a4b6 | 2351 | 79 | 0 |  |
+| u4d75d9779c1b | 4450 | 109 | 0 |  |
+| u4f815cc1a4b6 | 2401 | 82 | 0 |  |
 | u526e7d695fad | 4651 | 164 | 2 |  |
 | u61d6b1f8015a | 1133 | 24 | 0 |  |
-| u673856c8f840 | 3080 | 155 | 1 |  |
+| u673856c8f840 | 3125 | 154 | 1 |  |
 | u6dc422ef42ba | 873 | 22 | 0 |  |
 | u6f984c61879d | 1643 | 66 | 1 |  |
-| u84d7aaace3be | 5448 | 214 | 1 |  |
+| u84d7aaace3be | 5798 | 227 | 1 |  |
 | u8c967cb1ffe0 | 999 | 1768 | 0 |  |
-| u93a104862cce | 3185 | 3 | 3 |  |
-| u9d49447a6009 | 4750 | 2898 | 0 |  |
+| u93a104862cce | 3749 | 3 | 3 |  |
+| u9d49447a6009 | 5039 | 2965 | 0 |  |
 | ua33bbe570418 | 2534 | 57 | 0 |  |
-| uaa16cc386245 | 190 | 14 | 0 |  |
+| uaa16cc386245 | 257 | 20 | 0 |  |
 | uae51eaa1f37e | 582 | 841 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
 | ucf7276ec3c14 | 7466 | 154 | 0 |  |
-| ud6ffba990f0b | 2846 | 1856 | 0 |  |
+| ud6ffba990f0b | 2856 | 1877 | 0 |  |
 | udee98454002d | 1276 | 32 | 0 |  |
 | ue5e94c147cc3 | 1610 | 78 | 0 |  |
-| uf32e8563464f | 4421 | 4049 | 1 |  |
+| uf32e8563464f | 4498 | 4110 | 1 |  |
 | uf501b02fd5d1 | 0 | 4 | 0 |  |
 | ufd99585026ee | 176 | 2 | 0 |  |
 
@@ -62,7 +62,7 @@ Checked 2026-12-27 09:28 UTC against the published database (data c431326c6f5a9b
 - `u93a104862cce` drun 1798091225-389 - impossible run: time inside
 - `uf32e8563464f` drun 1797963441-90 - impossible run: qc
 
-## Held (13526)
+## Held (13697)
 
 - `relay-5dmfb49rvidg` item 17404 - name 'Bière mélangée', the database says 'Blended Bean Brew'
 - `relay-5dmfb49rvidg` item 17407 - name 'Tourte à la viande maison de Graccu', the database says "Graccu's Homemade Meat Pie"
@@ -111,8 +111,8 @@ Checked 2026-12-27 09:28 UTC against the published database (data c431326c6f5a9b
 - `relay-5dmfb49rvidg` obj 3694 - another name, the database says 'Food Crate'
 - `relay-5dmfb49rvidg` obj 696681 - another name, the database says 'Wooden Chair'
 - `relay-5dmfb49rvidg` obj 696682 - another name, the database says 'Wooden Chair'
-- `relay-7diiwlb7g17l` item 11968 - name 'Amber Hoop of the Champion', the database says 'Amber Hoop of the Monkey'
-- `relay-7diiwlb7g17l` item 12007 - name 'Prairie Ring of Regeneration', the database says 'Prairie Ring of Intellect'
+- `relay-7diiwlb7g17l` item 11968 - name 'Amber Hoop of the Champion', the database says 'Amber Hoop of Concentration'
+- `relay-7diiwlb7g17l` item 12007 - name 'Prairie Ring of Regeneration', the database says 'Prairie Ring of the Eagle'
 - `relay-7diiwlb7g17l` item 14179 - name "Watcher's Cape of the Bear", the database says "Watcher's Cape"
 - `relay-7diiwlb7g17l` item 14185 - name "Watcher's Cinch of Spirit", the database says "Watcher's Cinch"
 - `relay-7diiwlb7g17l` item 14195 - name 'Raincaller Boots of Stamina', the database says 'Raincaller Boots'
@@ -140,7 +140,7 @@ Checked 2026-12-27 09:28 UTC against the published database (data c431326c6f5a9b
 - `relay-7diiwlb7g17l` item 7367 - name "Elder's Mantle of the Whale", the database says "Elder's Mantle"
 - `relay-7diiwlb7g17l` item 7413 - name 'Infiltrator Cap of the Bandit', the database says 'Infiltrator Cap'
 - `relay-7diiwlb7g17l` item 7517 - name 'Gossamer Tunic of the Whale', the database says 'Gossamer Tunic'
-- `relay-7diiwlb7g17l` item 9461 - name 'Charged Gear of the Boar', the database says 'Charged Gear of the Elder'
+- `relay-7diiwlb7g17l` item 9461 - name 'Charged Gear of the Boar', the database says 'Charged Gear of Intellect'
 - `relay-7diiwlb7g17l` item 9773 - name 'Greenweave Robe of the Elder', the database says 'Greenweave Robe'
 - `relay-7diiwlb7g17l` item 9782 - name 'Bandit Jerkin of Healing', the database says 'Bandit Jerkin'
 - `relay-7diiwlb7g17l` item 9803 - name 'Superior Bracers of the Bandit', the database says 'Superior Bracers'
@@ -154,7 +154,7 @@ Checked 2026-12-27 09:28 UTC against the published database (data c431326c6f5a9b
 - `relay-7diiwlb7g17l` obj 2849 - another name, the database says 'Battered Chest'
 - `relay-7diiwlb7g17l` obj 696357 - another name, the database says 'Banc en pierre'
 - `relay-e99rmfaltjmr` item 10088 - name 'Gothic Plate Girdle of Spirit', the database says 'Gothic Plate Girdle'
-- `relay-e99rmfaltjmr` item 11118 - name 'Archaedic Stone of the Boar', the database says 'Archaedic Stone of the Wolf'
+- `relay-e99rmfaltjmr` item 11118 - name 'Archaedic Stone of the Boar', the database says 'Archaedic Stone of the Defender'
 - `relay-e99rmfaltjmr` item 14258 - name 'Bloodwoven Cord of Stamina', the database says 'Bloodwoven Cord'
 - `relay-e99rmfaltjmr` item 14269 - name "Gaea's Slippers of Healing", the database says "Gaea's Slippers"
 - `relay-e99rmfaltjmr` item 15168 - name 'Imposing Pants of the Beast', the database says 'Imposing Pants'
@@ -208,7 +208,7 @@ Checked 2026-12-27 09:28 UTC against the published database (data c431326c6f5a9b
 - `relay-fmh2tcimhii3` item 1155 - name 'Rute des Schlafwandlers', the database says 'Rod of the Sleepwalker'
 - `relay-fmh2tcimhii3` item 117 - name 'Zähes Stockfleisch', the database says 'Tough Jerky'
 - `relay-fmh2tcimhii3` item 1179 - name 'Eiskalte Milch', the database says 'Ice Cold Milk'
-- `relay-fmh2tcimhii3` item 11993 - name 'Tonring des Feuerschutzes', the database says 'Clay Ring of Shadow Protection'
+- `relay-fmh2tcimhii3` item 11993 - name 'Tonring des Feuerschutzes', the database says 'Clay Ring of the Eagle'
 - `relay-fmh2tcimhii3` item 1364 - name 'Struppige Lederweste', the database says 'Ragged Leather Vest'
 - `relay-fmh2tcimhii3` item 1370 - name 'Struppige Lederarmschienen', the database says 'Ragged Leather Bracers'
 - `relay-fmh2tcimhii3` item 1372 - name 'Struppiger Umhang', the database says 'Ragged Cloak'
@@ -364,4 +364,4 @@ Checked 2026-12-27 09:28 UTC against the published database (data c431326c6f5a9b
 - `relay-fmh2tcimhii3` item 5137 - name 'Heller Augapfel', the database says 'Bright Eyeball'
 - `relay-fmh2tcimhii3` item 5206 - name 'Boglingwurzel', the database says 'Bogling Root'
 - `relay-fmh2tcimhii3` item 5220 - name 'Knarzklauenfangzahn', the database says 'Gnarlpine Fang'
-- ... and 13226 more (comb.json has them all)
+- ... and 13397 more (comb.json has them all)

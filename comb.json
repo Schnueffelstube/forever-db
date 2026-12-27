@@ -1,7 +1,7 @@
 {
  "blocked": [],
- "checked": 78,
- "combed": 68,
+ "checked": 80,
+ "combed": 69,
  "log": [
   [
    "held",
@@ -337,14 +337,14 @@
    "relay-7diiwlb7g17l",
    "item",
    "11968",
-   "name 'Amber Hoop of the Champion', the database says 'Amber Hoop of the Monkey'"
+   "name 'Amber Hoop of the Champion', the database says 'Amber Hoop of Concentration'"
   ],
   [
    "held",
    "relay-7diiwlb7g17l",
    "item",
    "12007",
-   "name 'Prairie Ring of Regeneration', the database says 'Prairie Ring of Intellect'"
+   "name 'Prairie Ring of Regeneration', the database says 'Prairie Ring of the Eagle'"
   ],
   [
    "held",
@@ -540,7 +540,7 @@
    "relay-7diiwlb7g17l",
    "item",
    "9461",
-   "name 'Charged Gear of the Boar', the database says 'Charged Gear of the Elder'"
+   "name 'Charged Gear of the Boar', the database says 'Charged Gear of Intellect'"
   ],
   [
    "held",
@@ -638,7 +638,7 @@
    "relay-e99rmfaltjmr",
    "item",
    "11118",
-   "name 'Archaedic Stone of the Boar', the database says 'Archaedic Stone of the Wolf'"
+   "name 'Archaedic Stone of the Boar', the database says 'Archaedic Stone of the Defender'"
   ],
   [
    "held",
@@ -1016,7 +1016,7 @@
    "relay-fmh2tcimhii3",
    "item",
    "11993",
-   "name 'Tonring des Feuerschutzes', the database says 'Clay Ring of Shadow Protection'"
+   "name 'Tonring des Feuerschutzes', the database says 'Clay Ring of the Eagle'"
   ],
   [
    "held",
@@ -3942,7 +3942,7 @@
    "relay-omfe48s82oc9",
    "item",
    "11986",
-   "name 'Thallium Hoop of Shadow Protection', the database says 'Thallium Hoop of the Hierophant'"
+   "name 'Thallium Hoop of Shadow Protection', the database says 'Thallium Hoop of the Elder'"
   ],
   [
    "held",
@@ -6301,28 +6301,28 @@
    "u291dfdc68f12",
    "item",
    "12026",
-   "name 'Quicksilver Pendant of the Boar', the database says 'Quicksilver Pendant of the Channeler'"
+   "name 'Quicksilver Pendant of the Boar', the database says 'Quicksilver Pendant of the Defender'"
   ],
   [
    "held",
    "u291dfdc68f12",
    "item",
    "12034",
-   "name 'Marble Necklace of Concentration', the database says 'Marble Necklace of the Bandit'"
+   "name 'Marble Necklace of Concentration', the database says 'Marble Necklace of Frost Protection'"
   ],
   [
    "held",
    "u291dfdc68f12",
    "item",
    "12035",
-   "name 'Obsidian Pendant of the Knight', the database says 'Obsidian Pendant of the Bandit'"
+   "name 'Obsidian Pendant of the Knight', the database says 'Obsidian Pendant of the Prophet'"
   ],
   [
    "held",
    "u291dfdc68f12",
    "item",
    "12926",
-   "name 'Flaming Band of the Owl', the database says 'Flaming Band of the Eagle'"
+   "name 'Flaming Band of the Owl', the database says 'Flaming Band of Spirit'"
   ],
   [
    "held",
@@ -6518,7 +6518,7 @@
    "u4d75d9779c1b",
    "item",
    "10795",
-   "name 'Drakeclaw Band of the Eagle', the database says 'Drakeclaw Band of the Bandit'"
+   "name 'Drakeclaw Band of the Eagle', the database says 'Drakeclaw Band of the Champion'"
   ],
   [
    "held",
@@ -6532,14 +6532,14 @@
    "u4d75d9779c1b",
    "item",
    "11118",
-   "name 'Archaedic Stone of the Boar', the database says 'Archaedic Stone of the Wolf'"
+   "name 'Archaedic Stone of the Boar', the database says 'Archaedic Stone of the Defender'"
   ],
   [
    "held",
    "u4d75d9779c1b",
    "item",
    "12011",
-   "name 'Forest Hoop of the Eagle', the database says 'Forest Hoop of the Owl'"
+   "name 'Forest Hoop of the Eagle', the database says 'Forest Hoop of Arcane Protection'"
   ],
   [
    "held",
@@ -6673,6 +6673,13 @@
    "item",
    "15274",
    "name 'Diviner Long Staff of the Sorcerer', the database says 'Diviner Long Staff'"
+  ],
+  [
+   "held",
+   "u4d75d9779c1b",
+   "item",
+   "15279",
+   "name 'Ivory Wand of Fire Protection', the database says 'Ivory Wand'"
   ],
   [
    "held",
@@ -7266,6 +7273,13 @@
    "held",
    "u4f815cc1a4b6",
    "item",
+   "10145",
+   "name 'Mighty Girdle of the Beast', the database says 'Mighty Girdle'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6",
+   "item",
    "10147",
    "name 'Mighty Armsplints of Spirit', the database says 'Mighty Armsplints'"
   ],
@@ -7399,6 +7413,13 @@
    "held",
    "u4f815cc1a4b6",
    "item",
+   "10273",
+   "name 'Masterwork Legplates of Spirit', the database says 'Masterwork Legplates'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6",
+   "item",
    "10274",
    "name 'Masterwork Pauldrons of Spirit', the database says 'Masterwork Pauldrons'"
   ],
@@ -7470,7 +7491,7 @@
    "u4f815cc1a4b6",
    "item",
    "11978",
-   "name 'Jasper Link of the Bear', the database says 'Jasper Link of the Boar'"
+   "name 'Jasper Link of the Bear', the database says 'Jasper Link of Intellect'"
   ],
   [
    "held",
@@ -7491,7 +7512,14 @@
    "u4f815cc1a4b6",
    "item",
    "12045",
-   "name 'Swamp Pendant of the Channeler', the database says 'Swamp Pendant of Stamina'"
+   "name 'Swamp Pendant of the Channeler', the database says 'Swamp Pendant of Spirit'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6",
+   "item",
+   "12926",
+   "name 'Flaming Band of the Whale', the database says 'Flaming Band of Spirit'"
   ],
   [
    "held",
@@ -7834,21 +7862,21 @@
    "u526e7d695fad",
    "item",
    "11968",
-   "name 'Amber Hoop of the Champion', the database says 'Amber Hoop of the Monkey'"
+   "name 'Amber Hoop of the Champion', the database says 'Amber Hoop of Concentration'"
   ],
   [
    "held",
    "u526e7d695fad",
    "item",
    "12007",
-   "name 'Prairie Ring of Regeneration', the database says 'Prairie Ring of Intellect'"
+   "name 'Prairie Ring of Regeneration', the database says 'Prairie Ring of the Eagle'"
   ],
   [
    "held",
    "u526e7d695fad",
    "item",
    "12028",
-   "name 'Basalt Necklace of the Defender', the database says 'Basalt Necklace of the Owl'"
+   "name 'Basalt Necklace of the Defender', the database says 'Basalt Necklace of the Champion'"
   ],
   [
    "held",
@@ -8387,7 +8415,7 @@
    "u526e7d695fad",
    "item",
    "9461",
-   "name 'Charged Gear of the Boar', the database says 'Charged Gear of the Elder'"
+   "name 'Charged Gear of the Boar', the database says 'Charged Gear of Intellect'"
   ],
   [
    "held",
@@ -9076,6 +9104,20 @@
    "object named like a creature"
   ],
   [
+   "held",
+   "u673856c8f840",
+   "cfact",
+   "2955",
+   "2 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "clog",
+   "2955",
+   "4 places on map 1 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
    "removed",
    "u673856c8f840",
    "dg",
@@ -9297,14 +9339,14 @@
    "u673856c8f840",
    "item",
    "12002",
-   "name 'Marble Circle of Stamina', the database says 'Marble Circle of Eluding'"
+   "name 'Marble Circle of Stamina', the database says 'Marble Circle of the Sorcerer'"
   ],
   [
    "held",
    "u673856c8f840",
    "item",
    "12020",
-   "name 'Thallium Choker of Strength', the database says 'Thallium Choker of the Bandit'"
+   "name 'Thallium Choker of Strength', the database says 'Thallium Choker of the Wolf'"
   ],
   [
    "held",
@@ -9318,7 +9360,7 @@
    "u673856c8f840",
    "item",
    "12926",
-   "name 'Flaming Band of the Whale', the database says 'Flaming Band of the Eagle'"
+   "name 'Flaming Band of the Whale', the database says 'Flaming Band of Spirit'"
   ],
   [
    "held",
@@ -9877,22 +9919,8 @@
    "held",
    "u673856c8f840",
    "resp",
-   "c4147",
-   "only seen gone / back, not timed (needs 2 players)"
-  ],
-  [
-   "held",
-   "u673856c8f840",
-   "resp",
    "c4150",
    "55 s from 1 timing(s) (needs 3, or 2 players)"
-  ],
-  [
-   "held",
-   "u673856c8f840",
-   "resp",
-   "c4151",
-   "only seen gone / back, not timed (needs 2 players)"
   ],
   [
    "held",
@@ -10115,13 +10143,6 @@
    "held",
    "u673856c8f840",
    "resp",
-   "o19868",
-   "only seen gone / back, not timed (needs 2 players)"
-  ],
-  [
-   "held",
-   "u673856c8f840",
-   "resp",
    "o19871",
    "only seen gone / back, not timed (needs 2 players)"
   ],
@@ -10242,21 +10263,21 @@
    "u6dc422ef42ba",
    "item",
    "12016",
-   "name 'Jungle Ring of the Champion', the database says 'Jungle Ring of the Tiger'"
+   "name 'Jungle Ring of the Champion', the database says 'Jungle Ring of the Monkey'"
   ],
   [
    "held",
    "u6dc422ef42ba",
    "item",
    "12026",
-   "name 'Quicksilver Pendant of Agility', the database says 'Quicksilver Pendant of the Channeler'"
+   "name 'Quicksilver Pendant of Agility', the database says 'Quicksilver Pendant of the Defender'"
   ],
   [
    "held",
    "u6dc422ef42ba",
    "item",
    "12926",
-   "name 'Flaming Band of the Owl', the database says 'Flaming Band of the Eagle'"
+   "name 'Flaming Band of the Owl', the database says 'Flaming Band of Spirit'"
   ],
   [
    "held",
@@ -10438,14 +10459,14 @@
    "u6f984c61879d",
    "item",
    "11934",
-   "name \"Emperor's Seal of Fire Resistance\", the database says \"Emperor's Seal of Intellect\""
+   "name \"Emperor's Seal of Fire Resistance\", the database says \"Emperor's Seal of the Whale\""
   ],
   [
    "held",
    "u6f984c61879d",
    "item",
    "12013",
-   "name 'Desert Ring of Frost Protection', the database says 'Desert Ring of the Gorilla'"
+   "name 'Desert Ring of Frost Protection', the database says 'Desert Ring of the Bandit'"
   ],
   [
    "held",
@@ -10941,6 +10962,13 @@
    "held",
    "u84d7aaace3be",
    "item",
+   "10287",
+   "name 'Greenweave Mantle of the Hierophant', the database says 'Greenweave Mantle'"
+  ],
+  [
+   "held",
+   "u84d7aaace3be",
+   "item",
    "10289",
    "name 'Durable Hat of Intellect', the database says 'Durable Hat of Spirit'"
   ],
@@ -10963,21 +10991,21 @@
    "u84d7aaace3be",
    "item",
    "11965",
-   "name 'Quartz Ring of Regeneration', the database says 'Quartz Ring of Fire Protection'"
+   "name 'Quartz Ring of Regeneration', the database says 'Quartz Ring of Strength'"
   ],
   [
    "held",
    "u84d7aaace3be",
    "item",
    "11990",
-   "name 'Selenium Loop of the Knight', the database says 'Selenium Loop of the Owl'"
+   "name 'Selenium Loop of the Knight', the database says 'Selenium Loop of Concentration'"
   ],
   [
    "held",
    "u84d7aaace3be",
    "item",
    "12006",
-   "name 'Meadow Ring of Spirit', the database says 'Meadow Ring of Frost Protection'"
+   "name 'Meadow Ring of Spirit', the database says 'Meadow Ring of the Eagle'"
   ],
   [
    "held",
@@ -10992,6 +11020,13 @@
    "item",
    "14179",
    "name \"Watcher's Cape of Strength\", the database says \"Watcher's Cape\""
+  ],
+  [
+   "held",
+   "u84d7aaace3be",
+   "item",
+   "14193",
+   "name 'Raincaller Pants of the Elder', the database says 'Raincaller Pants'"
   ],
   [
    "held",
@@ -11025,8 +11060,29 @@
    "held",
    "u84d7aaace3be",
    "item",
+   "15231",
+   "name 'Splitting Hatchet of the Monkey', the database says 'Splitting Hatchet'"
+  ],
+  [
+   "held",
+   "u84d7aaace3be",
+   "item",
+   "15242",
+   "name 'Honed Stiletto of Spirit', the database says 'Honed Stiletto'"
+  ],
+  [
+   "held",
+   "u84d7aaace3be",
+   "item",
    "15249",
    "name 'Polished Zweihander of the Bandit', the database says 'Polished Zweihander'"
+  ],
+  [
+   "held",
+   "u84d7aaace3be",
+   "item",
+   "15250",
+   "name 'Glimmering Flamberge of Shadow Protection', the database says 'Glimmering Flamberge'"
   ],
   [
    "held",
@@ -11060,6 +11116,13 @@
    "held",
    "u84d7aaace3be",
    "item",
+   "15330",
+   "name \"Wrangler's Boots of Frost Protection\", the database says \"Wrangler's Boots\""
+  ],
+  [
+   "held",
+   "u84d7aaace3be",
+   "item",
    "15331",
    "name \"Wrangler's Wristbands of Arcane Wrath\", the database says \"Wrangler's Wristbands\""
   ],
@@ -11081,8 +11144,22 @@
    "held",
    "u84d7aaace3be",
    "item",
+   "15500",
+   "name \"Outrunner's Chestguard of Fire Protection\", the database says \"Outrunner's Chestguard\""
+  ],
+  [
+   "held",
+   "u84d7aaace3be",
+   "item",
    "15513",
    "name \"Grunt's Pauldrons of Nature Protection\", the database says \"Grunt's Pauldrons\""
+  ],
+  [
+   "held",
+   "u84d7aaace3be",
+   "item",
+   "15532",
+   "name \"Sentry's Armsplints of the Defender\", the database says \"Sentry's Armsplints\""
   ],
   [
    "held",
@@ -11326,6 +11403,13 @@
    "held",
    "u84d7aaace3be",
    "item",
+   "9834",
+   "name 'Scaled Leather Shoulders of the Sorcerer', the database says 'Scaled Leather Shoulders'"
+  ],
+  [
+   "held",
+   "u84d7aaace3be",
+   "item",
    "9858",
    "name \"Archer's Buckler of the Defender\", the database says \"Archer's Buckler\""
   ],
@@ -11384,6 +11468,13 @@
    "npc",
    "4702",
    "name 'Tamed Kodo', the database says 'Ancient Kodo'"
+  ],
+  [
+   "held",
+   "u84d7aaace3be",
+   "npc",
+   "7394",
+   "level far from the database's (needs 2 players)"
   ],
   [
    "held",
@@ -12152,8 +12243,29 @@
    "held",
    "u84d7aaace3be",
    "resp",
+   "c4100",
+   "43 s from 1 timing(s) (needs 3, or 2 players)"
+  ],
+  [
+   "held",
+   "u84d7aaace3be",
+   "resp",
+   "c4104",
+   "only seen gone / back, not timed (needs 2 players)"
+  ],
+  [
+   "held",
+   "u84d7aaace3be",
+   "resp",
    "c4128",
    "29 s from 2 timing(s) (needs 3, or 2 players)"
+  ],
+  [
+   "held",
+   "u84d7aaace3be",
+   "resp",
+   "c4139",
+   "only seen gone / back, not timed (needs 2 players)"
   ],
   [
    "held",
@@ -24773,6 +24885,13 @@
    "held",
    "u9d49447a6009",
    "item",
+   "10153",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
    "10166",
    "a name from a client in another language"
   ],
@@ -24844,6 +24963,27 @@
    "u9d49447a6009",
    "item",
    "10306",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "10307",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "10310",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "10383",
    "a name from a client in another language"
   ],
   [
@@ -26355,6 +26495,13 @@
    "held",
    "u9d49447a6009",
    "item",
+   "12382",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
    "12404",
    "a name from a client in another language"
   ],
@@ -26425,6 +26572,13 @@
    "held",
    "u9d49447a6009",
    "item",
+   "12735",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
    "12771",
    "a name from a client in another language"
   ],
@@ -26446,6 +26600,13 @@
    "held",
    "u9d49447a6009",
    "item",
+   "12811",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
    "12814",
    "a name from a client in another language"
   ],
@@ -26454,6 +26615,13 @@
    "u9d49447a6009",
    "item",
    "12822",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "12843",
    "a name from a client in another language"
   ],
   [
@@ -26502,6 +26670,13 @@
    "held",
    "u9d49447a6009",
    "item",
+   "13180",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
    "13194",
    "a name from a client in another language"
   ],
@@ -26531,6 +26706,34 @@
    "u9d49447a6009",
    "item",
    "13320",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "13361",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "13377",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "13381",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "13400",
    "a name from a client in another language"
   ],
   [
@@ -26572,6 +26775,27 @@
    "held",
    "u9d49447a6009",
    "item",
+   "13514",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "13530",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "13537",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
    "13724",
    "a name from a client in another language"
   ],
@@ -26601,6 +26825,13 @@
    "u9d49447a6009",
    "item",
    "13818",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "13819",
    "a name from a client in another language"
   ],
   [
@@ -26797,6 +27028,13 @@
    "u9d49447a6009",
    "item",
    "14504",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "14508",
    "a name from a client in another language"
   ],
   [
@@ -27251,6 +27489,13 @@
    "held",
    "u9d49447a6009",
    "item",
+   "16217",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
    "1639",
    "a name from a client in another language"
   ],
@@ -27266,6 +27511,41 @@
    "u9d49447a6009",
    "item",
    "16581",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "16668",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "16692",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "16723",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "16725",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "16737",
    "a name from a client in another language"
   ],
   [
@@ -27678,6 +27958,20 @@
    "held",
    "u9d49447a6009",
    "item",
+   "1849",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "1850",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
    "1852",
    "a name from a client in another language"
   ],
@@ -27714,6 +28008,48 @@
    "u9d49447a6009",
    "item",
    "18661",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "18720",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "18722",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "18728",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "18735",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "18738",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "18775",
    "a name from a client in another language"
   ],
   [
@@ -28539,6 +28875,13 @@
    "held",
    "u9d49447a6009",
    "item",
+   "22393",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
    "22395",
    "a name from a client in another language"
   ],
@@ -28547,6 +28890,20 @@
    "u9d49447a6009",
    "item",
    "22397",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "22404",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "22411",
    "a name from a client in another language"
   ],
   [
@@ -28651,6 +29008,13 @@
    "held",
    "u9d49447a6009",
    "item",
+   "236",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
    "2364",
    "a name from a client in another language"
   ],
@@ -28673,6 +29037,13 @@
    "u9d49447a6009",
    "item",
    "2369",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "237",
    "a name from a client in another language"
   ],
   [
@@ -28721,6 +29092,13 @@
    "held",
    "u9d49447a6009",
    "item",
+   "238",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
    "238463",
    "a name from a client in another language"
   ],
@@ -28729,6 +29107,13 @@
    "u9d49447a6009",
    "item",
    "238503",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "239",
    "a name from a client in another language"
   ],
   [
@@ -30331,6 +30716,13 @@
    "held",
    "u9d49447a6009",
    "item",
+   "273131",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
    "273289",
    "a name from a client in another language"
   ],
@@ -30500,6 +30892,27 @@
    "u9d49447a6009",
    "item",
    "275864",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "276399",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "276419",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "276455",
    "a name from a client in another language"
   ],
   [
@@ -31787,6 +32200,13 @@
    "held",
    "u9d49447a6009",
    "item",
+   "3945",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
    "3946",
    "a name from a client in another language"
   ],
@@ -31885,7 +32305,21 @@
    "held",
    "u9d49447a6009",
    "item",
+   "3973",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
    "3974",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "3975",
    "a name from a client in another language"
   ],
   [
@@ -32460,6 +32894,13 @@
    "u9d49447a6009",
    "item",
    "4608",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "4625",
    "a name from a client in another language"
   ],
   [
@@ -33593,6 +34034,20 @@
    "held",
    "u9d49447a6009",
    "item",
+   "8289",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "8301",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
    "8343",
    "a name from a client in another language"
   ],
@@ -34580,6 +35035,13 @@
    "held",
    "u9d49447a6009",
    "npc",
+   "11038",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "npc",
    "11039",
    "a name from a client in another language"
   ],
@@ -34700,6 +35162,20 @@
    "u9d49447a6009",
    "npc",
    "11291",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "npc",
+   "11442",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "npc",
+   "11443",
    "a name from a client in another language"
   ],
   [
@@ -34832,6 +35308,20 @@
    "held",
    "u9d49447a6009",
    "npc",
+   "11885",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "npc",
+   "11896",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "npc",
    "1191",
    "a name from a client in another language"
   ],
@@ -34938,6 +35428,13 @@
    "u9d49447a6009",
    "npc",
    "12337",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "npc",
+   "12418",
    "a name from a client in another language"
   ],
   [
@@ -36982,6 +37479,13 @@
    "u9d49447a6009",
    "npc",
    "266880",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "npc",
+   "267006",
    "a name from a client in another language"
   ],
   [
@@ -40817,6 +41321,13 @@
    "held",
    "u9d49447a6009",
    "npc",
+   "8538",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "npc",
    "8540",
    "a name from a client in another language"
   ],
@@ -40832,6 +41343,13 @@
    "u9d49447a6009",
    "npc",
    "8543",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "npc",
+   "8548",
    "a name from a client in another language"
   ],
   [
@@ -41413,6 +41931,13 @@
    "u9d49447a6009",
    "npc",
    "9856",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "npc",
+   "9857",
    "a name from a client in another language"
   ],
   [
@@ -43533,6 +44058,13 @@
    "held",
    "u9d49447a6009",
    "qst",
+   "6022",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "qst",
    "6023",
    "a title from a client in another language"
   ],
@@ -43561,7 +44093,21 @@
    "held",
    "u9d49447a6009",
    "qst",
+   "6042",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "qst",
    "609",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "qst",
+   "6133",
    "a title from a client in another language"
   ],
   [
@@ -44310,6 +44856,13 @@
    "held",
    "u9d49447a6009",
    "qst",
+   "91902",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "qst",
    "91923",
    "a title from a client in another language"
   ],
@@ -44486,6 +45039,13 @@
    "u9d49447a6009",
    "qst",
    "94322",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "qst",
+   "94340",
    "a title from a client in another language"
   ],
   [
@@ -44829,6 +45389,27 @@
    "u9d49447a6009",
    "qst",
    "97179",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "qst",
+   "97180",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "qst",
+   "97182",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "qst",
+   "97186",
    "a title from a client in another language"
   ],
   [
@@ -45402,8 +45983,50 @@
    "held",
    "uaa16cc386245",
    "item",
+   "10156",
+   "name 'Mercurial Bracers of Intellect', the database says 'Mercurial Bracers'"
+  ],
+  [
+   "held",
+   "uaa16cc386245",
+   "item",
+   "10272",
+   "name 'Masterwork Circlet of the Physician', the database says 'Masterwork Circlet'"
+  ],
+  [
+   "held",
+   "uaa16cc386245",
+   "item",
+   "10364",
+   "name 'Templar Shield of the Defender', the database says 'Templar Shield'"
+  ],
+  [
+   "held",
+   "uaa16cc386245",
+   "item",
+   "10379",
+   "name \"Commander's Helm of the Champion\", the database says \"Commander's Helm\""
+  ],
+  [
+   "held",
+   "uaa16cc386245",
+   "item",
+   "12953",
+   "name 'Dragoneye Coif of Fire Resistance', the database says 'Dragoneye Coif'"
+  ],
+  [
+   "held",
+   "uaa16cc386245",
+   "item",
    "15210",
    "name 'Raider Shortsword of the Wolf', the database says 'Raider Shortsword of the Falcon'"
+  ],
+  [
+   "held",
+   "uaa16cc386245",
+   "item",
+   "15296",
+   "name 'Hawkeye Bow of the Wolf', the database says 'Hawkeye Bow'"
   ],
   [
    "held",
@@ -45578,7 +46201,7 @@
    "uae51eaa1f37e",
    "item",
    "11118",
-   "name 'Pierre archa\u00efque de m\u00e9decine', the database says 'Archaedic Stone of the Wolf'"
+   "name 'Pierre archa\u00efque de m\u00e9decine', the database says 'Archaedic Stone of the Defender'"
   ],
   [
    "held",
@@ -45662,7 +46285,7 @@
    "uae51eaa1f37e",
    "item",
    "12043",
-   "name 'Collier du d\u00e9sert d\u2019agilit\u00e9', the database says 'Desert Choker of Frost Protection'"
+   "name 'Collier du d\u00e9sert d\u2019agilit\u00e9', the database says 'Desert Choker of the Sorcerer'"
   ],
   [
    "held",
@@ -51500,7 +52123,7 @@
    "ucf7276ec3c14",
    "item",
    "11118",
-   "name 'Archaedic Stone of the Whale', the database says 'Archaedic Stone of the Wolf'"
+   "name 'Archaedic Stone of the Whale', the database says 'Archaedic Stone of the Defender'"
   ],
   [
    "held",
@@ -51521,63 +52144,63 @@
    "ucf7276ec3c14",
    "item",
    "11934",
-   "name \"Emperor's Seal of Spirit\", the database says \"Emperor's Seal of Intellect\""
+   "name \"Emperor's Seal of Spirit\", the database says \"Emperor's Seal of the Whale\""
   ],
   [
    "held",
    "ucf7276ec3c14",
    "item",
    "11972",
-   "name 'Carnelian Loop of Strength', the database says 'Carnelian Loop of the Beast'"
+   "name 'Carnelian Loop of Strength', the database says 'Carnelian Loop of the Bandit'"
   ],
   [
    "held",
    "ucf7276ec3c14",
    "item",
    "11990",
-   "name 'Selenium Loop of Shadow Protection', the database says 'Selenium Loop of the Owl'"
+   "name 'Selenium Loop of Shadow Protection', the database says 'Selenium Loop of Concentration'"
   ],
   [
    "held",
    "ucf7276ec3c14",
    "item",
    "12002",
-   "name 'Marble Circle of the Gorilla', the database says 'Marble Circle of Eluding'"
+   "name 'Marble Circle of the Gorilla', the database says 'Marble Circle of the Sorcerer'"
   ],
   [
    "held",
    "ucf7276ec3c14",
    "item",
    "12011",
-   "name 'Forest Hoop of Eluding', the database says 'Forest Hoop of the Owl'"
+   "name 'Forest Hoop of Eluding', the database says 'Forest Hoop of Arcane Protection'"
   ],
   [
    "held",
    "ucf7276ec3c14",
    "item",
    "12020",
-   "name 'Thallium Choker of the Sorcerer', the database says 'Thallium Choker of the Bandit'"
+   "name 'Thallium Choker of the Sorcerer', the database says 'Thallium Choker of the Wolf'"
   ],
   [
    "held",
    "ucf7276ec3c14",
    "item",
    "12031",
-   "name 'Lodestone Necklace of the Channeler', the database says 'Lodestone Necklace of the Owl'"
+   "name 'Lodestone Necklace of the Channeler', the database says 'Lodestone Necklace of the Beast'"
   ],
   [
    "held",
    "ucf7276ec3c14",
    "item",
    "12032",
-   "name 'Onyx Choker of Power', the database says 'Onyx Choker of the Wolf'"
+   "name 'Onyx Choker of Power', the database says 'Onyx Choker of Intellect'"
   ],
   [
    "held",
    "ucf7276ec3c14",
    "item",
    "12044",
-   "name 'Arctic Pendant of the Eagle', the database says 'Arctic Pendant of Eluding'"
+   "name 'Arctic Pendant of the Eagle', the database says 'Arctic Pendant of the Whale'"
   ],
   [
    "held",
@@ -54306,6 +54929,13 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "19979",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "2024",
    "a name from a client in another language"
   ],
@@ -56932,6 +57562,55 @@
    "ud6ffba990f0b",
    "item",
    "275851",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "276272",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "276273",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "276274",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "276275",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "276278",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "276279",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "276280",
    "a name from a client in another language"
   ],
   [
@@ -60319,6 +60998,13 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "9173",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "918",
    "a name from a client in another language"
   ],
@@ -60530,6 +61216,13 @@
    "ud6ffba990f0b",
    "npc",
    "10881",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "10928",
    "a name from a client in another language"
   ],
   [
@@ -60858,6 +61551,27 @@
    "held",
    "ud6ffba990f0b",
    "npc",
+   "15076",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "15079",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "15088",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
    "15105",
    "a name from a client in another language"
   ],
@@ -60957,6 +61671,20 @@
    "ud6ffba990f0b",
    "npc",
    "1555",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "1563",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "1564",
    "a name from a client in another language"
   ],
   [
@@ -61433,6 +62161,13 @@
    "ud6ffba990f0b",
    "npc",
    "254149",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "2544",
    "a name from a client in another language"
   ],
   [
@@ -62965,6 +63700,13 @@
    "held",
    "ud6ffba990f0b",
    "npc",
+   "4624",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
    "4788",
    "a name from a client in another language"
   ],
@@ -63154,6 +63896,13 @@
    "held",
    "ud6ffba990f0b",
    "npc",
+   "6073",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
    "6145",
    "a name from a client in another language"
   ],
@@ -63204,6 +63953,13 @@
    "ud6ffba990f0b",
    "npc",
    "6746",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "6807",
    "a name from a client in another language"
   ],
   [
@@ -63617,6 +64373,13 @@
    "ud6ffba990f0b",
    "obj",
    "2046",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "obj",
+   "2560",
    "a name from a client in another language"
   ],
   [
@@ -64100,6 +64863,13 @@
    "ud6ffba990f0b",
    "qst",
    "2842",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
+   "2843",
    "a title from a client in another language"
   ],
   [
@@ -65577,7 +66347,7 @@
    "udee98454002d",
    "item",
    "12926",
-   "name 'Flaming Band of the Whale', the database says 'Flaming Band of the Eagle'"
+   "name 'Flaming Band of the Whale', the database says 'Flaming Band of Spirit'"
   ],
   [
    "held",
@@ -65843,35 +66613,35 @@
    "ue5e94c147cc3",
    "item",
    "11934",
-   "name \"Emperor's Seal of the Owl\", the database says \"Emperor's Seal of Intellect\""
+   "name \"Emperor's Seal of the Owl\", the database says \"Emperor's Seal of the Whale\""
   ],
   [
    "held",
    "ue5e94c147cc3",
    "item",
    "12004",
-   "name 'Obsidian Band of the Tiger', the database says 'Obsidian Band of the Defender'"
+   "name 'Obsidian Band of the Tiger', the database says 'Obsidian Band of the Beast'"
   ],
   [
    "held",
    "ue5e94c147cc3",
    "item",
    "12026",
-   "name 'Quicksilver Pendant of Spirit', the database says 'Quicksilver Pendant of the Channeler'"
+   "name 'Quicksilver Pendant of Spirit', the database says 'Quicksilver Pendant of the Defender'"
   ],
   [
    "held",
    "ue5e94c147cc3",
    "item",
    "12035",
-   "name 'Obsidian Pendant of the Whale', the database says 'Obsidian Pendant of the Bandit'"
+   "name 'Obsidian Pendant of the Whale', the database says 'Obsidian Pendant of the Prophet'"
   ],
   [
    "held",
    "ue5e94c147cc3",
    "item",
    "12046",
-   "name 'Jungle Necklace of the Falcon', the database says 'Jungle Necklace of Spirit'"
+   "name 'Jungle Necklace of the Falcon', the database says 'Jungle Necklace of Shadow Protection'"
   ],
   [
    "held",
@@ -66123,7 +66893,7 @@
    "ue5e94c147cc3",
    "item",
    "11990",
-   "name 'Selenium Loop of Regeneration', the database says 'Selenium Loop of the Owl'"
+   "name 'Selenium Loop of Regeneration', the database says 'Selenium Loop of Concentration'"
   ],
   [
    "held",
@@ -67655,6 +68425,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "13817",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "13818",
    "a name from a client in another language"
   ],
@@ -68971,6 +69748,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "16707",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "16708",
    "a name from a client in another language"
   ],
@@ -69972,6 +70756,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "18759",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "18781",
    "a name from a client in another language"
   ],
@@ -70714,6 +71505,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "22433",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "2246",
    "a name from a client in another language"
   ],
@@ -70820,6 +71618,13 @@
    "uf32e8563464f",
    "item",
    "2320",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "23200",
    "a name from a client in another language"
   ],
   [
@@ -73241,6 +74046,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "279934",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "279981",
    "a name from a client in another language"
   ],
@@ -74200,7 +75012,21 @@
    "held",
    "uf32e8563464f",
    "item",
+   "3950",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "3951",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "3969",
    "a name from a client in another language"
   ],
   [
@@ -74467,6 +75293,13 @@
    "uf32e8563464f",
    "item",
    "4459",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "4460",
    "a name from a client in another language"
   ],
   [
@@ -75167,6 +76000,20 @@
    "uf32e8563464f",
    "item",
    "5829",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "5840",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "5841",
    "a name from a client in another language"
   ],
   [
@@ -76699,6 +77546,13 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "10053",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "10054",
    "a name from a client in another language"
   ],
@@ -77722,6 +78576,13 @@
    "uf32e8563464f",
    "npc",
    "11755",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "11756",
    "a name from a client in another language"
   ],
   [
@@ -79261,6 +80122,13 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "216474",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "217300",
    "a name from a client in another language"
   ],
@@ -79737,6 +80605,13 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "2392",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "2393",
    "a name from a client in another language"
   ],
@@ -79976,6 +80851,20 @@
    "uf32e8563464f",
    "npc",
    "246848",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "2473",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "2474",
    "a name from a client in another language"
   ],
   [
@@ -81494,6 +82383,13 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "262072",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "2621",
    "a name from a client in another language"
   ],
@@ -82090,6 +82986,27 @@
    "uf32e8563464f",
    "npc",
    "270667",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "270723",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "270727",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "270728",
    "a name from a client in another language"
   ],
   [
@@ -82992,6 +83909,13 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "3125",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "3126",
    "a name from a client in another language"
   ],
@@ -83021,6 +83945,13 @@
    "uf32e8563464f",
    "npc",
    "3189",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "3226",
    "a name from a client in another language"
   ],
   [
@@ -83168,6 +84099,13 @@
    "uf32e8563464f",
    "npc",
    "3258",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "3261",
    "a name from a client in another language"
   ],
   [
@@ -83419,6 +84357,13 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "3384",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "3387",
    "a name from a client in another language"
   ],
@@ -83644,6 +84589,13 @@
    "uf32e8563464f",
    "npc",
    "3466",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "3473",
    "a name from a client in another language"
   ],
   [
@@ -84959,7 +85911,35 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "4323",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "4324",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "4328",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "4329",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "4331",
    "a name from a client in another language"
   ],
   [
@@ -85253,6 +86233,13 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "4429",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "4430",
    "a name from a client in another language"
   ],
@@ -85373,6 +86360,13 @@
    "uf32e8563464f",
    "npc",
    "4495",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "4496",
    "a name from a client in another language"
   ],
   [
@@ -85541,6 +86535,13 @@
    "uf32e8563464f",
    "npc",
    "4569",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "4571",
    "a name from a client in another language"
   ],
   [
@@ -85932,6 +86933,13 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "4706",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "4711",
    "a name from a client in another language"
   ],
@@ -86101,6 +87109,13 @@
    "uf32e8563464f",
    "npc",
    "4834",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "4841",
    "a name from a client in another language"
   ],
   [
@@ -86549,6 +87564,13 @@
    "uf32e8563464f",
    "npc",
    "5434",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "547",
    "a name from a client in another language"
   ],
   [
@@ -87235,6 +88257,13 @@
    "uf32e8563464f",
    "npc",
    "6491",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "6495",
    "a name from a client in another language"
   ],
   [
@@ -88179,6 +89208,13 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "7724",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "7726",
    "a name from a client in another language"
   ],
@@ -88313,6 +89349,13 @@
    "uf32e8563464f",
    "npc",
    "7874",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "7876",
    "a name from a client in another language"
   ],
   [
@@ -89104,6 +90147,13 @@
    "uf32e8563464f",
    "npc",
    "9564",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "9566",
    "a name from a client in another language"
   ],
   [
@@ -89985,6 +91035,13 @@
    "held",
    "uf32e8563464f",
    "obj",
+   "175761",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "obj",
    "1759",
    "a name from a client in another language"
   ],
@@ -90035,6 +91092,13 @@
    "uf32e8563464f",
    "obj",
    "176224",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "obj",
+   "1763",
    "a name from a client in another language"
   ],
   [
@@ -90532,6 +91596,13 @@
    "uf32e8563464f",
    "obj",
    "20725",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "obj",
+   "20727",
    "a name from a client in another language"
   ],
   [
@@ -91749,6 +92820,20 @@
    "held",
    "uf32e8563464f",
    "obj",
+   "671148",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "obj",
+   "671644",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "obj",
    "693596",
    "a name from a client in another language"
   ],
@@ -91924,6 +93009,13 @@
    "held",
    "uf32e8563464f",
    "qst",
+   "1118",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
    "1131",
    "a title from a client in another language"
   ],
@@ -92022,6 +93114,27 @@
    "held",
    "uf32e8563464f",
    "qst",
+   "1166",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "1168",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "1169",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
    "1175",
    "a title from a client in another language"
   ],
@@ -92079,6 +93192,20 @@
    "uf32e8563464f",
    "qst",
    "1184",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "1186",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "1187",
    "a title from a client in another language"
   ],
   [
@@ -92379,6 +93506,20 @@
    "held",
    "uf32e8563464f",
    "qst",
+   "1690",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "1707",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
    "185",
    "a title from a client in another language"
   ],
@@ -92554,6 +93695,13 @@
    "held",
    "uf32e8563464f",
    "qst",
+   "2781",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
    "2841",
    "a title from a client in another language"
   ],
@@ -92569,6 +93717,13 @@
    "uf32e8563464f",
    "qst",
    "2843",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "2875",
    "a title from a client in another language"
   ],
   [
@@ -94451,6 +95606,13 @@
    "held",
    "uf32e8563464f",
    "qst",
+   "97267",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
    "97328",
    "a title from a client in another language"
   ],
@@ -94480,6 +95642,13 @@
    "uf32e8563464f",
    "qst",
    "97453",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "97534",
    "a title from a client in another language"
   ],
   [
@@ -94542,6 +95711,27 @@
    "held",
    "uf32e8563464f",
    "qst",
+   "98205",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "98215",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "98231",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
    "98251",
    "a title from a client in another language"
   ],
@@ -94557,6 +95747,13 @@
    "uf32e8563464f",
    "qst",
    "99145",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "992",
    "a title from a client in another language"
   ],
   [
@@ -94606,7 +95803,7 @@
    "ufd99585026ee",
    "item",
    "11985",
-   "name 'Cerulean Ring of the Owl', the database says 'Cerulean Ring of Stamina'"
+   "name 'Cerulean Ring of the Owl', the database says 'Cerulean Ring of the Tiger'"
   ],
   [
    "held",
@@ -94821,13 +96018,13 @@
    "removed": 0
   },
   "u4d75d9779c1b": {
-   "held": 108,
-   "ok": 4378,
+   "held": 109,
+   "ok": 4450,
    "removed": 0
   },
   "u4f815cc1a4b6": {
-   "held": 79,
-   "ok": 2351,
+   "held": 82,
+   "ok": 2401,
    "removed": 0
   },
   "u526e7d695fad": {
@@ -94841,8 +96038,8 @@
    "removed": 0
   },
   "u673856c8f840": {
-   "held": 155,
-   "ok": 3080,
+   "held": 154,
+   "ok": 3125,
    "removed": 1
   },
   "u6dc422ef42ba": {
@@ -94856,8 +96053,8 @@
    "removed": 1
   },
   "u84d7aaace3be": {
-   "held": 214,
-   "ok": 5448,
+   "held": 227,
+   "ok": 5798,
    "removed": 1
   },
   "u8c967cb1ffe0": {
@@ -94867,12 +96064,12 @@
   },
   "u93a104862cce": {
    "held": 3,
-   "ok": 3185,
+   "ok": 3749,
    "removed": 3
   },
   "u9d49447a6009": {
-   "held": 2898,
-   "ok": 4750,
+   "held": 2965,
+   "ok": 5039,
    "removed": 0
   },
   "ua33bbe570418": {
@@ -94881,8 +96078,8 @@
    "removed": 0
   },
   "uaa16cc386245": {
-   "held": 14,
-   "ok": 190,
+   "held": 20,
+   "ok": 257,
    "removed": 0
   },
   "uae51eaa1f37e": {
@@ -94901,8 +96098,8 @@
    "removed": 0
   },
   "ud6ffba990f0b": {
-   "held": 1856,
-   "ok": 2846,
+   "held": 1877,
+   "ok": 2856,
    "removed": 0
   },
   "udee98454002d": {
@@ -94916,8 +96113,8 @@
    "removed": 0
   },
   "uf32e8563464f": {
-   "held": 4049,
-   "ok": 4421,
+   "held": 4110,
+   "ok": 4498,
    "removed": 1
   },
   "uf501b02fd5d1": {
