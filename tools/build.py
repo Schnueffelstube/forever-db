@@ -40,7 +40,7 @@ SPOT_NEAR = 15
 SPOT_MAX = 400            # recorded spots per map (deduplicated SPOT_NEAR apart)
 
 
-DBC_TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "gift", "lootw", "lootq", "corpse", "clog")   # DBCollectorData
+DBC_TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "gift", "lootw", "lootq", "corpse", "clog", "cfact")   # DBCollectorData
 SCHEMA = 1              # meta.schema: tables addons read only gain fields within one schema (API.md)
 QUEST_LOOT_MIN = 20     # corpses looted while a quest item was needed before its rate is published (seenq, drop)
 RECENT_WEEKS = 4        # seenr: loot from the current week and the 3 before it (about the last 30 days)
@@ -739,8 +739,9 @@ def merge_extra(recs, agg):
     quest details, offers, reputation, subzones, encounters, rares, gathering skills, items, creature types."""
     x = {k: {} for k in ("gold", "skinl", "fishl", "fcost", "trn", "qinfo", "qoff", "qmiss", "qrep", "zsub", "enc",
                          "rare", "oskill", "itemx", "ctype", "resp", "vendx", "osummon", "zcross", "nspawn", "fpath", "froute", "zcrossDel", "zbord", "walls",
-                         "qtext", "qgreet", "de", "floors", "links", "hz", "dg", "ship", "npcok", "npcmiss", "clog")}
+                         "qtext", "qgreet", "de", "floors", "links", "hz", "dg", "ship", "npcok", "npcmiss", "clog", "cfact")}
     from comb import sender_of, ship_ride
+    hand = {"clog": {}, "cfact": {}}         # the owner's logs read by hand: his app reads the same files, so never added up with it
     nocoin = coinless(recs)
     if nocoin and len(recs) > 1:
         print("money: %d recordings without readable coin left out" % len(nocoin))
@@ -788,13 +789,19 @@ def merge_extra(recs, agg):
                     e = ship_ride(e)
                     if e:
                         x["ship"].setdefault(str(int(k)), {})[(e[3], e[0])] = e
+        by_hand = os.path.basename(str(path_)).startswith(OWNER_LOGS)
         for npc, maps in as_dict(r.get("clog")).items():      # the combat log's places (tools/import_clog.py): {npc: {map: {"x,y": n}}}
             for m, spots in as_dict(maps).items():
                 for xy, n in as_dict(spots).items():
-                    a = x["clog"].setdefault((int(npc), int(m)), {})
+                    a = (hand if by_hand else x)["clog"].setdefault((int(npc), int(m)), {})
                     p = tuple(float(v) for v in str(xy).split(","))
                     if len(p) == 2:
                         a[p] = a.get(p, 0) + int(n)
+        for npc, kinds in as_dict(r.get("cfact")).items():   # ... and what else it says: {npc: {h / c / i / l / k / s: {what: n}}}
+            for kind, rows in as_dict(kinds).items():
+                a = (hand if by_hand else x)["cfact"].setdefault((int(npc), str(kind)), {})
+                for k, n in as_dict(rows).items():
+                    a[str(k)] = a.get(str(k), 0) + int(n)
         for key, lst in as_dict(r.get("hz")).items():
             if not re.fullmatch(r"[co]\d+", str(key)):
                 continue
@@ -1033,6 +1040,11 @@ def merge_extra(recs, agg):
             a.setdefault("g", [])
             if "c:%d" % npc not in a["g"]:
                 a["g"].append("c:%d" % npc)
+    for t in hand:                                # a log read twice counts once: the higher number, never both
+        for k, rows in hand[t].items():
+            a = x[t].setdefault(k, {})
+            for p, n in rows.items():
+                a[p] = max(a.get(p, 0), n)
     agg["x"] = x
     return x
 
@@ -3146,6 +3158,8 @@ def main():
     db["npcgone"], db["npcok"] = features.presence(db, agg.get("x") or {}, agg["sp"], met=agg.get("svc") or ())
     print("NPCs: %d not at a spot of theirs, %d confirmed" % (len(db["npcgone"]), len(db["npcok"])))
     print("combat log: %d creatures with places, %d spots; %d creatures got their first spots on a map" % features.log_spots(db, (agg.get("x") or {}).get("clog")))
+    print("combat log: health of %d creatures, spells of %d, immunities of %d, interrupts of %d, summons of %d; %d level ranges" % features.log_facts(
+        db, (agg.get("x") or {}).get("cfact"), {n for n, e in agg["npc"].items() if isinstance(e[1], int) and e[1] > 0}))
     report = features.build_all(db, ui_place)
     out_dir = os.path.dirname(a.out) or "."
     os.makedirs(out_dir, exist_ok=True)

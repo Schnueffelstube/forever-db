@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.0.41",
+    "date": "2026-12-27",
+    "lines": [
+      "New: the app reads the game's combat log and adds what it says about creatures to the database: where they stand (dungeons too), their level, health, spells, immunities, interrupts and summons. No names, nothing about players, and the log itself never leaves your PC.",
+      "For this the collector switches the combat log on while you play. Its files stay in the game's Logs folder and take disk space; Settings shows how much, and has a switch to turn all of this off (in game: /dbc log off)."
+    ]
+  },
+  {
     "version": "1.0.40",
     "date": "2026-12-27",
     "lines": [

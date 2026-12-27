@@ -448,6 +448,41 @@ def log_spots(db, clog):
     return len(out), sum(len(v) for v in out.values()), filled
 
 
+def log_facts(db, cfact, met=()):
+    """What the combat log says outright about creatures, each counted once per creature (so "at least that many"):
+    nhp[npc] = [[level, full health, times, map], ...]; ncast[npc] = {spell: times}; nimm[npc] = {spell: [immune, hit]} (0 = melee);
+    nkick[npc] = {spell of its that was interrupted: times}; nsumm[npc] = [[spell, creature summoned, times], ...].
+    Levels: a creature without any gets the logged ones; else the range is widened to them, nothing is taken out. Only one single
+    level nobody met in the game (met: the creatures somebody did) gives way when every logged one is another: that it always has
+    that level isn't so in WoW Forever (as with a recorded level)."""
+    T = {k: {} for k in ("nhp", "ncast", "nimm", "nkick", "nsumm")}
+    npcs, ranges = db.get("npc") or {}, 0
+    for (npc, kind), rows in sorted((cfact or {}).items()):
+        b = _get(npcs, npc)
+        if not _name(b):
+            continue
+        if kind == "h":
+            hp = sorted(((*map(int, k.split(":")), n) for k, n in rows.items()), key=lambda r: (r[1], -r[3], r[0], r[2]))
+            T["nhp"][npc] = [[lv, h, n, m] for m, lv, h, n in hp]
+            lo, hi = hp[0][1], hp[-1][1]
+            if isinstance(b, list) and len(b) > 3:
+                a, z = b[2], b[3] if b[3] else b[2]
+                if a and not (a == z and npc not in met and not lo <= a <= hi):
+                    lo, hi = min(lo, a), max(hi, z)
+                if [lo, hi] != [b[2], b[3]]:
+                    b[2], b[3] = lo, hi
+                    ranges += 1
+        elif kind in ("c", "k"):
+            T["ncast" if kind == "c" else "nkick"][npc] = {int(k): n for k, n in sorted(rows.items(), key=lambda e: int(e[0]))}
+        elif kind == "i":
+            hit = cfact.get((npc, "l")) or {}
+            T["nimm"][npc] = {int(k): [n, hit.get(k, 0)] for k, n in sorted(rows.items(), key=lambda e: int(e[0]))}
+        elif kind == "s":
+            T["nsumm"][npc] = [[int(v) for v in k.split(":")] + [n] for k, n in sorted(rows.items(), key=lambda e: (-e[1], e[0]))]
+    db.update(T)
+    return tuple(len(T[k]) for k in ("nhp", "ncast", "nimm", "nkick", "nsumm")) + (ranges,)
+
+
 # ------------------------------------------------------------------ zones of a key
 def zones(db, key, place):
     """{uiMap: spawn count} from world spawns (sampled) and map spots"""

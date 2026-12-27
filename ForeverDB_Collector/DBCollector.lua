@@ -2108,7 +2108,7 @@ C.AuctionScanning = function() return ahScan ~= nil end
 ---------------------------------------------------------------------------
 -- Where creatures are: the game's own combat log (2026-12-27, Jeffrey: "make sure this collection is being done automatically")
 -- WoW Forever tells addons no position in dungeons and none of a creature anywhere, but the file Logs\WoWCombatLog*.txt has both
--- (Advanced Combat Logging). ForeverDB Sync reads the creatures' places out of it (no names, nothing about players). So only where that
+-- (Advanced Combat Logging). ForeverDB Sync reads the creatures' places, health and spells out of it (no names, nothing about players). So only where that
 -- app runs and says it reads the logs (DBCollectorSyncLogs in Sent.lua) the collector switches the log on; it never switches off
 -- a log somebody else started, and /combatlog typed by the player wins until the next login. (An addon that stops the log on
 -- leaving a dungeon stops ours too: after that loading screen it goes on again, or nothing outdoors would ever be learned.)
@@ -2137,7 +2137,7 @@ function logStart(again)
       D().clogOn = true
       if not D().clogSaid then
         D().clogSaid = true
-        say("the game's combat log is on, so ForeverDB learns where creatures are (their places only, nothing about players). /dbc log off stops it.")
+        say("the game's combat log is on, so ForeverDB learns where creatures are, their health and their spells (nothing about players). /dbc log off stops it.")
       end
       return
     end

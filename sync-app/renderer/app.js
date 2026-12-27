@@ -817,6 +817,8 @@ function render() {
   $("#sPath").textContent = s.wowOk ? s.settings.wowPath : "Not found - choose it";
   $("#sCollector").textContent = s.collectorInstalled ? "Installed (ForeverDB_Collector)" : "Not found - it comes with the ForeverDB addon";
   $("#sEvery").value = String(s.settings.everyMinutes); $("#sClear").checked = !!s.settings.clearAfterSend;
+  $("#sLogs").checked = s.settings.readLogs !== false;
+  $("#sLogSize").textContent = (s.logs && s.logs.bytes ? "They take " + kb(s.logs.bytes) + " now. " : "") + "The game never deletes them and this app doesn't either: old ones can go when the game is closed.";
   if (s.platform === "linux") $("#sStartName").textContent = "Start with the computer";
   $("#sStart").checked = !!s.settings.startWithWindows; $("#sTray").checked = !!s.settings.closeToTray;
   const a = s.addon || { installed: {} };
@@ -1053,6 +1055,8 @@ $("#pickBtn").addEventListener("click", async () => { const r = await window.api
 const save = async (patch) => { state = await window.api.setSettings(patch); render(); };
 $("#sEvery").addEventListener("change", (e) => save({ everyMinutes: Number(e.target.value) }));
 $("#sClear").addEventListener("change", (e) => save({ clearAfterSend: e.target.checked }));
+$("#sLogs").addEventListener("change", (e) => save({ readLogs: e.target.checked }));
+$("#logsBtn").addEventListener("click", () => window.api.openLogs());
 $("#sStart").addEventListener("change", (e) => save({ startWithWindows: e.target.checked }));
 $("#sTray").addEventListener("change", (e) => save({ closeToTray: e.target.checked }));
 $("#sFx").addEventListener("change", (e) => save({ fx: e.target.value }));

@@ -2054,7 +2054,7 @@ def feature_checks(tmp, check):
     log = [head % (1, "1.60.1"), ev("SPELL_DAMAGE", PL, C1, C1, "-18.86", "-50.11", sf="0x511"), ev("SWING_DAMAGE", C1, PL, C1, "-1.0", "-2.0", spell=False, df="0x511"),
            ev("SWING_DAMAGE_LANDED", PL, C2, C2, "-18.86", "-50.14", spell=False, sf="0x511"), ev("SPELL_DAMAGE", C3, C1, C3, "5", "6", owner=PL, sf="0x2111"),
            ev("SPELL_DAMAGE", C4, C1, C4, "7", "8", sf="0x1148"), ev("SPELL_CAST_SUCCESS", PL, C1, PL, "1", "2", sf="0x511"), "12/27/2026 07:18:29.006-5  UNIT_DIED,cut"]
-    got = CL.table(CL.read(log))
+    got = CL.tables(CL.read(log))["clog"]
     check("combat log: the first place of each creature, no pets, totems or players, commas in names, nothing about anybody",
           got == {"11320": {"389": {"-18.9,-50.1": 2}}})
     check("combat log: only WoW Forever's, only with advanced logging", not CL.read([head % (0, "1.60.1")] + log[1:]) and not CL.read([head % (1, "1.15.7")] + log[1:]) and not CL.read(log[1:]))
@@ -2065,7 +2065,7 @@ def feature_checks(tmp, check):
         for _ in range(2):
             subprocess.run([sys.executable, os.path.join(ROOT, "tools", "import_clog.py"), dl, "--out", op], check=True, capture_output=True)
         kept_l = json.load(open(op))
-        check("combat log: a copy or a second read adds nothing, what was there stays", kept_l == {"clog": {"5": {"0": {"1,2": 4}}, "11320": {"389": {"-18.9,-50.1": 2}}}})
+        check("combat log: a copy or a second read adds nothing, what was there stays", {"clog": kept_l["clog"]} == {"clog": {"5": {"0": {"1,2": 4}}, "11320": {"389": {"-18.9,-50.1": 2}}}})
     npc_l = {"11320": ["Earthborer"], "7": ["No spots"], "8": ["Map spots"], "9": ["Other map"]}
     cl = CB.Comb({"npc": npc_l, "inst": {"2999": {}}, "spw": {"c11320": [[389, 0, 0, 500, 500]]}, "spwz": {"c11320": [[389, 0, 0, 5]]}}, {}); cl.files = []
     up = lambda u, t: ("dbc-u%s-e1" % (u * 12 + "xdddddd"), "DBCollectorData", {"clog": t})
@@ -2085,7 +2085,7 @@ def feature_checks(tmp, check):
     dl_ = {"npc": npc_l, "spw": {"c11320": [[389, 0, 0]], "c9": [[1, 3, 4]]}, "spm": {"c8": {"1411": [1, 1]}}}
     n_l = F.log_spots(dl_, agl["x"]["clog"])
     check("combat log: sightings within 5 yd are one spot, a logged one; spw gets them only where the creature had none and no map spots",
-          dl_["cseen"] == {"c7": [[229, 12.0, 10.0, 5], [229, 100.0, 0.0, 1]], "c8": [[229, 1.0, 1.0, 1]], "c9": [[229, 5.0, 5.0, 1], [2999, 7.0, 7.0, 1]], "c11320": [[389, 40.0, 0.0, 2]]}
+          dl_["cseen"] == {"c7": [[229, 12.0, 10.0, 4], [229, 100.0, 0.0, 1]], "c8": [[229, 1.0, 1.0, 1]], "c9": [[229, 5.0, 5.0, 1], [2999, 7.0, 7.0, 1]], "c11320": [[389, 40.0, 0.0, 2]]}
           and dl_["spw"] == {"c11320": [[389, 0, 0]], "c9": [[1, 3, 4], [229, 5.0, 5.0]], "c7": [[229, 12.0, 10.0, 100.0, 0.0]]} and n_l == (4, 6, 2))
     with tempfile.TemporaryDirectory() as dk:
         for nm_ in ("dbc-ownerlogs-clog.DBCollectorData", "dbc-u111111111111xdddddd-e1.DBCollectorData", "xdbc-ownerlogs-clog.DBCollectorData", "rec-1.CommandCenterCollect"):
@@ -2096,7 +2096,46 @@ def feature_checks(tmp, check):
     src_b = open(os.path.join(ROOT, "tools", "build.py"), encoding="utf-8").read()
     check("combat log: ... and main() goes that way", "recs = ours(keep_recordings(" in src_b)
     rec_l = json.load(open(os.path.join(ROOT, "recorded", "dbc-ownerlogs-clog.DBCollectorData.json"), encoding="utf-8"))
-    check("combat log: the kept file holds numbers only", list(rec_l) == ["clog"] and not re.search(r"[A-Za-z]", json.dumps(rec_l["clog"]).replace("e-", "")))
+    check("combat log: the kept file holds numbers only", sorted(rec_l) == ["cfact", "clog"] and not re.search(r"[A-Za-z]", json.dumps(rec_l["clog"]))
+          and not re.search(r"[A-Za-z]{2}", json.dumps(rec_l["cfact"])) and set("".join(k for e in rec_l["cfact"].values() for k in e)) <= set(CL.KINDS))
+    # one log, one answer: the app's reader (sync-app/lib/combatlog.js) is tested with the same file
+    d_c = os.path.join(ROOT, "tests", "clog")
+    want_c = json.load(open(os.path.join(d_c, "expected.json"), encoding="utf-8"))
+    got_c = CL.tables(CL.read(open(os.path.join(d_c, "WoWCombatLog-sample.txt"), encoding="utf-8")))
+    check("combat log facts: level and health, casts, immunities, interrupts and summons, by the game's own lines only", got_c == want_c)
+    # the checkup: every fact of another player waits for a second one; only the game's own spells, creatures and maps
+    db_f = {"npc": {"7": ["Seven", None, 10, 12, 0], "8": ["Eight", None, None, None, 0]}, "spell": {"100": {}, "200": {}, "300": {}}, "inst": {"389": {}}, "nspell": {"7": {"300": ["c", 1, 2]}}}
+    F1 = {"7": {"h": {"389:11:500": 99, "4242:11:500": 1, "389:0:5": 1, "389:11:x": 1}, "c": {"100": 2, "300": 1, "999": 1, "Bob": 1}, "i": {"200": 3, "0": 1}, "l": {"200": 1, "100": 4}, "k": {"100": 1}, "s": {"100:8": 1, "100:55": 1}, "z": {"1": 1}}, "555": {"c": {"100": 1}}, "8": 5}
+    upf = lambda u, t: ("dbc-u%s-e1" % (u * 12 + "xdddddd"), "DBCollectorData", {"cfact": t})
+    cf = CB.Comb(db_f, {}); cf.files = []
+    of = cf.run([upf("1", F1)])[0]
+    check("combat log facts, checkup: one player's word only counts for a spell the creature is known to cast", list(of.values())[0].get("cfact") == {"7": {"c": {"300": 1}}})
+    cf = CB.Comb(db_f, {}); cf.files = []
+    of = cf.run([upf("1", F1), upf("2", F1)])[0]
+    check("combat log facts, checkup: two players who saw the same are enough, 20 at most from one; nothing that isn't the game's",
+          len(of) == 2 and all(v["cfact"] == {"7": {"h": {"389:11:500": 20}, "c": {"100": 2, "300": 1}, "i": {"200": 3, "0": 1}, "l": {"200": 1}, "k": {"100": 1}, "s": {"100:8": 1}}} for v in of.values()))
+    cf = CB.Comb(db_f, {}); cf.files = []
+    of = cf.run([upf("1", F1), ("dbc-relay-abcdef-e1", "DBCollectorData", {"cfact": F1}), ("dbc-u111111111111xeeeeee-e1", "DBCollectorData", {"cfact": F1})])[0]
+    check("combat log facts, checkup: a relayed copy or a second PC of the same player confirms nothing", all((v or {}).get("cfact") in (None, {"7": {"c": {"300": 1}}}) for v in of.values()))
+    cf = CB.Comb(db_f, {"combtrust": ["u111111111111"]}); cf.files = []
+    check("combat log facts, checkup: the owner's count as they are", list(cf.run([upf("1", F1)])[0].values())[0]["cfact"]["7"]["h"] == {"389:11:500": 99})
+    cf = CB.Comb(db_f, {}); cf.files = []
+    own_st = {"v": 8, "build": "1.60.1", "clogOn": True, "clogSaid": True, "clog": False, "npc": {"8": ["Eight", 5, 5]}}
+    of, st_f, bl_f = cf.run([("dbc-u111111111111xdddddd-e%d" % i, "DBCollectorData", dict(own_st)) for i in range(1, 12)])
+    check("combat log, checkup: the collector's own switches are no junk of the sender's", not bl_f and st_f["u111111111111"]["removed"] == 0 and all(v is not None and "clogOn" not in v and "clog" not in v for v in of.values()))
+    cf = CB.Comb(dict(db_f, nimm={"7": {"200": [1, 0]}}), {}); cf.files = []
+    check("combat log facts, checkup: hits with a spell somebody else saw it immune to count", list(cf.run([upf("1", {"7": {"l": {"200": 5, "100": 1}}})])[0].values())[0].get("cfact") == {"7": {"l": {"200": 5}}})
+    # into the tables
+    agf = {}
+    B.merge_extra([("recorded/dbc-ownerlogs-clog.DBCollectorData.json", "DBCollectorData", {"cfact": {"7": {"h": {"389:11:500": 5, "389:13:600": 1}, "c": {"100": 9}, "i": {"200": 3}, "l": {"200": 1}}}}),
+                   ("combed/dbc-u111111111111xdddddd-e1.DBCollectorData.json", "DBCollectorData", {"cfact": {"7": {"h": {"389:11:500": 4}, "c": {"100": 4}, "k": {"300": 2}}, "8": {"h": {"389:5:50": 1}, "s": {"100:7": 2}}}}),
+                   ("combed/dbc-u222222222222xdddddd-e1.DBCollectorData.json", "DBCollectorData", {"cfact": {"7": {"h": {"389:11:500": 3}, "c": {"100": 4}}, "9": {"h": {"1:58:900": 1}}, "10": {"h": {"1:58:900": 1}}, "11": {"h": {"1:55:900": 1}}, "77": {"c": {"100": 1}}}})], agf)
+    df = {"npc": {7: ["Seven", None, 10, 12, 0], 8: ["Eight", None, None, None, 0], "9": ["Nine", None, 1, 1, 0], "10": ["Ten", None, 1, 1, 0], "11": ["Eleven", None, 56, 57, 0]}}
+    n_f = F.log_facts(df, agf["x"]["cfact"], {10})
+    check("combat log facts: health per level, spells, immunities with hits, interrupts, summons; the owner's log read twice counts once",
+          df["nhp"][7] == [[11, 500, 7, 389], [13, 600, 1, 389]] and df["ncast"] == {7: {100: 9}} and df["nimm"] == {7: {200: [3, 1]}} and df["nkick"] == {7: {300: 2}} and df["nsumm"] == {8: [[100, 7, 2]]} and n_f == (5, 1, 1, 1, 1, 5))
+    check("combat log facts: a level range is filled or widened; one single level nobody met in the game gives way",
+          df["npc"][7][2:4] == [10, 13] and df["npc"][8][2:4] == [5, 5] and df["npc"]["9"][2:4] == [58, 58] and df["npc"]["10"][2:4] == [1, 58] and df["npc"]["11"][2:4] == [55, 57])
     # R-24: Warcraft Wiki's numbers for WoW Forever come after the trainers' own, never above the client's yellow, and are marked
     d2 = {"spell": {str(k): {"n": n} for k, n in ((21, "Gloves"), (22, "Gauntlets"), (23, "Seen"), (24, "Classic"), (25, "Read off"))},
           "sla": {str(k): [[165, 1, y, y + 20, 0]] for k, y in ((21, 185), (22, 220), (23, 100), (24, 90), (25, 60))},
