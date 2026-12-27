@@ -1983,8 +1983,16 @@ end
 ---------------------------------------------------------------------------
 -- The collector's own auction house scan (when no addon does it - EyeKneed scans and hands its scans in)
 ---------------------------------------------------------------------------
+-- (EyeKneed request R-25, "Auction house scans need to be faster": while EyeKneed reads the same list the collector waits - its message
+-- IN_SCAN says when it is done - and then reads by time, so two passes don't share a frame while the window is open)
 local AH_COOLDOWN, AH_PER_FRAME = 15 * 60, 1000
-local ahScan
+local AH_BUDGET, AH_HOLD = 4, 60              -- ms a frame; how long to wait for EyeKneed at most (seconds)
+local ahScan, ahBusy, ahListens
+local function ahListen()
+  local ek = rawget(_G, "EyeKneed")
+  if ahListens or type(ek) ~= "table" or type(ek.On) ~= "function" then return end
+  ahListens = pcall(ek.On, ek, "IN_SCAN", function(on) ahBusy = on and true or nil end)
+end
 local ahWorker = CreateFrame("Frame")
 ahWorker:Hide()
 local function pct(p, f) local i = math.max(1, math.min(#p, floor(#p * f + 0.5))) return p[i] end
@@ -2027,8 +2035,18 @@ ahWorker:SetScript("OnUpdate", function(self)
   local s = ahScan
   if not s then self:Hide() return end
   if not s.n then return end                        -- still waiting for the game's list
+  if s.hold then
+    -- (another house opened meanwhile: this list is no longer sure to be the one asked for)
+    if ahHouse and s.house and ahHouse[1] ~= s.house[1] then ahScan = nil; self:Hide() return end
+    -- (the window closed: read what the game still gives, now - under nine tenths of it is no scan, ahFinish)
+    if ahHouse and ahBusy and GetTime() < s.hold then return end
+    s.hold = nil
+    return                                          -- (from the next frame on: this one was EyeKneed's)
+  end
+  local t0 = debugprofilestop and debugprofilestop()
   local last = min(s.n - 1, s.i + AH_PER_FRAME - 1)
   for i = s.i, last do
+    if t0 and i > s.i and i % 25 == 0 and debugprofilestop() - t0 > AH_BUDGET then last = i - 1 break end
     local ok, _, _, count, _, _, _, _, minBid, _, buyout, bidAmount, _, _, owner, ownerFull, _, itemID =
       pcall(C_AuctionHouse.GetReplicateItemInfo, i)
     if ok and type(itemID) == "number" and not secret(itemID) and itemID > 0 then
@@ -2228,6 +2246,7 @@ H.REPLICATE_ITEM_LIST_UPDATE = function()
   s.n = (ok and type(n) == "number" and not secret(n)) and n or 0
   s.i = 0
   if s.n == 0 then ahScan = nil return end
+  s.hold = ahBusy and GetTime() + AH_HOLD or nil
   ahWorker:Show()
 end
 H.PET_STABLE_SHOW = function() gossipClear(); noteSvc("npc", "s") end
@@ -2244,6 +2263,7 @@ H.PLAYER_LOGOUT = function()
 end
 H.PLAYER_LOGIN = function()
   local d = D()
+  ahListen()
   if applyReceipt() then say("your last batch reached ForeverDB - cleared, recording only new data from here.")
   elseif C.ahWiped then say("your auction house scans reached ForeverDB - cleared them here to keep your saved data small.") end
   local v, b

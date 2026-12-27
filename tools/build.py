@@ -1931,6 +1931,8 @@ def profession_spells(db):
       trainer's / recipe's requirement, TrivialSkillLineRankLow, (low + high) / 2, TrivialSkillLineRankHigh)
     - "learnable at": what a trainer's own list showed in game (trn) wins, then fixes.json "skill"; the server databases'
       trainers have Classic's numbers, so theirs never go above where the client turns the recipe yellow (R-19).
+      Between the two: fixes.json "skillwiki", numbers Warcraft Wiki lists for WoW Forever (R-24) - never above yellow.
+    - _lsrc[spell] = 1 / 2: the number is WoW Forever's own (a trainer's list / the wiki's), for recipe[spell].k
       A recorded list also joins trainer[npc].s and so recipe[spell].t"""
     fx = db.get("_fixes") or {}
     for npc in (fx.get("notrainer") or []) if fx.get("_about_notrainer") else ():   # wild creatures with a trainer's list
@@ -1959,6 +1961,10 @@ def profession_spells(db):
         filled += changed
         if (sp_[7] or sp_[8]) and key not in iprice and str(key) not in iprice:
             iprice[key] = [sp_[7] or 0, sp_[8] or 0]
+    for i, pic in (db.pop("ipic", None) or {}).items():      # R-26: an item whose own picture is 0 shows its appearance's
+        row = items.get(i) if i in items else items.get(int(i))
+        if isinstance(row, list) and len(row) > 7 and row[7] == 0:
+            row[7] = pic
     gone = {str(k) for k in (db.get("slagone") or {})}
     sla, smake = db.get("sla") or {}, db.get("smake") or {}
     # an old recipe Forever replaced with its own (same name, same profession; the old one can't be learned any more,
@@ -1991,30 +1997,40 @@ def profession_spells(db):
     spells = db.get("spell") or {}
     seen = trainer_lists(db, sla, sname)
     fixed = {str(k): v for k, v in (fx.get("skill") or {}).items() if isinstance(v, int) and v > 0} if fx.get("_about_skill") else {}
+    wiki = {str(k): v for k, v in (fx.get("skillwiki") or {}).items() if isinstance(v, int) and v > 0} if fx.get("_about_skillwiki") else {}
     # "a player with that skill knows it already": never learnable later than that (a recorded list or a hand-set skill wins)
     top = {str(k): v for k, v in (fx.get("skillmax") or {}).items() if isinstance(v, int) and v > 0} if fx.get("_about_skillmax") else {}
     lows = {str(k): r[2] for k, rows in sla.items() for r in (rows or [])[:1] if isinstance(r, list) and len(r) > 2 and r[2]}
+    odd = sorted((k for k, v in wiki.items() if v > lows.get(k, v)), key=int)
+    if odd:                                        # the client says otherwise: its number stays
+        print("fixes.json skillwiki above the client's yellow, left out: %s" % ", ".join(odd))
     lows = {k: min(v, top.get(k, v)) for k, v in lows.items()}
+    listed = {k: v for k, v in wiki.items() if k not in odd}
+    wiki = {k: min(v, top.get(k, v)) for k, v in listed.items()}
     teaches = {str(k): str(v["learn"]) for k, v in (db.get("tspell") or {}).items() if isinstance(v, dict) and v.get("learn")}
     learn = {}
     for tr in (db.get("trainer") or {}).values():
         for sp, row in ((tr.get("s") or {}).items() if isinstance(tr, dict) else ()):
             if isinstance(row, list) and len(row) > 2 and row[2]:
                 made = teaches.get(str(sp), str(sp))
-                row[2] = seen.get(made) or fixed.get(made) or (min(row[2], lows[made]) if made in lows else row[2])
+                row[2] = seen.get(made) or fixed.get(made) or wiki.get(made) or (min(row[2], lows[made]) if made in lows else row[2])
                 learn[str(sp)] = max(learn.get(str(sp), 0), row[2])
+    rank_of = {}
     for i, effs in (db.get("ieff") or {}).items():  # a recipe / blueprint teaches its spell (trigger 6): its skill rank
         row = items.get(i) if i in items else items.get(int(i)) if str(i).isdigit() else None
         rank = row[10] if isinstance(row, list) and len(row) > 10 else None
         for e in effs or []:
             if isinstance(e, list) and len(e) > 1 and e[1] == 6 and e[0] and rank:
                 learn[str(e[0])] = max(learn.get(str(e[0]), 0), rank)
+                rank_of[str(e[0])] = max(rank_of.get(str(e[0]), 0), rank)
     ts = db.get("tspell") or {}
     for sp, v in ts.items():                       # a trainer spell teaches another: the learned one needs the rank too
         if isinstance(v, dict) and v.get("learn") and str(sp) in learn:
             learn.setdefault(str(v["learn"]), learn[str(sp)])
+    learn.update({k: v for k, v in wiki.items() if v >= rank_of.get(k, 0)})      # (the client's recipe item asks for more: that stays)
     learn.update(fixed)
     learn.update(seen)
+    said = {k: (n, v) for n, t in ((2, {k: v for k, v in listed.items() if v <= top.get(k, v)}), (1, fixed), (1, seen)) for k, v in t.items()}
     skt, named = {}, 0
     for sp, rows in sla.items():
         for row in rows or []:
@@ -2030,6 +2046,8 @@ def profession_spells(db):
                     named += 1
             break
     db["skt"] = skt
+    # (only when the number used is the one the source says)
+    db["_lsrc"] = {k: said[k][0] for k, r in skt.items() if k in said and said[k][1] == r[1]}
     db["smake"] = smake
     # sfitem[focus] = items that put one down: an item whose use spell places objects (sobj) and is named like the
     # focus ("Iron Oven"), or a campfire kit (the spell "allows cooking") for the Cooking Fire focus (4)

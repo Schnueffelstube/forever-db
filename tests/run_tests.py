@@ -580,6 +580,13 @@ def main():
     check("campfire: description filled in ($s1, $d), objects the spell places, newest client's items",
           sp["spell"]["1307227"]["d"] == "Builds a basic campfire that allows cooking and the placement of up to 3 additional camp features for 15 min."
           and sp["sobj"] == {"1307227": [529161, 573022]} and sp["isparse"]["279981"][1] == 1)
+    check("R-26: an item with no picture of its own gets its appearance's, only when there is just one; its own wins",
+          sp["ipic"] == {"271207": 134599, "271209": 777})
+    d26 = {"item": {"271207": ["a"] + [None] * 6 + [0], 271209: ["b"] + [None] * 6 + [0], "5": ["c"] + [None] * 6 + [55]}, "ipic": {"271207": 1, "271209": 2, "5": 3, "9": 4}}
+    import merge as MG26
+    check("R-26: the merge hands the pictures on", MG26.merge([("spells", {"ipic": {"271207": 5}, "item": {}}), ("client", {"item": {}})])[0].get("ipic") == {"271207": 5})
+    B.profession_spells(d26)
+    check("R-26: filled only where the picture is 0 and the item is known", [d26["item"][k][7] for k in ("271207", 271209, "5")] == [1, 2, 55] and len(d26["item"]) == 3 and "ipic" not in d26)
     fb["isparse"], fb["sobj"] = sp["isparse"], sp["sobj"]
     fb["spell"] = dict(fb.get("spell") or {}, **{k: sp["spell"][k] for k in ("1307227",)},
                        **{"818": {"n": "Basic Campfire"}, "1229737": {"n": "Basic Campfire"}, "1283400": {"n": "Journeyman Campfire"}})
@@ -2035,6 +2042,25 @@ def feature_checks(tmp, check):
           and d2["trainer"][5]["s"] == {11: [500, 165, 125, 0], 14: [100, 165, 70, 0], 118: [10, 165, 80, 0]})
     check("R-19: a trainer only seen in game is one (only recipes with one meaning); a creature that isn't one goes",
           d2["trainer"][9]["s"] == {"13": [50, 202, 15, 5]} and 6 not in d2["trainer"] and d2["nsvc"] == {5: "tr"})
+    # R-24: Warcraft Wiki's numbers for WoW Forever come after the trainers' own, never above the client's yellow, and are marked
+    d2 = {"spell": {str(k): {"n": n} for k, n in ((21, "Gloves"), (22, "Gauntlets"), (23, "Seen"), (24, "Classic"), (25, "Read off"))},
+          "sla": {str(k): [[165, 1, y, y + 20, 0]] for k, y in ((21, 185), (22, 220), (23, 100), (24, 90), (25, 60))},
+          "smake": {str(k): 100 + k for k in range(21, 26)}, "item": {str(100 + k): ["Item %d" % k, 1] for k in range(21, 26)},
+          "trainer": {5: {"s": {k: [1, 165, 185, 0] for k in (21, 22, 23, 24, 25)}, "t": 2}}, "trn": {9: {"Seen": [1, 1, "Leatherworking", 80]}},
+          "_fixes": {"_about_skillwiki": "x", "skillwiki": {"21": 165, "22": 225, "23": 85, "25": 40}, "_about_skill": "x", "skill": {"25": 45}}}
+    B.profession_spells(d2)
+    r2 = F.recipes(d2)[0]
+    check("R-24: a wiki number counts below a trainer's own and never above yellow; recipe k says which numbers are WoW Forever's",
+          {k: (r2[k]["l"], r2[k].get("k")) for k in range(21, 26)} == {21: (165, 2), 22: (185, None), 23: (80, 1), 24: (90, None), 25: (45, 1)}
+          and "_lsrc" not in d2 and d2["trainer"][5]["s"][21][2] == 165)
+    d3 = {"spell": {str(k): {"n": n} for k, n in ((31, "Min"), (32, "Capped"), (33, "Pattern"))}, "sla": {"31": [[165, 175, 190, 200, 0]], "32": [[165, 1, 190, 200, 0]], "33": [[165, 1, 190, 200, 0]]},
+          "item": {"9": ["Pattern: P"] + [None] * 9 + [175, None, None, None]}, "ieff": {"9": [[33, 6]]},
+          "_fixes": {"_about_skillwiki": "x", "skillwiki": {"31": 165, "32": 165, "33": 165}, "_about_skillmax": "x", "skillmax": {"32": 150}}}
+    B.profession_spells(d3)
+    check("R-24 review: the client's minimum, its recipe item and a player's own skill go before the wiki, and then it isn't marked as the wiki's",
+          [d3["skt"][k][1] for k in ("31", "32", "33")] == [175, 150, 175] and d3["_lsrc"] == {})
+    fxw = json.load(open(os.path.join(ROOT, "fixes.json"), encoding="utf-8"))
+    check("R-24: the wiki list has its source line and no recipe twice", "warcraft.wiki.gg" in fxw["_about_skillwiki"] and not set(fxw["skillwiki"]) & set(fxw["skill"]))
     now_ = 1798300000
     old_ = [("a.json", "QuesticusCollect", {"trn": {"1": {"t": now_ - 11 * 86400, "s": [1]}}, "x": [now_ + 9 * 86400, True, 3]})]
     check("own recordings that stopped coming in are reported, new ones aren't, nor a wrong clock's",

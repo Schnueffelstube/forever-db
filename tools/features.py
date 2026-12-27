@@ -355,6 +355,7 @@ def coverage_md(report, build):
 def recipes(db):
     sla, skt, smake = db.get("sla") or {}, db.get("skt") or {}, db.get("smake") or {}
     spell, tspell = db.get("spell") or {}, db.get("tspell") or {}
+    lsrc = db.pop("_lsrc", None) or {}
     rec = {}
     for sp, rows in sla.items():
         rows = rows if isinstance(rows, list) else []
@@ -368,6 +369,8 @@ def recipes(db):
                      ("g", th[3] if len(th) > 3 else None), ("r", th[4] if len(th) > 4 else None)):
             if v is not None:
                 e[k] = v
+        if _get(lsrc, si):
+            e["k"] = _get(lsrc, si)            # the number is known to be WoW Forever's (R-24)
         made = _get(smake, si)
         if made:
             e["m"] = made
