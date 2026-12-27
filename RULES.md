@@ -10,6 +10,7 @@ These come before everything else in this repo. They hold for the data and for t
 
 ## 2. The game always wins
 - WoW Forever's own data and what players record in the game are never overwritten and never lost.
+- A recording proves where a player was on the map (x, y). The height with it is read off the walking map, the game gives none: it proves nothing about the floor, and never that a floor or a link is right.
 - Where a player has stood or walked, there is a way. The map has to follow the player, not the other way round.
 
 ## 3. The walking map never gets worse
