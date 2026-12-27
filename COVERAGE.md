@@ -11,7 +11,7 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 
 ## Where players stood vs the database (ihz)
 
-1167 spots checked against the known spawns: 11 more than 40 yd from every known spawn of what they talked to / looted (a moved or missing spawn), 0 more than a floor (6 yd) off the known spawn height.
+1206 spots checked against the known spawns: 11 more than 40 yd from every known spawn of what they talked to / looted (a moved or missing spawn), 0 more than a floor (6 yd) off the known spawn height.
 
 | Key | Name | Continent | x | y | yd off | players |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -98,7 +98,7 @@ WoW Forever doesn't tell the client about an item until you meet it, so these ha
 
 | Zone | Quests | g | e | s | t | x | n | Examples |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| (no zone) | 47 | 17 | 26 | 0 | 0 | 27 | 8 | 1 The "Chow" Quest (123)aa (ex), 912 Stonesplinter Trogg Disguise (gex), 1288 Vimes's Report (x) |
+| (no zone) | 47 | 16 | 26 | 0 | 0 | 27 | 8 | 1 The "Chow" Quest (123)aa (ex), 912 Stonesplinter Trogg Disguise (gex), 1288 Vimes's Report (x) |
 | Alcaz Prison | 15 | 0 | 0 | 5 | 5 | 0 | 0 | 95262 The Secret Prison (t), 95263 Somber News (s), 95309 No Orc Left Behind (t) |
 | Riverglades | 174 | 4 | 4 | 0 | 0 | 0 | 0 | 95181 Twilight Scouting Report (ge), 96027 Might Over Magic (ge), 96028 Magic Over Might (ge) |
 | (quest category 141: class / profession / event) | 133 | 0 | 2 | 2 | 3 | 0 | 0 | 7647 Judgment and Redemption (t), 79946 A Brother In Need (t), 79963 By The Light's Grace (st) |
