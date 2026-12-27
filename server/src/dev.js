@@ -39,6 +39,14 @@ const LATER_REPOS = [
   ["foreverfraddons/EverybodyIn", "Everybody In"],
   ["foreverfraddons/FreshPaint", "Fresh Paint"],
   ["foreverfraddons/GoodHabits", "Good Habits"],
+  ["foreverfraddons/TheCollective", "The Collective"],
+  ["foreverfraddons/EyeContact", "Eye Contact"],
+  ["foreverfraddons/HappyDance", "Happy Dance"],
+  ["foreverfraddons/Keyline", "Keyline"],
+  ["foreverfraddons/RunningOnEmpty", "Running on Empty"],
+  ["foreverfraddons/ShelfLife", "Shelf Life"],
+  ["foreverfraddons/StageName", "Stage Name"],
+  ["foreverfraddons/Tidbits", "Tidbits"],
 ];
 // changes to repos already in the list, each done once (Jeffrey 2026-12-25: the new addon names, Command Center out of the portal)
 const REPO_RENAMES = [
@@ -71,6 +79,14 @@ const ABOUT = {
   "foreverfraddons/everybodyin": "Your party and raids of 10, 20 and 40, each with its own layout. Who is hurt, far, dead, summoned or not ready, at a glance.",
   "foreverfraddons/freshpaint": "The game's own windows in one quiet look, each with its own switch. Item levels on your gear, a gear list, and a search at the vendor.",
   "foreverfraddons/goodhabits": "Small comforts, each with its own switch: repairs, faster looting, a loot feed, one key for fishing, restocking and more.",
+  "foreverfraddons/thecollective": "One interface from all of our addons: every setting in one window, whole-screen layouts, looks, moving everything at once, profiles, the minimap and a flight timer. Get the other addons too.",
+  "foreverfraddons/eyecontact": "You, your target, its target, your focus, your pet and bosses. Three looks, cast bars, buffs, and an eye that opens when they look at you.",
+  "foreverfraddons/happydance": "A short show when something good happens: a boss falls, a level, exalted, a good drop. Never over a fight.",
+  "foreverfraddons/keyline": "Action bars with the key on a line of its own under each button. The line tells you: too far, no mana, lit up, switched on.",
+  "foreverfraddons/runningonempty": "What you run on, close to your character: health, mana, rage or energy, combo points, casts, swings, totems, ammo and shards.",
+  "foreverfraddons/shelflife": "A row of icons at the edge of your screen that grow under the mouse: windows, game menu, bags, items, spells and macros you drag in.",
+  "foreverfraddons/stagename": "For streaming: one switch gives you a stage name, covers whispers and Battle.net names, and shows a small lamp while it is on.",
+  "foreverfraddons/tidbits": "Slim bars with the bits you want to know: gold, bags, gear, experience, friends, mail, the clock and more. Put them on any edge or anywhere.",
 };
 const about = (repo, gh) => String(ABOUT[String(repo).toLowerCase()] || (gh && gh.description) || "").replace(/\s+/g, " ").trim().slice(0, 400);
 const CACHE_MS = 30000;
