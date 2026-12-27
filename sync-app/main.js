@@ -97,7 +97,7 @@ function publicState() {
     version: app.getVersion(), platform: process.platform, settings: Object.assign({}, settings, { install: undefined }), labels: col.LABELS,
     wowOk, collectorInstalled: wowOk && col.collectorInstalled(settings.wowPath),
     batches: batches.map((b) => Object.assign(b, { sent: sentKey.has(b.id + "/" + b.epoch + "/" + b.saved) })),
-    logs: { on: settings.readLogs !== false, bytes: logBytes }, history: history.slice(-200).reverse(), bugs: bugPublic(), owner: ownerPublic(), testing: testingSummary(), status, dev: { busy: devState.busy, message: devState.message }, update: Object.assign({}, update, { file: undefined }), addon: addonState, serverReady: !!status.server, downloads: DOWNLOADS,
+    logs: { on: settings.readLogs !== false, bytes: logBytes, clear: clearsLogs(), wcl: usesWcl(), archive: logArchive }, history: history.slice(-200).reverse(), bugs: bugPublic(), owner: ownerPublic(), testing: testingSummary(), status, dev: { busy: devState.busy, message: devState.message }, update: Object.assign({}, update, { file: undefined }), addon: addonState, serverReady: !!status.server, downloads: DOWNLOADS,
   };
 }
 const push = () => { if (win && !win.isDestroyed()) win.webContents.send("state", publicState()); };
@@ -177,8 +177,9 @@ async function syncNow(reason) {
   } catch (e) { status.message = (status.message ? status.message + " " : "") + "Your Questicus recording wasn't sent: " + String(e.message || e); }
   // what the game's combat log says about creatures
   try {
-    const n = await sendLogs();
+    const { news: n, gone } = await sendLogs();
     if (n) { entries += n; status.message = (status.message ? status.message + " " : "") + `Sent ${n.toLocaleString()} creature entr${n === 1 ? "y" : "ies"} from the combat log.`; if (status.last && status.last.ok) { status.last.sent++; status.last.entries = entries; } }
+    if (gone && gone.files) status.message = (status.message ? status.message + " " : "") + `Cleared ${gone.files} combat log${gone.files === 1 ? "" : "s"} (${gone.bytes < 1048576 ? "under 1" : Math.round(gone.bytes / 1048576)} MB).`;
   } catch (e) { status.message = (status.message ? status.message + " " : "") + "The combat log's data wasn't sent: " + String(e.message || e); }
   // what the game queued (answers, thanks, read) after the data: a slow file never holds the sync up (review-4)
   try {
@@ -192,7 +193,17 @@ async function syncNow(reason) {
 }
 
 // ------------------------------------------------------------------ the game's combat log (lib/combatlog.js): creatures only
-let logState = null, logBytes = null;
+let logState = null, logRead = null, logBytes = null, logArchive = 0, wclAt = 0, wclHere = false;
+// Warcraft Logs needs the same files: on a PC that uses it nothing is cleared until the player switches it on himself
+function usesWcl() {
+  if (Date.now() - wclAt > 600000) { wclAt = Date.now(); wclHere = col.isWowPath(settings.wowPath) && clog.usesWarcraftLogs(settings.wowPath); }
+  return wclHere;
+}
+function measureLogs() {
+  const ok = col.isWowPath(settings.wowPath);
+  logBytes = ok ? clog.logBytes(settings.wowPath) : null; logArchive = ok ? clog.archiveBytes(settings.wowPath) : 0;
+}
+const clearsLogs = () => (typeof settings.clearLogs === "boolean" ? settings.clearLogs : !usesWcl());
 // Sent.lua offers it to the game: the switch in Settings is on, and somebody records (not /dbc off)
 function logsOffered() {
   if (settings.readLogs === false || !col.isWowPath(settings.wowPath) || !col.collectorInstalled(settings.wowPath)) return false;
@@ -202,11 +213,12 @@ function logsOffered() {
 // ... and it is read: /dbc log off on any account of this PC stops that (the logs don't say whose they are)
 const logsOn = () => logsOffered() && !col.readBatches(settings.wowPath).some((b) => !b.error && b.logs === false);
 async function sendLogs() {
-  if (!logsOn()) return 0;
+  measureLogs();
+  if (!logsOn()) return { news: 0, gone: null };
   if (!logState) logState = clog.loadState(readJson("clog.json", null), Date.now(), settings.logsBatch);
-  const size = clog.logBytes(settings.wowPath);
+  const size = logBytes;
   const said = status.message;
-  if (size !== logBytes) { logBytes = size; status.message = "Reading the combat log ..."; push(); }
+  if (size !== logRead) { logRead = size; status.message = "Reading the combat log ..."; push(); }
   try { await clog.readNew(logState, settings.wowPath); } finally { status.message = said; }
   writeJson("clog.json", clog.saveState(logState), true);          // (before the batch's number: that one says there is a memory)
   if (settings.logsBatch !== logState.batch.epoch) { settings.logsBatch = logState.batch.epoch; writeJson("settings.json", settings); }
@@ -221,7 +233,7 @@ async function sendLogs() {
           r = await api(`upload?id=${x.id}&epoch=${x.epoch}&saved=${x.saved}`, { method: "POST", headers: { "content-type": "text/plain; charset=utf-8", "x-counts": JSON.stringify(x.counts) }, body: x.block });
         } catch (e) {
           // refused for good (an older copy, too large): this copy isn't sent again; anything else is tried at the next sync
-          if (e.answered && (e.status === 400 || e.status === 413)) { b.sent = b.saved; if (full) logState.done = logState.done.filter((d) => d !== b); refused = String(e.message); continue; }
+          if (e.answered && (e.status === 400 || e.status === 413)) { b.sent = b.saved; if (full) logState.done = logState.done.filter((d) => d !== b); clog.keepAll(logState); refused = String(e.message); continue; }
           writeJson("clog.json", clog.saveState(logState), true); throw e;
         }
         if (!r || r.ok !== true || !(r.same || r.later || Number.isFinite(Number(r.entries)))) throw new Error("the server's answer wasn't a receipt - tried again at the next sync.");
@@ -236,8 +248,34 @@ async function sendLogs() {
   }
   writeJson("clog.json", clog.saveState(logState), true);
   if (refused) throw new Error(refused);
-  return news;
+  // everything in them has arrived: the logs can go ("Clear the log after each sync"), once the game is closed
+  let gone = null;
+  wclAt = 0;                                                       // (looked up again right before anything is deleted)
+  if (clearsLogs()) {
+    const running = await presence.gameRunning(true);
+    if (clearsLogs()) gone = clog.clearSent(logState, settings.wowPath, { from: settings.clearOld === true && settings.clearOldIn === settings.wowPath ? 0 : Math.max(Number(settings.clearFrom) || 0, logState.since), running });
+  }
+  measureLogs();
+  return { news, gone };
 }
+// "Clear the log after each sync": switched on by hand, it asks what to do with the logs that are there already
+ipcMain.handle("clear-logs", async (_, on) => {
+  if (on) {
+    const old = col.isWowPath(settings.wowPath) ? clog.logsBefore(settings.wowPath, Date.now()) : { files: 0, bytes: 0 };
+    let all = false;
+    if (old.files) {
+      const r = await dialog.showMessageBox(win, { type: "question", title: "Clear the log after each sync", noLink: true, defaultId: 0, cancelId: 2,
+        message: `There ${old.files === 1 ? "is 1 combat log" : `are ${old.files} combat logs`} in your Logs folder already (${Math.max(1, Math.round(old.bytes / 1048576))} MB). What about ${old.files === 1 ? "that one" : "those"}?`,
+        detail: "Deleted logs can't be brought back." + (usesWcl() ? " You use Warcraft Logs: upload what you still want there first. Its own archive folder is never touched." : ""),
+        buttons: ["Keep the old ones", "Delete them too, once sent", "Cancel"] });
+      if (r.response === 2) return publicState();
+      all = r.response === 1;
+    }
+    settings.clearLogs = true; settings.clearOld = all; settings.clearOldIn = all ? settings.wowPath : ""; settings.clearFrom = Date.now();
+  } else { settings.clearLogs = false; settings.clearOld = false; }
+  writeJson("settings.json", settings);
+  return publicState();
+});
 ipcMain.handle("open-logs", () => { const d = path.join(settings.wowPath || "", "Logs"); if (col.isWowPath(settings.wowPath) && fs.existsSync(d)) shell.openPath(d); });
 
 // ------------------------------------------------------------------ the ForeverDB addon itself, kept up to date

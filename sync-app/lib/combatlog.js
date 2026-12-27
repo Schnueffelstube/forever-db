@@ -1,6 +1,6 @@
 // What the game's own combat log says about creatures: where they stood, their level and health, what they cast, were immune
 // to, were interrupted at and summoned. The same rules as tools/import_clog.py (one test log, one answer: tests/clog).
-// Read only: a log is never changed, moved, deleted or sent. What leaves this file is numbers - no names, no GUIDs, no times.
+// Reading changes nothing. clearSent() deletes logs whose every line was read and sent (a switch in Settings). What leaves this file is numbers - no names, no GUIDs, no times.
 "use strict";
 const fs = require("fs");
 const path = require("path");
@@ -108,35 +108,87 @@ function loadState(raw, now, readBefore) {
   const s = obj(raw) && raw.v === 1 && obj(raw.files) && Object.values(raw.files).every((f) => obj(f) && Number.isFinite(f.off) && f.off >= 0)
     && batchOk(raw.batch) && Array.isArray(raw.done) && raw.done.every(batchOk) && Array.isArray(raw.units) ? raw : null;
   // readBefore = the number of the last batch this PC began (kept in the settings): never used again, the server has it
-  if (!s) return { v: 1, files: {}, units: new Map(), done: [], batch: freshBatch(Math.max(today(now), (Number(readBefore) || 0) + 1), now), seq: 0, imm: {}, skip: readBefore ? now : 0 };
+  if (!s) return { v: 1, files: {}, units: new Map(), done: [], batch: freshBatch(Math.max(today(now), (Number(readBefore) || 0) + 1), now), seq: 0, imm: {}, skip: readBefore ? now : 0, since: now };
+  for (const f of Object.values(s.files)) if (f.took === undefined) {          // (1.0.41 didn't note it, nor whether the server refused what was read)
+    f.took = !!(f.ours && f.adv);
+    if (s.batch.saved && s.batch.saved === s.batch.sent && block(s.batch, "", obj(s.imm) ? s.imm : {}).entries !== s.batch.sentEntries) f.keep = 1;
+  }
   const units = new Map();
   for (const u of s.units) if (Array.isArray(u) && u.length >= 7) units.set(u[0], { m: u[1], n: u[2], w: !!u[3], o: !!u[4], p: !!u[5], t: u[6], f: new Set(u[7] ? String(u[7]).split(" ") : []) });
-  return { v: 1, files: s.files, units, done: s.done, batch: s.batch, seq: Number(s.seq) || 0, imm: obj(s.imm) ? s.imm : {}, skip: Number(s.skip) || 0 };
+  return { v: 1, files: s.files, units, done: s.done, batch: s.batch, seq: Number(s.seq) || 0, imm: obj(s.imm) ? s.imm : {}, skip: Number(s.skip) || 0, since: Number(s.since) || now };
 }
 function saveState(s) {
   let units = [...s.units];
   if (units.length > CREATURES) { units.sort((a, b) => b[1].t - a[1].t); units = units.slice(0, CREATURES); s.units = new Map(units); }
   const all = Object.entries(s.files), here = Math.max(0, ...all.map((f) => f[1].t || 0));
   const files = all.filter((f) => f[1].t === here).concat(all.filter((f) => f[1].t !== here).sort((a, b) => (b[1].t || 0) - (a[1].t || 0)).slice(0, FILES));
-  return { v: 1, files: Object.fromEntries(files), done: s.done, batch: s.batch, seq: s.seq, imm: s.imm, skip: s.skip,
+  return { v: 1, files: Object.fromEntries(files), done: s.done, batch: s.batch, seq: s.seq, imm: s.imm, skip: s.skip, since: s.since,
     units: units.map(([k, u]) => [k, u.m, u.n, u.w ? 1 : 0, u.o ? 1 : 0, u.p ? 1 : 0, u.t, [...u.f].join(" ")]) };
 }
 
 // the oldest first, by the date and time in the name (WoWCombatLog-MMDDYY_HHMMSS.txt); others after them
 function when(n) { const m = /(\d\d)(\d\d)(\d\d)_(\d{6})/.exec(n); return m ? "0" + m[3] + m[1] + m[2] + m[4] + n : "1" + n; }
 function logFiles(wowPath) {
-  const root = path.join(wowPath, "Logs"), out = [];
+  const root = path.join(wowPath, "Logs"), out = [];          // (arch: moved there by the Warcraft Logs app, its own)
   for (const dir of [root, path.join(root, "warcraftlogsarchive")]) {
     let names = [];
     try { names = fs.readdirSync(dir); } catch (e) { continue; }
     for (const n of names) {
       if (!/WoWCombatLog.*\.txt$/i.test(n)) continue;
-      try { const st = fs.statSync(path.join(dir, n)); if (st.isFile()) out.push({ file: path.join(dir, n), size: st.size, at: st.mtimeMs, born: st.birthtimeMs || st.mtimeMs, key: when(n) }); } catch (e) { /* gone meanwhile */ }
+      try { const st = fs.statSync(path.join(dir, n)); if (st.isFile()) out.push({ file: path.join(dir, n), size: st.size, at: st.mtimeMs, born: st.birthtimeMs || st.mtimeMs, key: when(n), arch: dir !== root }); } catch (e) { /* gone meanwhile */ }
     }
   }
   return out.sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
 }
-const logBytes = (wowPath) => logFiles(wowPath).reduce((n, f) => n + f.size, 0);
+const logBytes = (wowPath) => logFiles(wowPath).reduce((n, f) => n + (f.arch ? 0 : f.size), 0);
+const archiveBytes = (wowPath) => logFiles(wowPath).reduce((n, f) => n + (f.arch ? f.size : 0), 0);
+
+// does this PC upload to Warcraft Logs? Its app's archive in the Logs folder, or the app itself. dirs = where apps keep things
+function usesWarcraftLogs(wowPath, dirs = [process.env.APPDATA, process.env.LOCALAPPDATA, process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, "Programs"), process.env.HOME && path.join(process.env.HOME, ".config")]) {
+  if (fs.existsSync(path.join(wowPath, "Logs", "warcraftlogsarchive"))) return true;
+  return dirs.some((d) => { try { return !!d && fs.readdirSync(d).some((n) => /warcraft ?-?logs|^archon/i.test(n)); } catch (e) { return false; } });
+}
+
+// the game's own name for a log, WoWCombatLog-MMDDYY_HHMMSS.txt -> when it was begun (this PC's time), 0 for any other name
+function begun(name) {
+  const m = /^WoWCombatLog-(\d\d)(\d\d)(\d\d)_(\d\d)(\d\d)(\d\d)\.txt$/.exec(name);
+  return m ? new Date(2000 + Number(m[3]), Number(m[1]) - 1, Number(m[2]), Number(m[4]), Number(m[5]), Number(m[6])).getTime() : 0;
+}
+// the game's logs (by its own names, never the Warcraft Logs app's archive) begun before a time: { files, bytes }
+function logsBefore(wowPath, time) {
+  const l = logFiles(wowPath).filter((f) => !f.arch && begun(path.basename(f.file)) && !(Math.min(begun(path.basename(f.file)), f.born, f.at) >= time));
+  return { files: l.length, bytes: l.reduce((n, f) => n + f.size, 0) };
+}
+// what was read so far and didn't reach the server for good (refused): those logs are never cleared
+function keepAll(state) { for (const f of Object.values(state.files)) f.keep = 1; }
+
+// deletes the logs that are done with: the game's own files, WoW Forever's with advanced logging, read to the last byte under this
+// very name, everything in them received by the server. Nothing at all while the game runs (it keeps its log open) or when that
+// isn't known. from = only logs begun, made and last written since then (a copied folder has new creation times); 0 = older ones too.
+function clearSent(state, wowPath, { from = Infinity, running = true } = {}) {
+  const out = { files: 0, bytes: 0 };
+  if (running !== false || state.done.length || (state.batch.saved || 0) !== (state.batch.sent || 0)) return out;
+  for (const f of logFiles(wowPath)) {
+    const name = path.basename(f.file), at = begun(name);
+    if (f.arch || !at || !(Math.min(at, f.born, f.at) >= from)) continue;
+    try {
+      const s = state.files[headOf(f.file)];
+      if (!s || !s.took || s.keep || s.name !== name || s.off !== f.size) continue;
+      const st = fs.statSync(f.file);
+      if (st.size !== s.off || st.mtimeMs !== f.at) continue;          // (written to just now)
+      fs.unlinkSync(f.file);
+      out.files++; out.bytes += f.size;
+    } catch (e) { /* still open somewhere: at a later sync */ }
+  }
+  return out;
+}
+function headOf(file) {
+  const fd = fs.openSync(file, "r");
+  try {
+    const head = Buffer.alloc(HEAD);
+    return fs.readSync(fd, head, 0, HEAD, 0) < HEAD ? null : crypto.createHash("sha1").update(head).digest("hex").slice(0, 16);
+  } finally { fs.closeSync(fd); }
+}
 
 function add(batch, table, u, key) {
   const a = batch[table][u.n] || (batch[table][u.n] = {});
@@ -170,10 +222,11 @@ async function readNew(state, wowPath, { maxBytes = 512 * 1024 * 1024, now = Dat
       const id = crypto.createHash("sha1").update(head).digest("hex").slice(0, 16);
       let s = state.files[id];
       if (!s) {
-        s = state.files[id] = { off: 0, adv: false, ours: false, t: now };
-        if (state.skip && f.born < state.skip) s.off = f.size;          // the memory was lost: logs from before that count as read
+        s = state.files[id] = { off: 0, adv: false, ours: false, took: false, t: now };
+        if (state.skip && f.born < state.skip) { s.off = f.size; s.keep = 1; }          // the memory was lost: logs from before that count as read
       }
       s.t = now;
+      if (!s.name) s.name = path.basename(f.file);                      // (only the file that was read is ever cleared)
       if (s.off >= f.size) continue;
       if (left <= 0) { more = true; continue; }
       reader.adv = s.adv; reader.ours = s.ours;
@@ -187,7 +240,7 @@ async function readNew(state, wowPath, { maxBytes = 512 * 1024 * 1024, now = Dat
         const lines = text.split("\n");
         rest = lines.pop();                                             // (the game may still be writing this line)
         if (rest.length > LONGEST) rest = "";
-        for (const ln of lines) reader.line(ln);
+        for (const ln of lines) { reader.line(ln); if (reader.adv && reader.ours) s.took = true; }
         await pause();
       }
       s.off = off - rest.length; s.adv = reader.adv; s.ours = reader.ours;
@@ -229,4 +282,4 @@ function block(batch, install, imm = {}) {
   return { id, epoch: batch.epoch, saved: batch.saved, block: text, bytes: Buffer.byteLength(text), counts, entries: (counts.clog || 0) + (counts.cfact || 0), clog, cfact };
 }
 
-module.exports = { Reader, loadState, saveState, readNew, nextBatch, block, batchId, logFiles, logBytes, tenth };
+module.exports = { Reader, loadState, saveState, readNew, nextBatch, block, batchId, logFiles, logBytes, archiveBytes, usesWarcraftLogs, clearSent, keepAll, logsBefore, begun, tenth };

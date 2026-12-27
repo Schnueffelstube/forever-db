@@ -778,6 +778,46 @@ const clogTests = (async () => {
     const x = col.readBatches(lw)[0];
     check("combat log: /dbc log off reaches the app; the collector's own switches aren't sent", x.logs === false && x.recording === true && !/clogOn|clogSaid/.test(x.block), x);
   }
+  // clearing: only what was read to the end and received, never while the game runs, never the archive or anybody's own copies
+  {
+    const cw = path.join(tmp, "wowclear"), L = path.join(cw, "Logs"); fs.mkdirSync(path.join(L, "warcraftlogsarchive"), { recursive: true });
+    const p2 = (n) => String(n).padStart(2, "0"), nameAt = (ms) => { const d = new Date(ms); return `WoWCombatLog-${p2(d.getMonth() + 1)}${p2(d.getDate())}${p2(d.getFullYear() % 100)}_${p2(d.getHours())}${p2(d.getMinutes())}${p2(d.getSeconds())}.txt`; };
+    let n = 0;
+    const log = (name, dir = L, body = text) => { const f = path.join(dir, name); fs.writeFileSync(f, body.replace("07:17:13.984", "01:00:" + p2(++n) + ".000"), "latin1"); return f; };
+    const NOW = Date.now(), H = 3600000;
+    const old = log(nameAt(NOW - 30 * H)), cur = log(nameAt(NOW + H)), ar = log("Archive-" + nameAt(NOW + H), path.join(L, "warcraftlogsarchive")), ar2 = log(nameAt(NOW + H), path.join(L, "warcraftlogsarchive"));
+    const plain = log(nameAt(NOW + 2 * H), L, text.replace(/ENABLED,1/g, "ENABLED,0")), own = log("first kill - " + nameAt(NOW + H));
+    const all = [old, cur, ar, ar2, plain, own], have = () => all.map((f) => (fs.existsSync(f) ? 1 : 0)).join("");
+    let m = cl.loadState(null, NOW - H);
+    await cl.readNew(m, cw, {});
+    const go = (o) => cl.clearSent(m, cw, Object.assign({ running: false, from: 0 }, o)).files;
+    check("clear: nothing goes before it was sent", go() === 0 && have() === "111111");
+    m.batch.sent = m.batch.saved; m.done = [{}];
+    check("clear: ... nor while an older batch waits", go() === 0); m.done = [];
+    check("clear: nothing goes while the game runs or nobody knows, or without a time", go({ running: true }) === 0 && go({ running: undefined }) === 0 && go({ from: undefined }) === 0 && have() === "111111");
+    const refused = cl.loadState(JSON.parse(JSON.stringify(cl.saveState(m))), NOW); cl.keepAll(refused);
+    check("clear: what the server refused is never cleared, also after a restart and in a later batch", (() => { const r = cl.loadState(JSON.parse(JSON.stringify(cl.saveState(refused))), NOW); cl.nextBatch(r, NOW); r.done = []; return cl.clearSent(r, cw, { running: false, from: 0 }).files === 0; })());
+    check("clear: older logs are counted for the question", cl.logsBefore(cw, NOW - H).files === 1 && cl.logsBefore(cw, NOW + 9 * H).files === 3);
+    check("clear: only logs since then; not older ones though copied just now, nor logs we take nothing from, own copies, the archive", go({ from: NOW - H }) === 1 && have() === "101111");
+    fs.appendFileSync(old, "12/27/2026 more");
+    check("clear: a log with unread lines stays", go() === 0 && have() === "101111");
+    fs.appendFileSync(old, "\r\n"); await cl.readNew(m, cw, {}); m.batch.sent = m.batch.saved; m = again(m);
+    fs.copyFileSync(old, path.join(L, nameAt(NOW - 31 * H)));
+    check("clear: a second file with the same beginning isn't taken for the one that was read", go() === 1 && fs.existsSync(path.join(L, nameAt(NOW - 31 * H))) && have() === "001111");
+    check("clear: a copy of a log that was cleared brings nothing new", (await cl.readNew(m, cw, {})).news === 0);
+    const lost = cl.loadState({ broken: 1 }, Date.now() + 5000, 5), l1 = log(nameAt(NOW)); await cl.readNew(lost, cw, {});
+    fs.appendFileSync(l1, text, "latin1"); await cl.readNew(lost, cw, {}); lost.batch.sent = lost.batch.saved;
+    check("clear: a log whose beginning wasn't read (lost memory) stays", cl.clearSent(lost, cw, { running: false, from: 0 }).files === 0 && fs.existsSync(l1));
+    check("clear: Warcraft Logs is noticed by its archive or its app", cl.usesWarcraftLogs(cw, []) && !cl.usesWarcraftLogs(w + "x", [tmp, undefined]) && (fs.mkdirSync(path.join(tmp, "apps", "Warcraft Logs Uploader"), { recursive: true }), cl.usesWarcraftLogs(w + "x", [path.join(tmp, "apps")])));
+    const o41 = JSON.parse(JSON.stringify(cl.saveState(s))); o41.batch = JSON.parse(JSON.stringify(s.done[0])); o41.done = []; delete o41.since; for (const f of Object.values(o41.files)) { delete f.took; delete f.name; }
+    o41.batch.sent = o41.batch.saved; o41.batch.sentEntries = cl.block(o41.batch, "x", o41.imm).entries;
+    const u = cl.loadState(JSON.parse(JSON.stringify(o41)), 12345); o41.batch.sentEntries = undefined; const v = cl.loadState(o41, 12345);
+    check("clear: a memory of 1.0.41 is taken over; what it had refused stays", u.since === 12345 && Object.values(u.files).some((f) => f.took && !f.keep) && Object.values(v.files).every((f) => f.keep));
+  }
+  check("clear: \"delete the old ones too\" only counts for the folder it was said for", (() => {
+    const src = fs.readFileSync(path.join(__dirname, "..", "main.js"), "utf8");
+    return /settings\.clearOld === true && settings\.clearOldIn === settings\.wowPath \? 0 :/.test(src) && /clearOldIn = all \? settings\.wowPath : ""/.test(src);
+  })());
   check("combat log: no Logs folder is fine", (await cl.readNew(cl.loadState(null, T0), path.join(tmp, "nowhere"), {})).read === 0);
   // Sent.lua: the collector may switch the log on only when the app reads it
   const ws = path.join(tmp, "wowsent"), cd = path.join(ws, "Interface", "AddOns", "ForeverDB_Collector");

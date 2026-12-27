@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.0.42",
+    "date": "2026-12-27",
+    "lines": [
+      "The combat log no longer piles up: once everything in it was sent, the app deletes it at the first sync after you close the game. Only logs from now on: older ones stay, unless you switch \"Clear the log after each sync\" off and on again and choose to delete them too.",
+      "Do you upload to Warcraft Logs? Then this starts switched off, so your raid logs stay. You can switch it on in Settings."
+    ]
+  },
+  {
     "version": "1.0.41",
     "date": "2026-12-27",
     "lines": [
