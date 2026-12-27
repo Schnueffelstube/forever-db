@@ -117,7 +117,7 @@ local function forever()
   return type(v) ~= "string" or v:match("^1%.[6-9]%d") ~= nil
 end
 function C:Enabled() return D().on ~= false and forever() end
-function C:SetEnabled(v) D().on = v and true or false end
+function C:SetEnabled(v) D().on = v and true or false; if not v then C.LogStop() end end
 function C:IsHub() return D().hub ~= false end
 -- a "sink" uploads: the sync tool runs on this PC (it stamps DBCollectorSync into Sent.lua on every run)
 local function isSink()
@@ -1957,6 +1957,9 @@ local function command(msg)
     for _, l in ipairs(C.LINKS) do say(l[1] .. ": " .. l[2]) end
   elseif msg == "ah on" then d.ahscan = nil; say("auction house prices are gathered again when you open an auction house.")
   elseif msg == "ah off" then d.ahscan = false; say("auction house prices are no longer gathered.")
+  elseif msg == "log on" then C:CombatLog(true); say("the combat log is switched on for ForeverDB Sync where that app reads it.")
+  elseif msg == "log off" then say(C:CombatLog(false) and "the combat log is no longer switched on for ForeverDB."
+    or "the combat log is no longer switched on for ForeverDB. It still runs, because you or another addon started it (/combatlog stops it).")
   elseif msg == "hub on" then d.hub = nil; say("sharing is on: this collector takes other players' findings and passes them on.")
   elseif msg == "hub off" then d.hub = false; d.rpend, d.relay = {}, {}; say("this collector no longer takes other players' findings (its own are still shared).")
   else
@@ -1976,7 +1979,7 @@ local function command(msg)
     end
     say(("auction house prices: %s, %d scans of %d houses waiting to be sent%s."):format(d.ahscan == false and "off" or "on", days, houses,
       taken("ah") and " (EyeKneed scans and hands them in)" or ""))
-    say("/dbc on | off | ask | check | help | hub on | hub off | ah on | ah off")
+    say("/dbc on | off | ask | check | help | hub on | hub off | ah on | ah off | log on | log off")
   end
 end
 
@@ -2103,6 +2106,91 @@ end
 C.AuctionScanning = function() return ahScan ~= nil end
 
 ---------------------------------------------------------------------------
+-- Where creatures are: the game's own combat log (2026-12-27, Jeffrey: "make sure this collection is being done automatically")
+-- WoW Forever tells addons no position in dungeons and none of a creature anywhere, but the file Logs\WoWCombatLog*.txt has both
+-- (Advanced Combat Logging). ForeverDB Sync reads the creatures' places out of it (no names, nothing about players). So only where that
+-- app runs and says it reads the logs (DBCollectorSyncLogs in Sent.lua) the collector switches the log on; it never switches off
+-- a log somebody else started, and /combatlog typed by the player wins until the next login. (An addon that stops the log on
+-- leaving a dungeon stops ours too: after that loading screen it goes on again, or nothing outdoors would ever be learned.)
+---------------------------------------------------------------------------
+do                                       -- (its own block: a Lua file has room for 200 locals)
+local logTry, logNo, logHook = 0, nil, nil         -- D().clogOn: the log that runs is one we started (kept through a /reload)
+local function logWanted()
+  return C:Enabled() and D().clog ~= false and not logNo and isSink() and rawget(_G, "DBCollectorSyncLogs") and type(LoggingCombat) == "function"
+end
+-- (the game answers nil when asked too often - 5 times in 10 s - or right after a loading screen: once more, 12 s later, six times at most)
+local logStart
+function logStart(again)
+  if not again then logTry = 0 end
+  if not logWanted() then return end
+  local ok, on = pcall(LoggingCombat)
+  if ok and on == true then return end
+  if ok and on == false then
+    local cv = C_CVar or {}
+    local get, set = cv.GetCVar or GetCVar, cv.SetCVar or SetCVar
+    if get and set then
+      local okC, v = pcall(get, "advancedCombatLogging")
+      if okC and v ~= "1" then pcall(set, "advancedCombatLogging", "1") end
+    end
+    local okS, now_ = pcall(LoggingCombat, true)
+    if okS and now_ == true then
+      D().clogOn = true
+      if not D().clogSaid then
+        D().clogSaid = true
+        say("the game's combat log is on, so ForeverDB learns where creatures are (their places only, nothing about players). /dbc log off stops it.")
+      end
+      return
+    end
+  end
+  logTry = logTry + 1
+  if logTry < 6 and C_Timer and C_Timer.After then C_Timer.After(12, function() logStart(true) end) end
+end
+function C.LogWatch()
+  -- the player's own /combatlog: off means off for this session
+  local list = rawget(_G, "SlashCmdList")
+  if logHook or type(hooksecurefunc) ~= "function" or type(list) ~= "table" or type(rawget(list, "COMBATLOG")) ~= "function" then return end
+  logHook = pcall(hooksecurefunc, list, "COMBATLOG", function()
+    local tries = 0
+    logNo = true                                       -- (until it's known which way the player switched it)
+    local function look()
+      tries = tries + 1
+      local ok, on = pcall(LoggingCombat)
+      if ok and on == false then D().clogOn = nil
+      elseif ok and on == true then logNo = nil
+      elseif tries < 4 then C_Timer.After(12, look) end               -- (asked too often: once more later)
+    end
+    if C_Timer and C_Timer.After then C_Timer.After(2, look) end
+  end)
+end
+-- stops the log if it is ours -> false when it runs on because somebody else started it
+function C.LogStop()
+  local d = D()
+  if type(LoggingCombat) ~= "function" then return true end
+  if d.clogOn then
+    local tries = 0
+    local function stop()
+      if not D().clogOn or logWanted() then return end      -- (switched on again meanwhile)
+      tries = tries + 1
+      local ok, on = pcall(LoggingCombat, false)
+      if ok and on == false then D().clogOn = nil
+      elseif tries < 6 and C_Timer and C_Timer.After then C_Timer.After(12, stop) end      -- (asked too often: nothing changed)
+    end
+    stop()
+    return true
+  end
+  local ok, on = pcall(LoggingCombat)
+  return not (ok and on == true)
+end
+function C:CombatLog(on)
+  if on == false then D().clog = false return C.LogStop() end
+  D().clog, logNo = nil, nil
+  logStart()
+end
+function C.LogStart() logStart() end
+function C.LogLogin() D().clogOn = nil end            -- (a fresh start of the game: no log runs yet)
+end
+
+---------------------------------------------------------------------------
 -- Events
 ---------------------------------------------------------------------------
 local f = CreateFrame("Frame")
@@ -2188,7 +2276,11 @@ H.PARTY_KILL = onKill
 H.LOOT_READY = function() if not lootDone then lootReady() end end
 H.LOOT_OPENED = function() gossipClear(); pcall(runLoot); if lootDone then return end lootDone = true; onLoot() end
 H.LOOT_CLOSED = function() lootDone = false; C.LootClosed() end
-H.PLAYER_ENTERING_WORLD = function() lootDone = false; runTick() end
+H.PLAYER_ENTERING_WORLD = function(login)
+  if login == true then C.LogLogin() end
+  lootDone = false; runTick(); C.LogWatch()
+  if C_Timer and C_Timer.After then C_Timer.After(12, C.LogStart) end
+end
 H.ZONE_CHANGED_NEW_AREA = function() runTick() end
 H.CHAT_MSG_COMBAT_XP_GAIN = function(text) onXP(text) end
 H.PLAYER_XP_UPDATE = function() restedBefore = tonumber(clean(GetXPExhaustion and GetXPExhaustion())) or 0 end

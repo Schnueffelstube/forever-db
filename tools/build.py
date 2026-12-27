@@ -40,7 +40,7 @@ SPOT_NEAR = 15
 SPOT_MAX = 400            # recorded spots per map (deduplicated SPOT_NEAR apart)
 
 
-DBC_TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "gift", "lootw", "lootq", "corpse")   # DBCollectorData
+DBC_TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "gift", "lootw", "lootq", "corpse", "clog")   # DBCollectorData
 SCHEMA = 1              # meta.schema: tables addons read only gain fields within one schema (API.md)
 QUEST_LOOT_MIN = 20     # corpses looted while a quest item was needed before its rate is published (seenq, drop)
 RECENT_WEEKS = 4        # seenr: loot from the current week and the 3 before it (about the last 30 days)
@@ -427,6 +427,15 @@ def from_others(path, var):
     return var == "DBCollectorData" or "-relay-" in os.path.basename(str(path))
 
 
+OWNER_LOGS = "dbc-ownerlogs-clog.DBCollectorData"
+
+
+def ours(recs):
+    """the kept recordings (recorded/) the build uses: our own accounts' and the owner's combat logs, put there by hand with
+    tools/import_clog.py. By its exact name: a player's upload never gets into that folder (from_others, before it is kept)."""
+    return [r for r in recs if not from_others(r[0], r[1]) or os.path.basename(str(r[0])) in (OWNER_LOGS, OWNER_LOGS + ".json")]
+
+
 def load_combed(folder):
     recs = []
     if not folder or not os.path.isdir(folder):
@@ -730,7 +739,7 @@ def merge_extra(recs, agg):
     quest details, offers, reputation, subzones, encounters, rares, gathering skills, items, creature types."""
     x = {k: {} for k in ("gold", "skinl", "fishl", "fcost", "trn", "qinfo", "qoff", "qmiss", "qrep", "zsub", "enc",
                          "rare", "oskill", "itemx", "ctype", "resp", "vendx", "osummon", "zcross", "nspawn", "fpath", "froute", "zcrossDel", "zbord", "walls",
-                         "qtext", "qgreet", "de", "floors", "links", "hz", "dg", "ship", "npcok", "npcmiss")}
+                         "qtext", "qgreet", "de", "floors", "links", "hz", "dg", "ship", "npcok", "npcmiss", "clog")}
     from comb import sender_of, ship_ride
     nocoin = coinless(recs)
     if nocoin and len(recs) > 1:
@@ -779,6 +788,13 @@ def merge_extra(recs, agg):
                     e = ship_ride(e)
                     if e:
                         x["ship"].setdefault(str(int(k)), {})[(e[3], e[0])] = e
+        for npc, maps in as_dict(r.get("clog")).items():      # the combat log's places (tools/import_clog.py): {npc: {map: {"x,y": n}}}
+            for m, spots in as_dict(maps).items():
+                for xy, n in as_dict(spots).items():
+                    a = x["clog"].setdefault((int(npc), int(m)), {})
+                    p = tuple(float(v) for v in str(xy).split(","))
+                    if len(p) == 2:
+                        a[p] = a.get(p, 0) + int(n)
         for key, lst in as_dict(r.get("hz")).items():
             if not re.fullmatch(r"[co]\d+", str(key)):
                 continue
@@ -3075,7 +3091,7 @@ def main():
     # checkup (tools/comb.py, comb.yml) writes what passed to combed/, which is what the build uses
     raw = drop_relayed_uploaders(load_recordings(a.collected))
     waiting = keep_recordings([r for r in raw if from_others(r[0], r[1])], a.incoming) if a.incoming else []
-    recs = [r for r in keep_recordings([r for r in raw if not from_others(r[0], r[1])], a.keep) if not from_others(r[0], r[1])]
+    recs = ours(keep_recordings([r for r in raw if not from_others(r[0], r[1])], a.keep))
     quiet = own_quiet(recs, datetime.datetime.now(datetime.timezone.utc).timestamp())
     if quiet:
         print("::warning::our own recordings stopped: the newest entry is from %s, %d days ago - run CommandCenter-repo\\sync\\sync-recordings.ps1 on the PC" % quiet)
@@ -3129,6 +3145,7 @@ def main():
     import features
     db["npcgone"], db["npcok"] = features.presence(db, agg.get("x") or {}, agg["sp"], met=agg.get("svc") or ())
     print("NPCs: %d not at a spot of theirs, %d confirmed" % (len(db["npcgone"]), len(db["npcok"])))
+    print("combat log: %d creatures with places, %d spots; %d creatures got their first spots on a map" % features.log_spots(db, (agg.get("x") or {}).get("clog")))
     report = features.build_all(db, ui_place)
     out_dir = os.path.dirname(a.out) or "."
     os.makedirs(out_dir, exist_ok=True)

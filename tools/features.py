@@ -407,6 +407,47 @@ def recipes(db):
     return rec, {k: sorted(v) for k, v in made.items()}
 
 
+# ------------------------------------------------------------------ where creatures were, from the game's combat log
+CLOG_NEAR = 5        # yd: sightings this close are one spot
+# Questicus knows these dungeons' maps only after its start (INSTANCE_AREA, DG.Extras) and drops their `ind` lists once a creature
+# has a spot: until it's fixed there (requests-questicus R-16) their places are in cseen only
+CLOG_LATER = {2974, 2999, 3001}
+CLOG_FILL = 60       # spots a creature with none on that map gets in spw
+
+
+def log_spots(db, clog):
+    """cseen["c<npc>"] = [[map, x, y, times], ...]: places the game's own combat log had the creature at, most seen first; each
+    is a place that was logged, never an average. A creature with no spot anywhere on that map gets them in spw too - not one
+    that has map spots (spm): addons take spw before those. -> (creatures, spots, filled)"""
+    out, filled = {}, 0
+    npcs, spw, spm = db.get("npc") or {}, db.setdefault("spw", {}), db.get("spm") or {}
+    for (npc, m), spots in sorted((clog or {}).items()):
+        if not _name(_get(npcs, npc)):
+            continue
+        rows = []
+        # the place with the most sightings round it stands for them
+        near = {p: sum(n for q, n in spots.items() if (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 <= CLOG_NEAR ** 2) for p in spots}
+        for p in sorted(spots, key=lambda q: (-near[q], -spots[q], q)):
+            hit = next((r for r in rows if (p[0] - r[1]) ** 2 + (p[1] - r[2]) ** 2 <= CLOG_NEAR ** 2), None)
+            if hit:
+                hit[3] += spots[p]
+            else:
+                rows.append([m, round(p[0], 1), round(p[1], 1), spots[p]])
+        rows.sort(key=lambda r: (-r[3], r[1], r[2]))
+        key = "c%d" % npc
+        out.setdefault(key, []).extend(rows)
+        have = _get(spw, key)
+        if m in CLOG_LATER or _get(spm, key) or any(isinstance(g, list) and g and g[0] == m for g in have or ()):
+            continue
+        group = [m]
+        for r in rows[:CLOG_FILL]:
+            group += r[1:3]
+        spw[key] = list(have or ()) + [group]
+        filled += 1
+    db["cseen"] = out
+    return len(out), sum(len(v) for v in out.values()), filled
+
+
 # ------------------------------------------------------------------ zones of a key
 def zones(db, key, place):
     """{uiMap: spawn count} from world spawns (sampled) and map spots"""

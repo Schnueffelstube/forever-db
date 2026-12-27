@@ -40,6 +40,7 @@ ILVL_GAP = 15          # item level this far above the creature's level is unusu
 SPOT_MAX = 400
 HZ_N = 20              # one player's word for a standing spot counts at most this many times
 LEVEL_GAP = 3          # a level this far outside what the database has for a creature is unusual
+CLOG_SPOTS, CLOG_ALL = 400, 20000    # combat log: places of one creature on one map, and of all of them, from one recording
 HZ_FAR = 60            # yd: a player standing this far from every known spawn of what they talked to is unusual
 DG_INST, DG_ROOMS, DG_KEYS, DG_GO = 200, 120, 200, 400   # dungeon rooms (nav.dg): instances, rooms, landmarks a room, joins
 TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de",
@@ -49,6 +50,7 @@ TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "
           "lootw",                                                                                # weekly loot tallies (v8)
           "lootq",                                                                                # quest items: only corpses looted while needed
           "corpse",                                                                               # own kills, how many corpses were empty
+          "clog",                                                                                 # where creatures were, from the game's combat log
           "hz",                                                                                   # where players stood to interact (EverArrow r62)
           "dg",                                                                                   # dungeon rooms: landmarks, doors, joins (EverArrow r83)
           "froute",                                                                               # farming loops set by hand (EyeKneed r70)
@@ -437,6 +439,60 @@ class Comb:
             if keep:
                 out[k] = keep
                 self.note("ok", s, "hz", k, "", st)
+        return out or None
+
+    # ---- where creatures were, out of the game's own combat log (tools/import_clog.py, 2026-12-27)
+    def t_clog(self, tbl, s, st):
+        """{npc: {map: {"x,y": times}}} - from anyone, checked: an NPC of the database, a real map and place. A place far from
+        every spot of the server databases (spwz: spw has players' earlier ones in it, so a creature could be walked anywhere),
+        or on a map they have none for it, waits for a second player who saw it within 30 yd."""
+        out, total = {}, 0
+        spwz, real = self.db.get("spwz") or {}, {0, 1}
+        for t in ("inst", "dstat"):
+            real |= {int(m) for m in self.db.get(t) or {} if str(m).isdigit()}
+        real |= {r[0] for v in (self.db.get("spw") or {}).values() for r in as_list(v) if isinstance(r, list) and r and num(r[0])} if tbl else set()
+        for k, maps in tbl.items():
+            if not self.npc_known("c%s" % k, "clog", s, st):
+                continue
+            row, bad = {}, 0
+            for m, spots in as_dict(maps).items():
+                wait = 0
+                if not re.fullmatch(r"[0-9]{1,5}", str(m)) or int(m) not in real:
+                    bad += 1
+                    continue
+                known = [r for r in as_list(spwz.get("c%s" % k)) if isinstance(r, list) and len(r) >= 4 and r[0] == int(m)]
+                keep = {}
+                for xy, n in list(as_dict(spots).items())[:CLOG_SPOTS]:
+                    p = re.fullmatch(r"(-?\d{1,5}(?:\.\d{1,2})?),(-?\d{1,5}(?:\.\d{1,2})?)", str(xy))
+                    if not p or not num(n) or not 1 <= n <= 100000 or n != int(n):
+                        bad += 1
+                        continue
+                    x, y = round(float(p[1]), 1) + 0.0, round(float(p[2]), 1) + 0.0
+                    if abs(x) > 17100 or abs(y) > 17100 or not (x or y):
+                        bad += 1
+                        continue
+                    if total >= CLOG_ALL:
+                        break
+                    if not self.trusted(s) and not any((x - r[j]) ** 2 + (y - r[j + 1]) ** 2 <= HZ_FAR ** 2
+                                                       for r in known for j in range(1, len(r) - 2, 3)):
+                        found = self.found[("clog%s" % k, int(m))]
+                        if s not in self.blocked:
+                            found.add((x, y, s))
+                        if len({q[2] for q in found if not q[2].startswith("relay-") and (q[0] - x) ** 2 + (q[1] - y) ** 2 <= 900}) < CONFIRM:
+                            wait += 1
+                            total += 1
+                            continue
+                    keep["%g,%g" % (x, y)] = int(n) if self.trusted(s) else min(int(n), HZ_N)
+                    total += 1
+                if wait:
+                    self.note("held", s, "clog", k, "%d places on map %d over %d yd from every known spawn (needs %d players)" % (wait, int(m), HZ_FAR, CONFIRM), st)
+                if keep:
+                    row[str(int(m))] = keep
+            if bad:
+                self.note("removed", s, "clog", k, "%d impossible places" % bad, st)
+            if row:
+                out[str(int(k))] = row
+                self.note("ok", s, "clog", k, "", st)
         return out or None
 
     # ---- who is really there (EverArrow r95, R-14)

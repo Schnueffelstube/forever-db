@@ -556,6 +556,54 @@ do
     C_AuctionHouse.GetReplicateItemLink, C_AuctionHouse.GetReplicateItemTimeLeft = linkOld, tlOld
     EyeKneed = nil
   end
+  -- the game's combat log, for creatures' places (2026-12-27)
+  do
+    local state, calls, sets, cvar, limited = false, 0, {}, "0", 0
+    LoggingCombat = function(...) calls = calls + 1
+      if limited > 0 then limited = limited - 1 return nil end
+      if select("#", ...) > 0 then state = (...) and true or false; sets[#sets + 1] = state end return state end
+    C_CVar = { GetCVar = function() return cvar end, SetCVar = function(k, v) if k == "advancedCombatLogging" then cvar = v end end }
+    local oldHook, oldSlash = hooksecurefunc, SlashCmdList.COMBATLOG
+    SlashCmdList.COMBATLOG = function() state = not state end
+    hooksecurefunc = function(t, k, fn) local o = t[k]; t[k] = function(...) o(...); fn(...) end end
+    local sync, role = DBCollectorSync, DBCollectorSyncLogs
+    DBCollectorSync, DBCollectorSyncLogs = nil, nil; DBCollectorData.sink = nil
+    fire("PLAYER_ENTERING_WORLD"); advance(90)
+    check("log: never switched on without ForeverDB Sync", calls == 0)
+    DBCollectorSync = time(); fire("PLAYER_ENTERING_WORLD"); advance(90)
+    check("log: nor when the app doesn't read logs", calls == 0)
+    DBCollectorSyncLogs = 1; limited = 2; fire("PLAYER_ENTERING_WORLD"); advance(5)
+    check("log: not right after the loading screen", calls == 0)
+    for _ = 1, 6 do advance(13) end
+    check("log: on, with positions, also when the game first doesn't answer", state == true and cvar == "1" and #sets == 1 and DBCollectorData.clogSaid)
+    fire("PLAYER_ENTERING_WORLD"); advance(13)
+    check("log: left alone when it runs already", #sets == 1)
+    SlashCmdList.COMBATLOG(); advance(3); fire("PLAYER_ENTERING_WORLD"); advance(13)
+    check("log: the player's own /combatlog off wins", state == false and #sets == 1)
+    SlashCmdList.COMBATLOG(); advance(3); SlashCmdList.DBCOLLECTOR("log off"); advance(3)
+    check("log: one the player started isn't switched off", state == true and DBCollectorData.clog == false)
+    state = false; fire("PLAYER_ENTERING_WORLD"); advance(13)
+    check("log: /dbc log off stays off", state == false)
+    SlashCmdList.DBCOLLECTOR("log on"); advance(1)
+    check("log: /dbc log on", state == true and DBCollectorData.clog == nil)
+    SlashCmdList.DBCOLLECTOR("log off")
+    check("log: our own is switched off again", state == false)
+    SlashCmdList.DBCOLLECTOR("log on"); advance(1); fire("PLAYER_ENTERING_WORLD", false, true); advance(13); SlashCmdList.DBCOLLECTOR("log off")
+    check("log: ours is still ours after a /reload", state == false)
+    SlashCmdList.DBCOLLECTOR("log on"); advance(1); limited = 1; SlashCmdList.DBCOLLECTOR("log off")
+    local still = state; advance(13)
+    check("log: off is tried again when the game doesn't answer", still == true and state == false and DBCollectorData.clogOn == nil)
+    SlashCmdList.DBCOLLECTOR("log on"); advance(1); SlashCmdList.DBCOLLECTOR("off")
+    check("log: /dbc off stops it too", state == false); SlashCmdList.DBCOLLECTOR("on")
+    state = true; fire("PLAYER_ENTERING_WORLD", true, false); SlashCmdList.DBCOLLECTOR("log off")
+    check("log: a new start of the game: a running one isn't ours", state == true); state = false
+    SlashCmdList.DBCOLLECTOR("log on"); advance(1); limited = 1; SlashCmdList.COMBATLOG(); advance(3); advance(13); fire("PLAYER_ENTERING_WORLD"); advance(13)
+    check("log: /combatlog off noticed although the game didn't answer at first", state == false)
+    limited = 1000; calls = 0; SlashCmdList.DBCOLLECTOR("log on"); for _ = 1, 20 do advance(13) end
+    check("log: a game that never answers is asked six times, not for ever", calls == 6)
+    LoggingCombat, C_CVar, hooksecurefunc, SlashCmdList.COMBATLOG = nil, nil, oldHook, oldSlash
+    DBCollectorSync, DBCollectorSyncLogs = sync, role; DBCollectorData.sink, DBCollectorData.clog, DBCollectorData.clogSaid, DBCollectorData.clogOn = nil, nil, nil, nil
+  end
   -- a different rule set never shares a house
   rules[1], rules[2] = 0, 0
   check("ah: Normal realm = another house", select(1, C:AuctionHouseKey(8661)) == "Normal|Forever|6936|Neutral")
