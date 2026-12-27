@@ -28,6 +28,17 @@ const LATER_REPOS = [
   ["foreverfraddons/AltOrders", "AltOrders"],
   ["foreverfraddons/WelcomeMat", "Welcome Mat"],
   ["foreverfraddons/ItemRightClickMenu", "ItemRightClickMenu"],
+  // The Collective's addons (Jeffrey 2026-12-26: "make a repo for all of them aswell to be used in the sync tool dev portal")
+  ["foreverfraddons/AnySecond", "Any Second"],
+  ["foreverfraddons/BadIdea", "Bad Idea"],
+  ["foreverfraddons/Baseline", "Baseline"],
+  ["foreverfraddons/BlahBlah", "Blah Blah"],
+  ["foreverfraddons/BuddySystem", "Buddy System"],
+  ["foreverfraddons/CatToy", "Cat Toy"],
+  ["foreverfraddons/Convene", "Convene"],
+  ["foreverfraddons/EverybodyIn", "Everybody In"],
+  ["foreverfraddons/FreshPaint", "Fresh Paint"],
+  ["foreverfraddons/GoodHabits", "Good Habits"],
 ];
 // changes to repos already in the list, each done once (Jeffrey 2026-12-25: the new addon names, Command Center out of the portal)
 const REPO_RENAMES = [
@@ -50,6 +61,16 @@ const ABOUT = {
   "foreverfraddons/welcomemat": "A login and AFK screen laid over the game. Pick the information panels you want, move and style them, add music, camera turns and your character with an emote; share your layout with others.",
   "foreverfraddons/itemrightclickmenu": "Alt + right-click any item in your bags or in chat for a menu: open all, preview, link it, copy its name, Wowhead link, where it comes from, mark it unwanted, delete several, disenchant or pick a lock.",
   "foreverfraddons/testerfr": "For testers. The list of things to check in game for every addon: say whether each works, leave feedback, earn points. It syncs with ForeverDB Sync by itself.",
+  "foreverfraddons/anysecond": "Your cooldowns, buffs, trinkets and potions in rows, on a runway or in wings. It shows what is coming back, never what to press.",
+  "foreverfraddons/badidea": "Who the monster is after, how close everybody is to pulling it, and a warning before you do.",
+  "foreverfraddons/baseline": "Before a fight: which of your buffs, foods, elixirs and weapon buffs are missing, one click each.",
+  "foreverfraddons/blahblah": "The main chat box, redrawn: your own tabs, links you can click, copy and search, loot folded into one line, and a mark where you left off.",
+  "foreverfraddons/buddysystem": "Friends, Battle.net friends, guild and people you met lately in one window, each person once, with who is on and where.",
+  "foreverfraddons/cattoy": "A ring, a trail and your casts, right where your mouse is. Shake the mouse and it shows you where it went.",
+  "foreverfraddons/convene": "Summons for warlocks: people type 123, you click their name. See who is waiting, who is coming and who is here.",
+  "foreverfraddons/everybodyin": "Your party and raids of 10, 20 and 40, each with its own layout. Who is hurt, far, dead, summoned or not ready, at a glance.",
+  "foreverfraddons/freshpaint": "The game's own windows in one quiet look, each with its own switch. Item levels on your gear, a gear list, and a search at the vendor.",
+  "foreverfraddons/goodhabits": "Small comforts, each with its own switch: repairs, faster looting, a loot feed, one key for fishing, restocking and more.",
 };
 const about = (repo, gh) => String(ABOUT[String(repo).toLowerCase()] || (gh && gh.description) || "").replace(/\s+/g, " ").trim().slice(0, 400);
 const CACHE_MS = 30000;
