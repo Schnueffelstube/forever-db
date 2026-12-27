@@ -1,11 +1,11 @@
 # Checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-27 02:25 UTC against the published database (data cf249f80b41129e9). Only what passed goes into the next release; held entries are checked again every 30 minutes, nothing in incoming/ is ever deleted.
+Checked 2026-12-27 02:32 UTC against the published database (data cf249f80b41129e9). Only what passed goes into the next release; held entries are checked again every 30 minutes, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 58800 |
-| held (unusual ones wait for 2 players; other names and hand-drawn things are only taken from the maintainer) | 13370 |
+| kept | 58804 |
+| held (unusual ones wait for 2 players; other names and hand-drawn things are only taken from the maintainer) | 13371 |
 | removed (junk / fake) | 8 |
 | recordings checked | 78 |
 
@@ -31,7 +31,7 @@ Checked 2026-12-27 02:25 UTC against the published database (data cf249f80b41129
 | u4f815cc1a4b6 | 2235 | 75 | 0 |  |
 | u526e7d695fad | 4539 | 156 | 2 |  |
 | u61d6b1f8015a | 1133 | 24 | 0 |  |
-| u673856c8f840 | 2998 | 151 | 1 |  |
+| u673856c8f840 | 3002 | 152 | 1 |  |
 | u6dc422ef42ba | 873 | 22 | 0 |  |
 | u6f984c61879d | 1643 | 66 | 1 |  |
 | u84d7aaace3be | 5448 | 214 | 1 |  |
@@ -61,7 +61,7 @@ Checked 2026-12-27 02:25 UTC against the published database (data cf249f80b41129
 - `u93a104862cce` drun 1798091225-389 - impossible run: time inside
 - `uf32e8563464f` drun 1797963441-90 - impossible run: qc
 
-## Held (13370)
+## Held (13371)
 
 - `relay-5dmfb49rvidg` item 17404 - name 'Bière mélangée', the database says 'Blended Bean Brew'
 - `relay-5dmfb49rvidg` item 17407 - name 'Tourte à la viande maison de Graccu', the database says "Graccu's Homemade Meat Pie"
@@ -363,4 +363,4 @@ Checked 2026-12-27 02:25 UTC against the published database (data cf249f80b41129
 - `relay-fmh2tcimhii3` item 5220 - name 'Knarzklauenfangzahn', the database says 'Gnarlpine Fang'
 - `relay-fmh2tcimhii3` item 5239 - name 'Schwarzknochenzauberstab', the database says 'Blackbone Wand'
 - `relay-fmh2tcimhii3` item 5242 - name 'Glutstecken', the database says 'Cinder Wand'
-- ... and 13070 more (comb.json has them all)
+- ... and 13071 more (comb.json has them all)
