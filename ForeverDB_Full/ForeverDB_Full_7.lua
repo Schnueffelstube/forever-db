@@ -2819,7 +2819,7 @@ t[95194]={o="Seek out the SI:7 agent stationed on Theramore Isle."}
 t[95195]={o="Collect 10 Bloodied Insignias and take them to General Marcus Jonathan in Stormwind City."}
 t[95196]={o="Meet Sully McCleary in Dustwallow Marsh and learn more about your mission."}
 t[95198]={o="Use the SI:7 Disguise Kit to eavesdrop on Jaina and her inner circle at the Theramore Mage Tower."}
-t[95204]={o="Bring the Crest of Lordaeron to Oran Snakewrithe in Undercity."}
+t[95204]={d="<A weathered crest depicting the mark of Lordaeron. With so few relics left after the kingdom's fall, someone in the Undercity would be very keen to get their hands on this.>",o="Bring the Crest of Lordaeron to Oran Snakewrithe in Undercity.",rec=1}
 t[95212]={o="Collect 6 Pristine Leopard Pelts and deliver them to Amberstill Ranch."}
 t[95213]={o="Bring the Empty Powder Keg to Quarrymaster Thesten at Gol'Bolar Quarry."}
 t[95214]={o="Recover 16 Stolen Blasting Powder from the troggs east of Gol'Bolar Quarry, then return to Quarrymaster Thesten."}
@@ -2945,7 +2945,7 @@ t[95820]={o="Meet Karolek at the Kodohide Leatherworkers shop in Orgrimmar."}
 t[95821]={o="Bring the requested materials to Karolek in the Kodohide Leatherworkers shop in Orgrimmar."}
 t[95882]={o="Bring the Scoutmaster's Eye to Neza Bloodsnout in Rog'mar."}
 t[95883]={o="Collect a Tortured Soul from the nearby undead in Beren's Peril in Silverpine Forest."}
-t[95884]={o="Find the Offering Stone in Beren's Peril in Silverpine Forest."}
+t[95884]={d="<The scrap of note is mostly illegible. What is still readable, however, are notes about preparations for an offering.\n\nAn offering stone is mentioned, as well as a ritual.\n\nPerhaps you can find this offering stone nearby.>",o="Find the Offering Stone in Beren's Peril in Silverpine Forest.",rec=1}
 t[95885]={o="Use the Tortured Soul to give an offering of blood at the Offering Stone in Beren's Peril."}
 t[95912]={o="Bring the Blademaster's Banner to Ember Bladewhisper in Farholde Keep."}
 t[95913]={o="Collect 3 Coyote Pelts for Tessa Dawnbright in Farholde Keep."}
@@ -3239,7 +3239,7 @@ t[97281]={o="Bring the Dull Stormy Orb to Rezlak near Drygulch Ravine."}
 t[97282]={o="Bring 5 Charged Thunder Lizard Organs to Rezlak near Drygulch Ravine."}
 t[97284]={o="Slay Burning Blade orcs at Thunder Axe Fortress in the Desolace, then return to Vahlarriel Demonslayer at Nijel's Point."}
 t[97287]={o="Speak with the Image of Archmage Modera near Dalaran."}
-t[97288]={o="Deliver the Abominable Head to Master Apothecary Faranell within the Undercity."}
+t[97288]={d="<As the creature falls, its head comes toppling off. It seems as if it has been reattached several times, and the connection gets weaker with each reconnection.\n\nSomeone in the Undercity would know more about this unique abomination.>",o="Deliver the Abominable Head to Master Apothecary Faranell within the Undercity.",rec=1}
 t[97289]={o="Bring the Head of the Baron to the body of Othmar in the Undercity."}
 t[97290]={o="Report your findings to Master Apothecary Faranell in Undercity."}
 t[97291]={o="Collect a Toxic Skullcap from Tawny Grisette in the Trade Quarter, Blisterweed near the Herbalism Trainer, and Essence of Agony from the poison vendor in the Rogues' Quarter for Master Apothecary Faranell in Undercity."}
@@ -9938,6 +9938,7 @@ t[17081]="q"
 t[17082]="q"
 t[17598]="v"
 t[28687]="i"
+t[28989]="vr"
 t[32403]="v"
 t[32631]="v"
 t[41861]="f"
@@ -11517,7 +11518,7 @@ t["31>37"]=405
 t["31>39"]=171
 t["31>41"]=179
 t["31>49"]=693
-t["31>64"]=393
+t["31>64"]=394
 t["31>73"]=334
 t["31>79"]=274
 t["31>80"]=274
@@ -11864,6 +11865,7 @@ t["61>80"]=212
 t["64>26"]=301
 t["64>27"]=384
 t["64>28"]=153
+t["64>31"]=398
 t["64>32"]=241
 t["64>37"]=432
 t["64>39"]=391
@@ -12370,7 +12372,6 @@ t["63>72"]=918
 t["63>77"]=608
 t["63>79"]=930
 t["63>80"]=744
-t["64>31"]=415
 t["64>3242"]=316
 t["64>33"]=318
 t["64>559"]=384
