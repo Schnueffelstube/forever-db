@@ -88,6 +88,31 @@ def main():
             f.write(text)
         n += 1
     print("sync app uploads: %d fetched, %d already sent by our own sync" % (n, skipped))
+    # the owner's own Questicus recordings (QuesticusCollect), one per WoW account, sent by his app only - the server takes
+    # them from the owner's install and nobody else's (requests-sync-app R-11; the PC script that sent them stopped
+    # 2026-12-15). Named as that script named them, so they carry on in recorded/qrec-<account hash>.
+    try:
+        qrecs = json.loads(get(base + "/v1/export/qrec", key)).get("qrecs") or []
+    except Exception as e:
+        qrecs = []
+        print("::warning::the owner's Questicus recordings not fetched: %s" % str(e)[:80])
+    q = 0
+    for r in qrecs:
+        acct = str(r.get("acct") or "")
+        if not re.fullmatch(r"[0-9a-f]{12}", acct):
+            continue
+        try:
+            text = get(base + "/v1/export/qrec?" + urllib.parse.urlencode({"acct": acct}), key)
+        except Exception as e:
+            print("::warning::Questicus recording %s not fetched: %s" % (acct[:6], str(e)[:80]))
+            continue
+        if not re.match(r"QuesticusCollect\s*=\s*\{", text) or re.search(r"^(?!QuesticusCollect\b)[A-Za-z_][A-Za-z0-9_]*\s*=", text, re.M):
+            print("::warning::Questicus recording %s left out: not a single QuesticusCollect block" % acct[:6])
+            continue
+        with open(os.path.join(out, "qrec-%s.lua" % acct), "w", encoding="utf-8") as f:
+            f.write(text)
+        q += 1
+    print("the owner's Questicus recordings: %d fetched" % q)
 
 
 if __name__ == "__main__":
