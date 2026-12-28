@@ -1,11 +1,11 @@
 # Checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-28 01:01 UTC against the published database (data 73650db7b516ea00). Only what passed goes into the next release; held entries are checked again every 30 minutes, nothing in incoming/ is ever deleted.
+Checked 2026-12-28 08:01 UTC against the published database (data e78d06ee52da4e37). Only what passed goes into the next release; held entries are checked again every 30 minutes, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 62885 |
-| held (unusual ones wait for 2 players; other names and hand-drawn things are only taken from the maintainer) | 14316 |
+| kept | 63597 |
+| held (unusual ones wait for 2 players; other names and hand-drawn things are only taken from the maintainer) | 14472 |
 | removed (junk / fake) | 43 |
 | recordings checked | 81 |
 
@@ -28,22 +28,22 @@ Checked 2026-12-28 01:01 UTC against the published database (data 73650db7b516ea
 | u291dfdc68f12 | 998 | 34 | 0 |  |
 | u3f88c0b30b7f | 284 | 4 | 0 |  |
 | u4d75d9779c1b | 4780 | 120 | 0 |  |
-| u4f815cc1a4b6 | 2403 | 82 | 0 |  |
-| u526e7d695fad | 4807 | 170 | 2 |  |
+| u4f815cc1a4b6 | 2479 | 84 | 0 |  |
+| u526e7d695fad | 4971 | 171 | 2 |  |
 | u61d6b1f8015a | 1133 | 24 | 0 |  |
-| u673856c8f840 | 3216 | 171 | 1 |  |
+| u673856c8f840 | 3281 | 259 | 1 |  |
 | u6dc422ef42ba | 873 | 22 | 0 |  |
 | u6f984c61879d | 1643 | 66 | 1 |  |
-| u84d7aaace3be | 6170 | 229 | 1 |  |
+| u84d7aaace3be | 6284 | 234 | 1 |  |
 | u8c967cb1ffe0 | 1202 | 1950 | 0 |  |
-| u93a104862cce | 3869 | 3 | 3 |  |
+| u93a104862cce | 4013 | 3 | 3 |  |
 | u9d49447a6009 | 5039 | 2965 | 0 |  |
 | ua33bbe570418 | 2534 | 57 | 0 |  |
 | uaa16cc386245 | 377 | 28 | 0 |  |
 | uae51eaa1f37e | 582 | 841 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
 | ucf7276ec3c14 | 7492 | 156 | 0 |  |
-| ud6ffba990f0b | 2856 | 1877 | 0 |  |
+| ud6ffba990f0b | 3005 | 1937 | 0 |  |
 | udee98454002d | 1276 | 32 | 0 |  |
 | ue5e94c147cc3 | 1610 | 78 | 0 |  |
 | uf32e8563464f | 4702 | 4286 | 1 |  |
@@ -96,7 +96,7 @@ Checked 2026-12-28 01:01 UTC against the published database (data 73650db7b516ea
 - `ufd99585026ee` clog 251661 - 1 impossible places
 - `ufd99585026ee` clog 256935 - 1 impossible places
 
-## Held (14316)
+## Held (14472)
 
 - `relay-5dmfb49rvidg` item 17404 - name 'Bière mélangée', the database says 'Blended Bean Brew'
 - `relay-5dmfb49rvidg` item 17407 - name 'Tourte à la viande maison de Graccu', the database says "Graccu's Homemade Meat Pie"
@@ -398,4 +398,4 @@ Checked 2026-12-28 01:01 UTC against the published database (data 73650db7b516ea
 - `relay-fmh2tcimhii3` item 5137 - name 'Heller Augapfel', the database says 'Bright Eyeball'
 - `relay-fmh2tcimhii3` item 5206 - name 'Boglingwurzel', the database says 'Bogling Root'
 - `relay-fmh2tcimhii3` item 5220 - name 'Knarzklauenfangzahn', the database says 'Gnarlpine Fang'
-- ... and 14016 more (comb.json has them all)
+- ... and 14172 more (comb.json has them all)
