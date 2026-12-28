@@ -377,6 +377,7 @@ the build only stamps its version.
 - **Tests:** `tests/collector_test.lua` (a mock of the game: recording, the database check, sharing, clearing).
 | `lockpicking` | `{object: Lockpicking skill needed}` every chest / lockbox you can pick and the skill it needs (Forever client locks; opened in game wins). Same data as the old name `oskill`, kept for older addons |
 | `lockpickingByLock` | `{lock id: Lockpicking skill}` every lock the client says Lockpicking opens (Full; old name `lockpick`) |
+| `lockup` | `{lock id: {skill: [picks, points, colour]}}` how many Lockpicking attempts players made on that lock at that skill and how many gave a skill point: counted by the collector, nothing calculated. `colour` = `o` `y` `g` `x` (orange, yellow, green, grey) where it was noted. `lockpickingByLock` has what a lock needs, `chestLock` which lock an object has. A rogue sees the chance on a lock's tooltip (`ForeverDB_Collector/Lockpicking.lua`) from 30 picks near his skill on |
 | `chestLock` | `{object: lock id}` which lock a chest has (Full; old name `golock`) |
 
 ### Pathing and flight times from players (2026-12-07)

@@ -2098,6 +2098,31 @@ def feature_checks(tmp, check):
     rec_l = json.load(open(os.path.join(ROOT, "recorded", "dbc-ownerlogs-clog.DBCollectorData.json"), encoding="utf-8"))
     check("combat log: the kept file holds numbers only", sorted(rec_l) == ["cfact", "clog"] and not re.search(r"[A-Za-z]", json.dumps(rec_l["clog"]))
           and not re.search(r"[A-Za-z]{2}", json.dumps(rec_l["cfact"])) and set("".join(k for e in rec_l["cfact"].values() for k in e)) <= set(CL.KINDS))
+    # lockpicks (2026-12-28): counted by the collector, joined by the client's lock, never calculated
+    import lockdata as LD
+    db_k = {"lockpickingByLock": {"5": 1, "24": 70}, "chestLock": {"10": 5, "11": 24, "12": 99}, "iinfo": {"40": [0, 1, 0, 0, 0, 0, 5]}, "obj": {"10": ["Box"], "11": ["Chest"], "13": ["Chest"]}, "npc": {}}
+    up_k = lambda u, t: ("dbc-u%s-e1" % (u * 12 + "xdddddd"), "DBCollectorData", {"lpick": t})
+    P1 = {"o10": {"40": {"n": 5, "p": 2, "g": 5}, "41": {"n": 2, "p": 3}, "x": {"n": 1, "p": 1}, "400": {"n": 1, "p": 0}}, "o11": {"44": {"n": float("inf"), "p": 0}, "45": {"n": 20, "p": 11}, "46": {"n": 1001, "p": 0}}, "o12": {"9": {"n": 1, "p": 1}}, "k5": {"9": {"n": 1, "p": 1}}, "Bob": 5}
+    ck = CB.Comb(db_k, {}); ck.files = []
+    check("lockpicks, checkup: one player's picks wait", list(ck.run([up_k("1", P1)])[0].values())[0].get("lpick") is None)
+    ck = CB.Comb(db_k, {}); ck.files = []
+    ok_k = ck.run([up_k("1", P1), up_k("2", {"i40": {"44": {"n": 1, "p": 0}}})])[0]
+    check("lockpicks, checkup: a second player with the same lock is enough; impossible rows and unknown locks are out",
+          sorted(json.dumps((v or {}).get("lpick"), sort_keys=True) for v in ok_k.values()) == ['{"i40": {"44": {"n": 1, "p": 0}}}', '{"o10": {"40": {"g": 5, "n": 5, "p": 2}}}'])
+    ck = CB.Comb(db_k, {"combtrust": ["u111111111111"]}); ck.files = []
+    check("lockpicks, checkup: the owner's count as they are", sorted(list(ck.run([up_k("1", P1)])[0].values())[0]["lpick"]) == ["o10"])
+    ag_k = {}
+    B.merge_extra([("recorded/dbc-ownerpicks-lpick.DBCollectorData.json", "DBCollectorData", {"lpick": {"k5": {"40": {"n": 10, "p": 3}}}}),
+                   ("combed/dbc-u111111111111xdddddd-e1.DBCollectorData.json", "DBCollectorData", {"lpick": {"o10": {"40": {"n": 5, "p": 2, "g": 5}, "41": {"n": 2, "p": 0, "g": 1, "y": 1}}, "i40": {"40": {"n": 1, "p": 1}}, "o12": {"3": {"n": 1, "p": 1}}}})], ag_k)
+    ag_c = {}
+    B.merge_extra([("combed/dbc-u111111111111xdddddd-e%d.DBCollectorData.json" % i, "DBCollectorData", {"lpick": {"o10": {"40": {"n": 10, "p": 4}}}}) for i in range(1, 6)], ag_c)
+    check("lockpicks: one player's uploads together can't have more points at a skill than characters", ag_c["x"]["lpick"]["o10"][40] == {"n": 20, "p": 8})
+    n_k = F.lock_ups(db_k, ag_k["x"]["lpick"])
+    check("lockpicks: added up per lock and skill, the colour only where all agree", db_k["lockup"] == {5: {40: [16, 6, "g"], 41: [2, 0]}} and n_k == (18, 1, 6))
+    ld = LD.data(db_k)
+    check("lockpicks: the tooltip's data; a name only where every object of that name has that lock", ld == {"need": {5: 1, 24: 70}, "obj": {10: 5, 11: 24}, "item": {40: 5}, "name": {"Box": 5}, "up": {5: {40: [16, 6], 41: [2, 0]}}})
+    rec_k = json.load(open(os.path.join(ROOT, "recorded", "dbc-ownerpicks-lpick.DBCollectorData.json"), encoding="utf-8"))["lpick"]["k5"]
+    check("lockpicks: the owner's own picks are used by the build", (sum(e["n"] for e in rec_k.values()), sum(e["p"] for e in rec_k.values())) == (186, 62) and len(B.ours([("recorded/dbc-ownerpicks-lpick.DBCollectorData.json", "DBCollectorData", {})])) == 1)
     # one log, one answer: the app's reader (sync-app/lib/combatlog.js) is tested with the same file
     d_c = os.path.join(ROOT, "tests", "clog")
     want_c = json.load(open(os.path.join(d_c, "expected.json"), encoding="utf-8"))

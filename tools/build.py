@@ -40,7 +40,7 @@ SPOT_NEAR = 15
 SPOT_MAX = 400            # recorded spots per map (deduplicated SPOT_NEAR apart)
 
 
-DBC_TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "gift", "lootw", "lootq", "corpse", "clog", "cfact")   # DBCollectorData
+DBC_TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "gift", "lootw", "lootq", "corpse", "clog", "cfact", "lpick")   # DBCollectorData
 SCHEMA = 1              # meta.schema: tables addons read only gain fields within one schema (API.md)
 QUEST_LOOT_MIN = 20     # corpses looted while a quest item was needed before its rate is published (seenq, drop)
 RECENT_WEEKS = 4        # seenr: loot from the current week and the 3 before it (about the last 30 days)
@@ -428,12 +428,16 @@ def from_others(path, var):
 
 
 OWNER_LOGS = "dbc-ownerlogs-clog.DBCollectorData"
+OWNER_PICKS = "dbc-ownerpicks-lpick.DBCollectorData"      # his 186 picks from skill 36 to 100 (2026-12-28), out of his chat history
+
+
+LPICK_N, LPICK_P = 1000, 10          # lockpicks at one skill from one player: tries, points
 
 
 def ours(recs):
     """the kept recordings (recorded/) the build uses: our own accounts' and the owner's combat logs, put there by hand with
     tools/import_clog.py. By its exact name: a player's upload never gets into that folder (from_others, before it is kept)."""
-    return [r for r in recs if not from_others(r[0], r[1]) or os.path.basename(str(r[0])) in (OWNER_LOGS, OWNER_LOGS + ".json")]
+    return [r for r in recs if not from_others(r[0], r[1]) or os.path.basename(str(r[0])) in (OWNER_LOGS, OWNER_LOGS + ".json", OWNER_PICKS, OWNER_PICKS + ".json")]
 
 
 def load_combed(folder):
@@ -739,9 +743,10 @@ def merge_extra(recs, agg):
     quest details, offers, reputation, subzones, encounters, rares, gathering skills, items, creature types."""
     x = {k: {} for k in ("gold", "skinl", "fishl", "fcost", "trn", "qinfo", "qoff", "qmiss", "qrep", "zsub", "enc",
                          "rare", "oskill", "itemx", "ctype", "resp", "vendx", "osummon", "zcross", "nspawn", "fpath", "froute", "zcrossDel", "zbord", "walls",
-                         "qtext", "qgreet", "de", "floors", "links", "hz", "dg", "ship", "npcok", "npcmiss", "clog", "cfact")}
+                         "qtext", "qgreet", "de", "floors", "links", "hz", "dg", "ship", "npcok", "npcmiss", "clog", "cfact", "lpick")}
     from comb import sender_of, ship_ride
     hand = {"clog": {}, "cfact": {}}         # the owner's logs read by hand: his app reads the same files, so never added up with it
+    lp_ = {}
     nocoin = coinless(recs)
     if nocoin and len(recs) > 1:
         print("money: %d recordings without readable coin left out" % len(nocoin))
@@ -789,6 +794,19 @@ def merge_extra(recs, agg):
                     e = ship_ride(e)
                     if e:
                         x["ship"].setdefault(str(int(k)), {})[(e[3], e[0])] = e
+        for key, rows in as_dict(r.get("lpick")).items():     # lockpicks: {"o<object>" / "i<item>" / "k<lock>": {skill: {n, p, o / y / g / x}}}
+            for sk, e in as_dict(rows).items():
+                e = as_dict(e)
+                if not own_ and os.path.basename(str(path_)) not in (OWNER_PICKS, OWNER_PICKS + ".json"):
+                    # one player's uploads together: no more points at a skill than characters can have got there
+                    t = lp_.setdefault((who_, int(sk)), [0, 0])
+                    if t[0] + int(e.get("n") or 0) > LPICK_N or t[1] + int(e.get("p") or 0) > LPICK_P:
+                        continue
+                    t[0], t[1] = t[0] + int(e.get("n") or 0), t[1] + int(e.get("p") or 0)
+                a = x["lpick"].setdefault(str(key), {}).setdefault(int(sk), {})
+                for f_, n in as_dict(e).items():
+                    if is_num(n):
+                        a[f_] = a.get(f_, 0) + int(n)
         by_hand = os.path.basename(str(path_)).startswith(OWNER_LOGS)
         for npc, maps in as_dict(r.get("clog")).items():      # the combat log's places (tools/import_clog.py): {npc: {map: {"x,y": n}}}
             for m, spots in as_dict(maps).items():
@@ -3160,6 +3178,7 @@ def main():
     print("combat log: %d creatures with places, %d spots; %d creatures got their first spots on a map" % features.log_spots(db, (agg.get("x") or {}).get("clog")))
     print("combat log: health of %d creatures, spells of %d, immunities of %d, interrupts of %d, summons of %d; %d level ranges" % features.log_facts(
         db, (agg.get("x") or {}).get("cfact"), {n for n, e in agg["npc"].items() if isinstance(e[1], int) and e[1] > 0}))
+    print("lockpicking: %d picks with %d locks, %d gave a point" % features.lock_ups(db, (agg.get("x") or {}).get("lpick")))
     report = features.build_all(db, ui_place)
     out_dir = os.path.dirname(a.out) or "."
     os.makedirs(out_dir, exist_ok=True)

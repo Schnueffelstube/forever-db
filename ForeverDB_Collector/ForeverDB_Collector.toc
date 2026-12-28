@@ -15,4 +15,6 @@
 Sent.lua
 BugNews.lua
 DBCollector.lua
+LockData.lua
+Lockpicking.lua
 BugReport.lua
