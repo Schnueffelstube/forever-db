@@ -198,7 +198,7 @@
   "objects with a gap": 6,
   "quests with a gap": 96
  },
- "hash": "bb05bf290156c69a",
+ "hash": "a5f7a85dffa4431a",
  "ownQuiet": null,
  "recorded": {
   "newSpawns": 4,
@@ -212,7 +212,7 @@
    "forever": true,
    "licence": "GPL-3.0 (see LICENSE-DATA.txt)",
    "name": "questie",
-   "ref": "c573cd8",
+   "ref": "74ac48d",
    "repo": "Questie/QuestieDB",
    "title": "QuestieDB (WoW Forever)"
   },
@@ -250,7 +250,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "e9d59e0",
+   "ref": "9b9c8e2",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
