@@ -394,9 +394,13 @@ def main():
     sys.path.insert(0, os.path.join(ROOT, "tools"))
     sys.path.insert(0, os.path.join(ROOT, "tools"))
     import build as _b
-    t = {"qx": {1: [0, 0, None, None, None, None, 3], 2: [0, 0, None, None, None, None, 3], 3: [0], 4: [0, 0, [9], None, None, None, 5], 5: [0, 0, [7]]}}
-    check("chain prerequisites from 'next' links (only where none exist)",
-          _b.chain_prereqs(t) == 1 and t["qx"][3][2] == [1, 2] and t["qx"][5][2] == [7])
+    link = lambda to: [0, 0, None, None, None, None, to]
+    t = {"qx": {1: link(3), 2: link(3), 3: [0], 4: [0, 0, [9], None, None, None, 5], 5: [0, 0, [7]], 6: link(8), "8": [0], 10: link(11), 11: [0], 12: link(13), 13: [0], 14: link(15), 15: [0]},
+         "qg": {3: ["c1"], 11: ["c2"]}, "start": {"70": 8, "71": 11, "72": 13, "73": 15}, "drop": {"73": [5, 100]}, "qrw": {6: [0, 0, None, [70]], "10": [0, 0, None, [71]], 12: [0, 0, [72], None], 14: [0, 0, None, [73]]}}
+    check("chain prerequisites: only where the quest before hands out the item that starts the next; 'go and see X' is none",
+          _b.chain_prereqs(t) == 1 and t["qx"]["8"][2] == [6] and t["qx"][5][2] == [7] and all(len(t["qx"][k]) == 1 for k in (3, 11, 13, 15)))
+    t = {"qx": {"1": [0, 0, [9]], "2": [0, 0, None, [9]], "3": [0, 0, None, None, None, 4], "5": link(6), "7": [0]}, "qmiss": {q: {8: 1} for q in ("1", 2, 4, 6, 7, 99)}}
+    check("'not offered' is left out for quests that follow another one", _b.follow_up_misses(t) == 4 and sorted(t["qmiss"]) == [7, 99])
     check("quest rewards: money, XP from RewMoneyMaxLevel (/0.6 up to level 60), choice items",
           db["qrw"]["400"][:3] == [350, 2400, [5523]] and "401" not in db["qrw"])
     check("fixes.json applied (Old Rot-Chum spot + note, extra quest giver)",
@@ -1888,6 +1892,9 @@ def feature_checks(tmp, check):
                            "qgreet", "de", "floors", "links", "hz", "nspawn")}
     x12["dg"] = {"36": {"at": {"Ironclad Cove": {"n:Bobthemage": {"u1": 3}, "c5": {"u1": 3}}}}}
     B.apply_extra(d12, x12, F.known_names({"area": {1: ["Ironclad Cove", 36]}}))
+    d13, x13 = {"npc": {}, "area": {}, "spw": {}}, dict({k: {} for k in x12}, qmiss={5: {8: [1, 3]}, 6: {8: [1, 3]}, 7: {8: [1, 3], 9: [1, 2]}}, qoff={5: {8: 3}, 6: {8: 4}, 7: {8: 1, 9: 0}})
+    B.apply_extra(d13, x13, set())
+    check("'not offered' at a level where the same NPC did offer it says nothing", d13["qmiss"] == {6: {8: 3}, 7: {9: 2}}, )
     check("review 2: a name only a recording gave (a stranger's made-up NPC) doesn't vouch for idg text",
           d12["idg"] == {"36": {"at": {"Ironclad Cove": {"c5": 3}}}})
     check("review: a map spot a player added and a server spawn a player saw near by stay through spdel",
