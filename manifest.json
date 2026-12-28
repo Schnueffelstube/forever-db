@@ -1,6 +1,6 @@
 {
  "build": "2026-12-28",
- "chainPrereqs": 159,
+ "chainPrereqs": 3,
  "combed": 72,
  "counts": {
   "abord": 833,
@@ -47,7 +47,7 @@
   "gnode": 153,
   "gofish": 33,
   "gofocus": 2805,
-  "gold": 3166,
+  "gold": 3168,
   "golock": 830,
   "hol": 23,
   "hotfix": 7,
@@ -107,7 +107,7 @@
   "qgone": 55,
   "qgreet": 304,
   "qinfo": 579,
-  "qmiss": 64,
+  "qmiss": 15,
   "qnoclient": 782,
   "qrep": 3670,
   "qreplaced": 17,
@@ -134,7 +134,7 @@
   "rprice": 1517,
   "sbuild": 1,
   "secret": 0,
-  "seen": 4143,
+  "seen": 4145,
   "seenq": 2,
   "seenr": 2364,
   "seff": 4008,
@@ -152,7 +152,7 @@
   "spell": 33186,
   "spf": 34,
   "spfar": 67,
-  "spm": 9031,
+  "spm": 9032,
   "spw": 15910,
   "spwz": 15111,
   "spz": 16550,
@@ -186,9 +186,9 @@
   "zsub": 43
  },
  "dropTables": {
-  "built": 1798442748,
-  "kills": 379196,
-  "mobs": 3862,
+  "built": 1798445945,
+  "kills": 379397,
+  "mobs": 3864,
   "submissions": 352
  },
  "fixes": 122,
@@ -198,7 +198,7 @@
   "objects with a gap": 6,
   "quests with a gap": 96
  },
- "hash": "a5f7a85dffa4431a",
+ "hash": "c90c34da3603c495",
  "ownQuiet": null,
  "recorded": {
   "newSpawns": 4,
@@ -212,7 +212,7 @@
    "forever": true,
    "licence": "GPL-3.0 (see LICENSE-DATA.txt)",
    "name": "questie",
-   "ref": "74ac48d",
+   "ref": "f924518",
    "repo": "Questie/QuestieDB",
    "title": "QuestieDB (WoW Forever)"
   },
@@ -274,7 +274,7 @@
    "forever": true,
    "licence": "CC BY-SA 4.0 (data; includes Blackthornes Farmer MIT, EG Link CC BY 4.0, Everloot CC BY-SA 4.0)",
    "name": "droptables",
-   "ref": "705b542",
+   "ref": "2b1d339",
    "repo": "valcheffnet/DropTables",
    "title": "Drop Tables (WoW Forever loot counts)"
   },
