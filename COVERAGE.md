@@ -11,7 +11,7 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 
 ## Where players stood vs the database (ihz)
 
-1382 spots checked against the known spawns: 13 more than 40 yd from every known spawn of what they talked to / looted (a moved or missing spawn), 0 more than a floor (6 yd) off the known spawn height.
+1385 spots checked against the known spawns: 13 more than 40 yd from every known spawn of what they talked to / looted (a moved or missing spawn), 0 more than a floor (6 yd) off the known spawn height.
 
 | Key | Name | Continent | x | y | yd off | players |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -28,6 +28,14 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 | o2043 | Khadgar's Whisker | 0 | -1850.0 | -3047.2 | 54 | 1 |
 | c10665 | Junior Apothecary Holland | 0 | 2397.8 | 397.1 | 52 | 1 |
 | c8361 | Chepi | 1 | -1218.6 | 92.8 | 46 | 1 |
+
+## Boats and zeppelins timed by players
+
+Rides that tell when a ship was where in its round (`shipobs` in forever.json). Enough of them from several realms and weeks show whether timetables can ship (R-12).
+
+| Route | Rides | Realms |
+| --- | --- | --- |
+| 241 | 2 | 1 |
 
 ## Wanted: items nobody has shown us yet
 
