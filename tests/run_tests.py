@@ -573,8 +573,14 @@ def main():
           sp["spell"]["686"] == {"n": "Shadow Bolt", "r": "Rank 1", "d": "Sends a shadowy bolt.", "cast": 1700, "rng": [0, 30],
                                  "school": 32, "cost": 25, "gcd": 1500, "lvl": 1, "base": 1})
     check("spells: reagents and the spell focus a transmute needs", sp["spell"]["17007"]["reag"] == {"7076": 1} and sp["spell"]["17007"]["focus"] == 883)
-    check("talents and item set bonuses", sp["talent"]["1003"] == {"tab": 301, "tier": 0, "col": 1, "ranks": [1120]}
-          and sp["iset"]["203"]["bonus"] == [[3, 23046]] and sp["ttab"]["301"]["n"] == "Affliction")
+    check("talents and item set bonuses", len(sp["talent"]) == 52 and sorted(sum(e["tab"] == t for e in sp["talent"].values()) for t in (301, 302, 303)) == [16, 17, 19]
+          and sp["talent"]["105921"] == {"tab": 302, "tier": 0, "col": 0, "ranks": [sp["talent"]["105921"]["ranks"][0]] * len(sp["talent"]["105921"]["ranks"])}
+          and max(e["tier"] for e in sp["talent"].values()) == 6 and sum("pre" in e for e in sp["talent"].values()) == 8 and all(len(e["ranks"]) <= 5 for e in sp["talent"].values())
+          and sp["iset"]["203"]["bonus"] == [[3, 23046]] and sp["ttab"]["302"]["n"] == "Affliction")
+    fx_t = os.path.join(tmp, "fx-talents"); shutil.copytree(os.path.join(HERE, "fixtures", "spells"), fx_t)
+    os.remove(os.path.join(fx_t, "TraitCond.enUS.csv"))
+    r_t = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "import_spells.py"), "1.0", os.path.join(tmp, "scache"), os.path.join(tmp, "sp-none.json"), "--files", fx_t], capture_output=True, text=True)
+    check("talents: trees that don't add up are not written (the last good copy stays)", r_t.returncode != 0 and "talents:" in r_t.stderr and not os.path.exists(os.path.join(tmp, "sp-none.json")))
     check("what a spell makes, lockpicking per lock, flight costs (client)", sp["smake"] == {"3275": 1251, "1229737": 279981}
           and sp["lockpick"] == {"5": 70, "7": 175} and sp["tcost"] == {"2>4": 120, "4>2": 120})
     fb = json.load(open(os.path.join(tmp, "base.json")))
