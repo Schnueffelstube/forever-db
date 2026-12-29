@@ -2182,7 +2182,7 @@ def feature_checks(tmp, check):
     check("log data: resistance spells, chance on hit, worn auras that set a spell off", LG.data({"spell": {"1": {"ad": "Fire resistance reduced by 10."}, "2": {"ad": "x"}}, "seff": {"5": [[0, 6, 42, 9]], "6": [[0, 6, 4, 9]]},
           "ieff": {"7": [[3, 2], [5, 1], [6, 1], [4, 0]], "8": [[6, 1]]}, "ench": {"30": ["E", [1, 3], [3, 5], [7, 1]], "31": ["F"]}}) == {"res": [1], "procs": {"i7": [3, 9], "e30": [3, 9]}})
     ld_ = json.load(open(os.path.join(ROOT, "sync-app", "lib", "logdata.json")))
-    check("log data: the app's copy is filled", len(ld_["res"]) > 100 and len(ld_["procs"]) > 500)
+    check("log data: the app's copy is filled", len(ld_["res"]) > 100 and len(ld_["procs"]) > 500 and 20007 in ld_["procs"]["e1900"])
     # the checkup: every fact of another player waits for a second one; only the game's own spells, creatures and maps
     db_f = {"npc": {"7": ["Seven", None, 10, 12, 0], "8": ["Eight", None, None, None, 0]}, "spell": {"100": {}, "200": {}, "300": {}}, "inst": {"389": {}}, "nspell": {"7": {"300": ["c", 1, 2]}}}
     F1 = {"7": {"h": {"389:11:500": 99, "4242:11:500": 1, "389:0:5": 1, "389:11:x": 1}, "c": {"100": 2, "300": 1, "999": 1, "Bob": 1}, "i": {"200": 3, "0": 1}, "l": {"200": 1, "100": 4}, "k": {"100": 1}, "s": {"100:8": 1, "100:55": 1}, "z": {"1": 1}}, "555": {"c": {"100": 1}}, "8": 5}
