@@ -1,0 +1,15 @@
+name: Probe talent tables (temporary)
+on: {push: {branches: [probe-traits]}}
+permissions: {contents: write}
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          rm -rf probe; mkdir probe
+          for t in TraitTree TraitNode TraitNodeEntry TraitNodeXTraitNodeEntry TraitDefinition TraitEdge TraitCond TraitNodeXTraitCond TraitNodeGroup TraitNodeGroupXTraitNode TraitNodeGroupXTraitCond TraitCurrency TraitTreeXTraitCurrency TraitCost TraitNodeGroupXTraitCost TraitNodeEntryXTraitCond TraitSubTree SkillLineXTraitTree SkillLine SkillRaceClassInfo TraitDefinitionEffectPoints; do
+            curl -sSfL -A forever-db/1 -o probe/$t.csv "https://wago.tools/db2/$t/csv?build=1.60.1.71619" || echo "no $t"; sleep 1; done
+          wc -l probe/*
+          git config user.name probe; git config user.email probe@users.noreply.github.com
+          git add probe; git commit -qm "talent tables for a look"; git push
