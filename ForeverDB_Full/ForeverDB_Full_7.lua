@@ -3210,7 +3210,7 @@ t[97186]={o="Retrieve 20 Enriched Manna Biscuits for Nathanos Blightcaller in Ea
 t[97188]={o="Learn the Apprentice Riding skill from Binjy Featherwhistle."}
 t[97194]={o="Learn the Apprentice Riding skill from Kildar."}
 t[97196]={o="Recover The Coldbringer's Eye from Razorfen Downs."}
-t[97197]={o="Recover a Fragment of the Firelands from Blackrock Depths for Alaana Stormwalker in Mulgore."}
+t[97197]={d="Muln tells me that there is a location in the deepest depths of a place called Blackrock Mountain where the barrier between Azeroth and the elemental plane has been damaged, allowing a myriad of elemental creatures from the realm of the Firelands to escape into this reality, including giants as large as an Anchor Pylon!\n\nI'd very much like to study any fragments of material that could be gathered from one of these creatures. Would you brave the Blackrock Depths and recover a sample for me?",o="Recover a Fragment of the Firelands from Blackrock Depths for Alaana Stormwalker in Mulgore.",rec=1}
 t[97198]={o="Recover a Blackmaw Ritual Totem from Blackmaw Hold."}
 t[97200]={o="Learn the Apprentice Riding skill from Xar'ti."}
 t[97203]={o="Learn the Apprentice Riding skill from Velma Warnam."}
