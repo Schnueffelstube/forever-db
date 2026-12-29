@@ -173,7 +173,7 @@
   "spwz": 15111,
   "spz": 16550,
   "start": 719,
-  "talent": 432,
+  "talent": 467,
   "taxi": 101,
   "tcost": 313,
   "tgrid": 6,
@@ -214,7 +214,7 @@
   "objects with a gap": 6,
   "quests with a gap": 96
  },
- "hash": "66a7df8eda472a22",
+ "hash": "b76eb4fb355e1bce",
  "ownQuiet": null,
  "recorded": {
   "newSpawns": 4,
