@@ -375,6 +375,12 @@ def main():
                 lockpick[i] = num(sk) or 0
             elif i and num(ty) == 2 and num(ix) in (2, 3) and i not in glock:
                 glock[i] = ["h" if num(ix) == 2 else "m", num(sk) or 0]
+    # enchants: ench[id] = [name, [effect kind, spell], ...] (kind 1 = chance on hit, 3 = while worn, 7 = on use)
+    ench = {}
+    for r in T("SpellItemEnchantment"):
+        i = num(r.get("ID"))
+        if i:
+            ench[i] = [r.get("Name_lang") or ""] + [[num(k), num(v)] for k, v in zip(cols(r, "Effect"), cols(r, "EffectArg")) if num(k) in (1, 3, 7) and num(v)]
     # flight costs: TaxiPath -> tcost["from>to"] = copper
     tcost = {}
     for r in T("TaxiPath"):
@@ -391,7 +397,7 @@ def main():
         sys.exit("spells: %d tables could not be fetched (%s) - not written" % (len(src.failed), ", ".join(src.failed[:8])))
     with open(a.out, "w", encoding="utf-8") as f:
         json.dump({"spell": spell, "talent": talent, "ttab": ttab, "iset": iset, "sfocus": sfocus,
-                   "smake": smake, "lockpick": lockpick, "glock": glock, "tcost": tcost, "sla": sla_out,
+                   "smake": smake, "lockpick": lockpick, "glock": glock, "tcost": tcost, "ench": ench, "sla": sla_out,
                    "slagone": {str(x): 1 for x in sla_gone}, "sbuild": {"build": a.build},
                    "sobj": sobj, "isparse": isparse, "rfac": rfac, "ftrep": ftrep, "rfaci": rfaci,
                    "drule": {"rules": drule}, "ipic": ipic, "item": item_rows, "iprice": iprice_c, "iinfo": iinfo, "qclient": qclient,

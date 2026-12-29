@@ -17,4 +17,5 @@ BugNews.lua
 DBCollector.lua
 LockData.lua
 Lockpicking.lua
+Skillups.lua
 BugReport.lua
