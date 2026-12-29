@@ -1,13 +1,13 @@
 # Checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-29 10:01 UTC against the published database (data 6917e7d13e4248ed). Only what passed goes into the next release; held entries are checked again every 30 minutes, nothing in incoming/ is ever deleted.
+Checked 2026-12-29 17:58 UTC against the published database (data b76eb4fb355e1bce). Only what passed goes into the next release; held entries are checked again every 30 minutes, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 67935 |
-| held (unusual ones wait for 2 players; other names and hand-drawn things are only taken from the maintainer) | 15754 |
+| kept | 69463 |
+| held (unusual ones wait for 2 players; other names and hand-drawn things are only taken from the maintainer) | 15752 |
 | removed (junk / fake) | 59 |
-| recordings checked | 85 |
+| recordings checked | 86 |
 
 ## Senders
 
@@ -28,16 +28,16 @@ Checked 2026-12-29 10:01 UTC against the published database (data 6917e7d13e4248
 | u13260d0f8fca | 39 | 0 | 0 |  |
 | u291dfdc68f12 | 999 | 33 | 0 |  |
 | u3f88c0b30b7f | 284 | 4 | 0 |  |
-| u4d75d9779c1b | 5098 | 123 | 0 |  |
-| u4f815cc1a4b6 | 2627 | 87 | 0 |  |
-| u526e7d695fad | 5384 | 392 | 2 |  |
+| u4d75d9779c1b | 5351 | 124 | 0 |  |
+| u4f815cc1a4b6 | 2649 | 88 | 0 |  |
+| u526e7d695fad | 5387 | 394 | 2 |  |
 | u61d6b1f8015a | 1133 | 24 | 0 |  |
-| u673856c8f840 | 3607 | 392 | 1 |  |
+| u673856c8f840 | 3615 | 383 | 1 |  |
 | u6dc422ef42ba | 874 | 21 | 0 |  |
 | u6f984c61879d | 1643 | 66 | 1 |  |
-| u84d7aaace3be | 6837 | 259 | 1 |  |
+| u84d7aaace3be | 6980 | 261 | 1 |  |
 | u8c967cb1ffe0 | 1202 | 1950 | 0 |  |
-| u93a104862cce | 4160 | 3 | 3 |  |
+| u93a104862cce | 5259 | 4 | 3 |  |
 | u9d49447a6009 | 5039 | 2965 | 0 |  |
 | ua33bbe570418 | 2534 | 57 | 0 |  |
 | uaa16cc386245 | 594 | 32 | 0 |  |
@@ -114,7 +114,7 @@ Checked 2026-12-29 10:01 UTC against the published database (data 6917e7d13e4248
 - `ufd99585026ee` clog 257521 - 1 impossible places
 - `ufd99585026ee` clog 271712 - 1 impossible places
 
-## Held (15754)
+## Held (15752)
 
 - `relay-5dmfb49rvidg` item 10290 - name 'Teinture rose', the database says 'Pink Dye'
 - `relay-5dmfb49rvidg` item 10647 - name "Encre d'ingénieur", the database says "Engineer's Ink"
@@ -416,4 +416,4 @@ Checked 2026-12-29 10:01 UTC against the published database (data 6917e7d13e4248
 - `relay-5dmfb49rvidg` obj 170044 - another name, the database says 'Wooden Chair'
 - `relay-5dmfb49rvidg` obj 170045 - another name, the database says 'Wooden Chair'
 - `relay-5dmfb49rvidg` obj 175030 - another name, the database says 'Wooden Chair'
-- ... and 15454 more (comb.json has them all)
+- ... and 15452 more (comb.json has them all)

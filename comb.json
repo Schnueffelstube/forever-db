@@ -1,7 +1,7 @@
 {
  "blocked": [],
- "checked": 85,
- "combed": 76,
+ "checked": 86,
+ "combed": 77,
  "log": [
   [
    "held",
@@ -8792,6 +8792,13 @@
    "held",
    "u4d75d9779c1b",
    "item",
+   "10072",
+   "name 'Righteous Gloves of Agility', the database says 'Righteous Gloves'"
+  ],
+  [
+   "held",
+   "u4d75d9779c1b",
+   "item",
    "10077",
    "name \"Lord's Breastplate of the Gorilla\", the database says \"Lord's Breastplate\""
   ],
@@ -10164,6 +10171,13 @@
    "held",
    "u4f815cc1a4b6",
    "item",
+   "15651",
+   "name 'Merciless Crown of the Boar', the database says 'Merciless Crown'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6",
+   "item",
    "15683",
    "name 'Triumphant Girdle of the Bear', the database says 'Triumphant Girdle'"
   ],
@@ -10564,6 +10578,13 @@
    "u526e7d695fad",
    "cfact",
    "1909",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "u526e7d695fad",
+   "cfact",
+   "1933",
    "1 facts nobody else saw yet (needs 2 players)"
   ],
   [
@@ -11257,6 +11278,13 @@
    "u526e7d695fad",
    "clog",
    "1909",
+   "1 places on map 0 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "u526e7d695fad",
+   "clog",
+   "1933",
    "1 places on map 0 over 60 yd from every known spawn (needs 2 players)"
   ],
   [
@@ -13343,7 +13371,7 @@
    "u673856c8f840",
    "cfact",
    "1172",
-   "2 facts nobody else saw yet (needs 2 players)"
+   "1 facts nobody else saw yet (needs 2 players)"
   ],
   [
    "held",
@@ -13470,13 +13498,6 @@
    "cfact",
    "1693",
    "2 facts nobody else saw yet (needs 2 players)"
-  ],
-  [
-   "held",
-   "u673856c8f840",
-   "cfact",
-   "1768",
-   "1 facts nobody else saw yet (needs 2 players)"
   ],
   [
    "held",
@@ -13902,56 +13923,7 @@
    "held",
    "u673856c8f840",
    "cfact",
-   "4844",
-   "1 facts nobody else saw yet (needs 2 players)"
-  ],
-  [
-   "held",
-   "u673856c8f840",
-   "cfact",
    "5234",
-   "1 facts nobody else saw yet (needs 2 players)"
-  ],
-  [
-   "held",
-   "u673856c8f840",
-   "cfact",
-   "5652",
-   "1 facts nobody else saw yet (needs 2 players)"
-  ],
-  [
-   "held",
-   "u673856c8f840",
-   "cfact",
-   "5653",
-   "1 facts nobody else saw yet (needs 2 players)"
-  ],
-  [
-   "held",
-   "u673856c8f840",
-   "cfact",
-   "5654",
-   "1 facts nobody else saw yet (needs 2 players)"
-  ],
-  [
-   "held",
-   "u673856c8f840",
-   "cfact",
-   "5663",
-   "1 facts nobody else saw yet (needs 2 players)"
-  ],
-  [
-   "held",
-   "u673856c8f840",
-   "cfact",
-   "5664",
-   "1 facts nobody else saw yet (needs 2 players)"
-  ],
-  [
-   "held",
-   "u673856c8f840",
-   "cfact",
-   "5665",
    "1 facts nobody else saw yet (needs 2 players)"
   ],
   [
@@ -13981,13 +13953,6 @@
    "cfact",
    "6195",
    "1 facts nobody else saw yet (needs 2 players)"
-  ],
-  [
-   "held",
-   "u673856c8f840",
-   "cfact",
-   "6523",
-   "2 facts nobody else saw yet (needs 2 players)"
   ],
   [
    "held",
@@ -16541,6 +16506,13 @@
    "held",
    "u84d7aaace3be",
    "dg",
+   "289",
+   "1 names the game doesn't have (may be players)"
+  ],
+  [
+   "held",
+   "u84d7aaace3be",
+   "dg",
    "2970",
    "1 names the game doesn't have (may be players)"
   ],
@@ -17529,6 +17501,13 @@
    "u84d7aaace3be",
    "resp",
    "c11915",
+   "only seen gone / back, not timed (needs 2 players)"
+  ],
+  [
+   "held",
+   "u84d7aaace3be",
+   "resp",
+   "c12296",
    "only seen gone / back, not timed (needs 2 players)"
   ],
   [
@@ -32006,6 +31985,13 @@
    "qst",
    "99145",
    "a title from a client in another language"
+  ],
+  [
+   "held",
+   "u93a104862cce",
+   "dg",
+   "230",
+   "2 names the game doesn't have (may be players)"
   ],
   [
    "removed",
@@ -110772,18 +110758,18 @@
    "removed": 0
   },
   "u4d75d9779c1b": {
-   "held": 123,
-   "ok": 5098,
+   "held": 124,
+   "ok": 5351,
    "removed": 0
   },
   "u4f815cc1a4b6": {
-   "held": 87,
-   "ok": 2627,
+   "held": 88,
+   "ok": 2649,
    "removed": 0
   },
   "u526e7d695fad": {
-   "held": 392,
-   "ok": 5384,
+   "held": 394,
+   "ok": 5387,
    "removed": 2
   },
   "u61d6b1f8015a": {
@@ -110792,8 +110778,8 @@
    "removed": 0
   },
   "u673856c8f840": {
-   "held": 392,
-   "ok": 3607,
+   "held": 383,
+   "ok": 3615,
    "removed": 1
   },
   "u6dc422ef42ba": {
@@ -110807,8 +110793,8 @@
    "removed": 1
   },
   "u84d7aaace3be": {
-   "held": 259,
-   "ok": 6837,
+   "held": 261,
+   "ok": 6980,
    "removed": 1
   },
   "u8c967cb1ffe0": {
@@ -110817,8 +110803,8 @@
    "removed": 0
   },
   "u93a104862cce": {
-   "held": 3,
-   "ok": 4160,
+   "held": 4,
+   "ok": 5259,
    "removed": 3
   },
   "u9d49447a6009": {
