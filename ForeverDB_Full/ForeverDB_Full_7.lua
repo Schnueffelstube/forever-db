@@ -2377,7 +2377,7 @@ t[93225]={o="Acquire 5 Carved Centaur Totems by slaying centaur of any clan thro
 t[93226]={o="Bring the Totem Tote to the Magram Quartermaster at Magram Village in the Desolace to significantly increase your reputation with that clan. You must be of at least Neutral standing with the Magram Clan Centaur."}
 t[93227]={o="Bring the Totem Tote to the Gelkis Quartermaster at Gelkis Village in the Desolace to significantly increase your reputation with that clan. You must be of at least Neutral standing with the Gelkis Clan Centaur."}
 t[93269]={o="Take mail from Everlook up to Innkeeper Sebelia on the summit of Mount Hyjal."}
-t[93314]={o="Fully explore the Verdant Labyrinth, the Undergrove, and the Southern Peaks areas of Hyjal Summit."}
+t[93314]={d="<Jereman shifts her weight, her feathers bristling in anger as she clacks her beak in displeasure.>\n\nI do not know what awaits us here, but there is an overwhelming sense of wrongness about the mountain I have not felt in centuries. Having gotten a taste of the Wild King's magic first-talon however, I know he must be stopped.\n\nI only pray we have arrived in time to save the other Wild Gods who reside here.",o="Fully explore the Verdant Labyrinth, the Undergrove, and the Southern Peaks areas of Hyjal Summit.",p="The depravity I've witnessed here is enough to turn my feathers white, underwing.\n\nA single death is not nearly enough for this \"Wild King\". Those who seek power this grand seldom stop before the damage is irreversible. We must stop him.",rec=1}
 t[93317]={o="Collect 6 pieces of Windsong Crawler Meat."}
 t[93318]={o="Kill Vulgara the Insatiable in the Shen'dar Highlands and bring her head to Danarii Bellowveil."}
 t[93319]={o="Collect 10 Pilfered Windstones from the Highlands Bandits in the Shen'dar Highlands."}
@@ -9963,6 +9963,7 @@ t[214954]="vr"
 t[227853]="vr"
 t[230317]="v"
 t[230319]="v"
+t[243815]="v"
 t[243855]="vr"
 t[244512]="vt"
 t[244808]="t"
