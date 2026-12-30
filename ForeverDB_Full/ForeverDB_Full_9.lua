@@ -43536,7 +43536,7 @@ t["Normal||6945|Neutral"]={days=2,first=1798465245,firstDay="2026-12-28",last=17
 t["Normal||6947|Alliance"]={days=8,first=1796804304,firstDay="2026-12-09",last=1798134976,lastDay="2026-12-24",realm="",realmId=6947,ruleset="Normal",scans=16,side="Alliance"}
 t["Normal||6949|Horde"]={days=10,first=1796780039,firstDay="2026-12-09",last=1798322025,lastDay="2026-12-26",realm="",realmId=6949,ruleset="Normal",scans=22,side="Horde"}
 t["Normal||6949|Neutral"]={days=1,first=1797268366,firstDay="2026-12-14",last=1797268366,lastDay="2026-12-14",realm="",realmId=6949,ruleset="Normal",scans=1,side="Neutral"}
-t["PvP||6800|Alliance"]={days=20,first=1796777612,firstDay="2026-12-09",last=1798586578,lastDay="2026-12-29",realm="",realmId=6800,ruleset="PvP",scans=45,side="Alliance"}
+t["PvP||6800|Alliance"]={days=21,first=1796777612,firstDay="2026-12-09",last=1798653262,lastDay="2026-12-30",realm="",realmId=6800,ruleset="PvP",scans=46,side="Alliance"}
 t["PvP||6800|Neutral"]={days=2,first=1797275832,firstDay="2026-12-14",last=1798088244,lastDay="2026-12-24",realm="",realmId=6800,ruleset="PvP",scans=2,side="Neutral"}
 t["PvP||6801|Alliance"]={days=9,first=1797129562,firstDay="2026-12-13",last=1797819410,lastDay="2026-12-21",realm="",realmId=6801,ruleset="PvP",scans=20,side="Alliance"}
 t["PvP||6926|Horde"]={days=7,first=1798028995,firstDay="2026-12-23",last=1798587439,lastDay="2026-12-29",realm="",realmId=6926,ruleset="PvP",scans=13,side="Horde"}
@@ -43545,13 +43545,13 @@ t["PvP||6938|Horde"]={days=4,first=1796826601,firstDay="2026-12-09",last=1797440
 t["PvP||6940|Horde"]={days=14,first=1797378208,firstDay="2026-12-15",last=1798567146,lastDay="2026-12-29",realm="",realmId=6940,ruleset="PvP",scans=37,side="Horde"}
 t["PvP||6948|Horde"]={days=14,first=1797429762,firstDay="2026-12-16",last=1798627731,lastDay="2026-12-30",realm="",realmId=6948,ruleset="PvP",scans=31,side="Horde"}
 t["PvP||6948|Neutral"]={days=3,first=1798027129,firstDay="2026-12-23",last=1798329421,lastDay="2026-12-26",realm="",realmId=6948,ruleset="PvP",scans=3,side="Neutral"}
-t["RP-PvP||6936|Horde"]={days=22,first=1796789834,firstDay="2026-12-09",last=1798627736,lastDay="2026-12-30",realm="",realmId=6936,ruleset="RP-PvP",scans=124,side="Horde"}
+t["RP-PvP||6936|Horde"]={days=22,first=1796789834,firstDay="2026-12-09",last=1798652265,lastDay="2026-12-30",realm="",realmId=6936,ruleset="RP-PvP",scans=126,side="Horde"}
 t["RP-PvP||6936|Neutral"]={days=2,first=1797658041,firstDay="2026-12-19",last=1797819386,lastDay="2026-12-21",realm="",realmId=6936,ruleset="RP-PvP",scans=2,side="Neutral"}
-t["RP-PvP||6943|Alliance"]={days=15,first=1797202131,firstDay="2026-12-13",last=1798580701,lastDay="2026-12-29",realm="",realmId=6943,ruleset="RP-PvP",scans=31,side="Alliance"}
-t["RP-PvP||6943|Neutral"]={days=4,first=1797204302,firstDay="2026-12-13",last=1798491495,lastDay="2026-12-28",realm="",realmId=6943,ruleset="RP-PvP",scans=5,side="Neutral"}
+t["RP-PvP||6943|Alliance"]={days=16,first=1797202131,firstDay="2026-12-13",last=1798637345,lastDay="2026-12-30",realm="",realmId=6943,ruleset="RP-PvP",scans=32,side="Alliance"}
+t["RP-PvP||6943|Neutral"]={days=5,first=1797204302,firstDay="2026-12-13",last=1798638886,lastDay="2026-12-30",realm="",realmId=6943,ruleset="RP-PvP",scans=6,side="Neutral"}
 t["Roleplay||6944|Alliance"]={days=3,first=1797167463,firstDay="2026-12-13",last=1797335959,lastDay="2026-12-15",realm="",realmId=6944,ruleset="Roleplay",scans=4,side="Alliance"}
 t["Roleplay||6944|Neutral"]={days=1,first=1797201224,firstDay="2026-12-13",last=1797201224,lastDay="2026-12-13",realm="",realmId=6944,ruleset="Roleplay",scans=1,side="Neutral"}
-t["Roleplay||7055|Alliance"]={days=20,first=1796875554,firstDay="2026-12-10",last=1798593960,lastDay="2026-12-30",realm="",realmId=7055,ruleset="Roleplay",scans=39,side="Alliance"}
+t["Roleplay||7055|Alliance"]={days=20,first=1796875554,firstDay="2026-12-10",last=1798651012,lastDay="2026-12-30",realm="",realmId=7055,ruleset="Roleplay",scans=40,side="Alliance"}
 t["Roleplay||7055|Neutral"]={days=1,first=1796935440,firstDay="2026-12-10",last=1796935440,lastDay="2026-12-10",realm="",realmId=7055,ruleset="Roleplay",scans=1,side="Neutral"}
 end)()
 D.ahprice = D.ahprice or {}

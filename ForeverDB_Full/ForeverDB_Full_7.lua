@@ -814,7 +814,7 @@ t[8152]={c="These are dark tidings, indeed.\n\nNot a pretty sight for you to see
 t[8153]={c="You must possess keen sight and great patience to have obtained these. Well done.",d="The courser wears the mightiest antlers in the known lands.  Such antlers are used to defend the courser, goring an attacker and often damaging the points.  Perfect, natural antlers are the sign of an animal spirit with supreme confidence.$b$bTo hold such antlers will bestow the same confidence in you.$b$bHunt the mosshoof courser, find the perfect antlers and bring them to me.",o="Bring a pair of Perfect Courser Antlers to Ogtinc in Azshara.  Ogtinc resides atop the cliffs northeast of the Ruins of Eldarath.",p="Have you found the antlers?"}
 t[8154]={c="You got the Mark! Great job! I'll send the ressources to our quartermasters, who can quickly disperse them to our troops.$B$BThank you, $N. Indeed, performing successful missions like the one you achieved are how wars are truly won.",d="War must be fought with soldiers, any soldier will tell you.  They'll also say that a battle fought with poor gear or on an empty stomach is lost before it starts!$B$BThat is why Arathi Basin is important.  There are key areas in the basin that hold essential resources.  Metals, weapons, food, lumber - all are needed, and all can be gained there.$B$BThat is what I want from you, $N.  Enter Arathi Basin, win the battle by holding more bases than the enemy, and return to me with a Mark of Honor.",o="Win the battle for Arathi Basin, get an Arathi Resource Crate, and return it to Sergeant Maclear at Refuge Pointe.",p="Do you have the Marks of Honor, $N? The League of Arathor can't fight a decent battle without them..."}
 t[8155]={c="You got the Mark! Great job! I'll send the ressources to our quartermasters, who can quickly disperse them to our troops.$B$BThank you, $N. Indeed, performing successful missions like the one you achieved are how wars are truly won.",d="War must be fought with soldiers, any soldier will tell you.  They'll also say that a battle fought with poor gear or on an empty stomach is lost before it starts!$B$BThat is why Arathi Basin is important.  There are key areas in the basin that hold essential resources.  Metals, weapons, food, lumber - all are needed, and all can be gained there.$B$BThat is what I want from you, $N.  Enter Arathi Basin, win the battle by holding more bases than the enemy, and return to me with a Mark of Honor.",o="Win the battle for Arathi Basin, get an Arathi Resource Crate, and return it to Sergeant Maclear at Refuge Pointe.",p="Do you have the Marks of Honor, $N? The League of Arathor can't fight a decent battle without them..."}
-t[8156]={c="You got the Mark! Great job! I'll send the ressources to our quartermasters, who can quickly disperse them to our troops.$B$BThank you, $N. Indeed, performing successful missions like the one you achieved are how wars are truly won.",d="War must be fought with soldiers, any soldier will tell you.  They'll also say that a battle fought with poor gear or on an empty stomach is lost before it starts!$B$BThat is why Arathi Basin is important.  There are key areas in the basin that hold essential resources.  Metals, weapons, food, lumber - all are needed, and all can be gained there.$B$BThat is what I want from you, $N.  Enter Arathi Basin, win the battle by holding more bases than the enemy, and return to me with a Mark of Honor.",o="Win the battle for Arathi Basin, get an Arathi Basin Mark of Honor, and return it to Sergeant Maclear at Refuge Pointe.",p="Do you have the Marks of Honor, $N? The League of Arathor can't fight a decent battle without them..."}
+t[8156]={c="You got the Mark! Great job! I'll send the ressources to our quartermasters, who can quickly disperse them to our troops.$B$BThank you, $N. Indeed, performing successful missions like the one you achieved are how wars are truly won.",d="War must be fought with soldiers, any soldier will tell you.  They'll also say that a battle fought with poor gear or on an empty stomach is lost before it starts!$B$BThat is why Arathi Basin is important.  There are key areas in the basin that hold essential resources.  Metals, weapons, food, lumber - all are needed, and all can be gained there.$B$BThat is what I want from you, $N.  Enter Arathi Basin, win the battle by holding more bases than the enemy, and return to me with a Mark of Honor.",o="Win the battle for Arathi Basin, get an Arathi Resource Crate, and return it to Sergeant Maclear at Refuge Pointe.",p="Do you have the Marks of Honor, $N? The League of Arathor can't fight a decent battle without them..."}
 t[8157]={c="Very good. I will get these to our quartermasters immediately, and a commendation for your actions will be sent to my superiors.$B$BOnce again, thank you $N. Your contributions to our struggles are noticed by footman and field marshal alike.",d="War must be fought with soldiers, any soldier will tell you. They'll also say that a battle fought with poor gear or on an empty stomach is lost before it starts!$B$BThat is why Arathi Basin is important. There are key areas in the basin that hold essential resources. Metals, weapons, food, lumber - all are needed, and all can be gained there.$B$BThat is what I want from you, $N. Enter Arathi Basin, win the battle by holding more bases than the enemy, and return to me with a crate of resources.",o="Win the battle for Arathi Basin, get an Arathi Resource Crate, and return it to Sergeant Maclear at Refuge Pointe.",p="$N, the League of Arathor has a standing mission for you to reenter Arathi Basin, procure more resource crates and bring them to me."}
 t[8158]={c="Very good. I will get these to our quartermasters immediately, and a commendation for your actions will be sent to my superiors.$B$BOnce again, thank you $N. Your contributions to our struggles are noticed by footman and field marshal alike.",d="War must be fought with soldiers, any soldier will tell you. They'll also say that a battle fought with poor gear or on an empty stomach is lost before it starts!$B$BThat is why Arathi Basin is important. There are key areas in the basin that hold essential resources. Metals, weapons, food, lumber - all are needed, and all can be gained there.$B$BThat is what I want from you, $N. Enter Arathi Basin, win the battle by holding more bases than the enemy, and return to me with a crate of resources.",o="Win the battle for Arathi Basin, get an Arathi Resource Crate, and return it to Sergeant Maclear at Refuge Pointe.",p="$N, the League of Arathor has a standing mission for you to reenter Arathi Basin, procure more resource crates and bring them to me."}
 t[8159]={c="Very good. I will get these to our quartermasters immediately, and a commendation for your actions will be sent to my superiors.$B$BOnce again, thank you $N. Your contributions to our struggles are noticed by footman and field marshal alike.",d="War must be fought with soldiers, any soldier will tell you. They'll also say that a battle fought with poor gear or on an empty stomach is lost before it starts!$B$BThat is why Arathi Basin is important. There are key areas in the basin that hold essential resources. Metals, weapons, food, lumber - all are needed, and all can be gained there.$B$BThat is what I want from you, $N. Enter Arathi Basin, win the battle by holding more bases than the enemy, and return to me with a crate of resources.",o="Win the battle for Arathi Basin, get an Arathi Resource Crate, and return it to Sergeant Maclear at Refuge Pointe.",p="$N, the League of Arathor has a standing mission for you to reenter Arathi Basin, procure more resource crates and bring them to me."}
@@ -1814,8 +1814,7 @@ t[78091]={o="Collect 14 Summoner's Salt from Blackrock Summoners in Redridge Mou
 t[78092]={o="Gather 12 Motes of Mannoroth from demons in Ashenvale. Bring them along with the Orb of Althalaxx to the Spear of Mannoroth at Demon Fall Canyon."}
 t[78093]={o="Return the Orb Shards to Delgren."}
 t[78127]={c="Thank you, $N. Our knowledge expands through your efforts.\n\nIf you discover more magical works that might benefit the library, please bring them to me.",p="Have you brought something to add to our collection?",rec=1}
-t[78142]={c="Thank you, $N. Our knowledge expands through your efforts.\n\nIf you discover more magical works that might benefit the library, please bring them to me.",o="Bring Bewitchments and Glamours to Garion Wendell in Stormwind City or Owen Thadd in the Undercity.",p="Have you brought something to add to our collection?",rec=1}
-t[78147]={o="Bring Crimes Against Anatomy to Garion Wendell in Stormwind City or Owen Thadd in the Undercity."}
+t[78142]={c="Thank you, $N. Our knowledge expands through your efforts.\n\nIf you discover more magical works that might benefit the library, please bring them to me.",p="Have you brought something to add to our collection?",rec=1}
 t[78150]={o="You will need to hand in 10 books to complete this quest, however you can hand 1 in at any time."}
 t[78261]={o="Find The Horn of Xelthos inside of Shadowfang Keep. Then, return it to C's dead drop near Pyrewood Village. You must complete the job alone."}
 t[78270]={o="Find The Horn of Xelthos inside of Shadowfang Keep. Then, return it to C's dead drop near Pyrewood Village."}
@@ -1829,8 +1828,6 @@ t[78917]={o="Bring the Blackfathom Pearl to Bashana Runetotem in Thunder Bluff."
 t[79007]={o="Charred remains of the note serve as your only guide."}
 t[79008]={o="Charred remains of the note serve as your only guide."}
 t[79090]={o="Bring the Warsong Outrider Mark to Felore Moonray, Priestess of the Moon, at the Moonwell base in Ashenvale."}
-t[79091]={o="Bring Archmage Antonidas: The Unabridged Autobiography to Garion Wendell in Stormwind City."}
-t[79093]={o="Bring Rumi of Gnomeregan: The Collected Works to Garion Wendell in Stormwind or Owen Thadd in the Undercity."}
 t[79097]={c="Thank you, $N. Our knowledge expands through your efforts.\n\nIf you discover more magical works that might benefit the library, please bring them to me.",p="Have you brought something to add to our collection?",rec=1}
 t[79098]={o="Bring the Silverwing Sentinel Charm to Kazragore, Far Seer, at the Bonfire base in Ashenvale."}
 t[79192]={o="You tear the note from the plank and read the scrawled writing."}
@@ -1851,7 +1848,6 @@ t[79482]={o="Locate the Smokywood Pastures investigator that has gone missing in
 t[79483]={o="Locate the Smokywood Pastures investigator that has gone missing in the snowy regions of the Alterac Mountains."}
 t[79492]={o="Find Metzen the Reindeer. Use the notes provided to you for clues as to where he is being held. When you find Metzen, have the Pouch of Reindeer Dust in your possession so you can sprinkle some of the dust on him; this should free Metzen from his bonds of captivity. Return the Pouch of Reindeer Dust to Wulmort Jinglepocket in Ironforge once Metzen is freed."}
 t[79495]={o="Find Metzen the Reindeer. Use the notes provided to you for clues as to where he is being held. When you find Metzen, have the Pouch of Reindeer Dust in your possession so you can sprinkle some of the dust on him; this should free Metzen from his bonds of captivity. Return the Pouch of Reindeer Dust to Kaymard Copperpinch in Orgrimmar once Metzen is freed."}
-t[79535]={o="Bring Basilisks: Should Petrification be Feared? to Garion Wendell in Stormwind or Owen Thadd in the Undercity."}
 t[79536]={o="You will need to hand in 20 books to complete this quest, however you can hand 1 in at any time."}
 t[79624]={o="Find an ogre who can read the Illegible Recipe."}
 t[79677]={o="Gather the ingredients for Skonk's dish, then bring them to him in Arathi Highlands"}
@@ -1861,12 +1857,8 @@ t[79939]={o="Recover clues about the recent battle at Mannoroc Coven, and return
 t[79940]={o="Speak with Katherine the Pure and learn more about the broken hammer."}
 t[79945]={o="Bring the Orders from the Grand Crusader back to Katherine the Pure."}
 t[79946]={o="Speak with Katherine to learn more about Aeonas, and then find him in the Scarlet Monastery."}
-t[79947]={c="Thank you, $N. Our knowledge expands through your efforts.\n\nIf you discover more magical works that might benefit the library, please bring them to me.",o="Bring Geomancy: The Stone-Cold Truth to Garion Wendell in Stormwind or Owen Thadd in the Undercity.",p="Have you brought something to add to our collection?",rec=1}
-t[79948]={o="Bring Defensive Magics 101 to Garion Wendell in Stormwind or Owen Thadd in the Undercity."}
-t[79949]={o="Bring A Web of Lies: Debunking Myths and Legends to Garion Wendell in Stormwind or Owen Thadd in the Undercity."}
-t[79950]={o="Bring Demons and You to Garion Wendell in Stormwind or Owen Thadd in the Undercity."}
-t[79951]={o="Bring Mummies: A Guide to the Unsavory Undead to Garion Wendell in Stormwind or Owen Thadd in the Undercity."}
-t[79952]={c="Thank you, $N. Our knowledge expands through your efforts.\n\nIf you discover more magical works that might benefit the library, please bring them to me.",o="Bring RwlRwlRwlRwl! to Garion Wendell in Stormwind or Owen Thadd in the Undercity.",p="Have you brought something to add to our collection?",rec=1}
+t[79947]={c="Thank you, $N. Our knowledge expands through your efforts.\n\nIf you discover more magical works that might benefit the library, please bring them to me.",p="Have you brought something to add to our collection?",rec=1}
+t[79952]={c="Thank you, $N. Our knowledge expands through your efforts.\n\nIf you discover more magical works that might benefit the library, please bring them to me.",p="Have you brought something to add to our collection?",rec=1}
 t[79963]={o="Heal Aeonas."}
 t[79970]={o="Meet Aeonas at the Cathedral of Light in Stormwind."}
 t[79974]={o="Dusting off a messenger bag emerging from the soil, you find a parchment nestled among the supplies."}
@@ -1946,13 +1938,8 @@ t[81900]={o="Find an expert on the beasts of the Blasted Lands."}
 t[81917]={o="Bring 5 infernal chain links to Bloodmage Lynnore in the Blasted Lands"}
 t[81919]={o="Bring the fel lifeblood of Calefactus the Unleashed to Bloodmage Lynnore in the Blasted Lands"}
 t[81924]={o="Prove yourself to the guardian spirits of Feralas, Azshara, and the Hinterlands, then return to Tyrisius in Feralas."}
-t[81947]={o="Bring Sanguine Sorcery to Garion Wendell in Stormwind or Owen Thadd in the Undercity."}
-t[81949]={o="Bring Legends of the Tidesages to Garion Wendell in Stormwind or Owen Thadd in the Undercity."}
-t[81952]={c="Thank you, $N. Our knowledge expands through your efforts.\n\nIf you discover more magical works that might benefit the library, please bring them to me.",o="Bring Everyday Etiquette to Garion Wendell in Stormwind or Owen Thadd in the Undercity.",p="Have you brought something to add to our collection?",rec=1}
-t[81953]={c="Thank you, $N. Our knowledge expands through your efforts.\n\nIf you discover more magical works that might benefit the library, please bring them to me.",o="Bring Stonewrought Design to Garion Wendell in Stormwind or Owen Thadd in the Undercity.",p="Have you brought something to add to our collection?",rec=1}
-t[81954]={o="Bring Venomous Journeys to Garion Wendell in Stormwind or Owen Thadd in the Undercity."}
-t[81955]={o="Bring A Mind of Metal to Garion Wendell in Stormwind or Owen Thadd in the Undercity."}
-t[81956]={o="Bring the Conjurer's Codex to Garion Wendell in Stormwind or Owen Thadd in the Undercity."}
+t[81952]={c="Thank you, $N. Our knowledge expands through your efforts.\n\nIf you discover more magical works that might benefit the library, please bring them to me.",p="Have you brought something to add to our collection?",rec=1}
+t[81953]={c="Thank you, $N. Our knowledge expands through your efforts.\n\nIf you discover more magical works that might benefit the library, please bring them to me.",p="Have you brought something to add to our collection?",rec=1}
 t[82062]={o="Speak with the Rugged Traveler."}
 t[82068]={o="Complete a Nightmare Incursion mission in Feralas or Hinterlands and then report to Field Captain Korlian or Field Captain Arunnel."}
 t[82084]={o="Track down and collect the spellbook materials requested by the librarian."}
@@ -2308,7 +2295,6 @@ t[92752]={o="Return to Alba Fairmoon in Westfall."}
 t[92753]={o="Find the forge hidden in the Deadmines, and plant the Extra-Destructive Explosives nearby. Then, meet up with Alba Fairmoon at the Deadmines exit."}
 t[92754]={o="Maintain your reputation with the Magram, and bring 3 Greater Shadow Protection Potions to Mirda in the Magram Village in Desolace."}
 t[92755]={o="Maintain your reputation with the Gelkis, and bring 3 Greater Mystic Essences to Halea in the Gelkis Village in Desolace."}
-t[92812]={o="Bring 5 Carved Centaur Totems to Molkar, the Gelkis Clan Quartermaster in Desolace."}
 t[92814]={o="Maintain your reputation with the Gelkis, and bring a White Bandit Mask to Molkar in the Gelkis Village in Desolace."}
 t[92817]={o="Maintain your reputation with the Gelkis, and bring a Barbaric Harness to Talra in the Gelkis Village in Desolace."}
 t[92818]={o="Maintain your reputation with the Magram, and bring 2 Massive Iron Axes to Grolkar in the Magram Village in Desolace."}
@@ -2870,6 +2856,7 @@ t[95330]={o="Deliver Cassandra's surplus farm goods to Halligan Turner at Turner
 t[95349]={o="Take the skycutter ship from Zephras Isle to Mulgore and speak with Alaana Stormwalker when you arrive."}
 t[95350]={o="Travel to Orgrimmar and speak with Thrall in the Valley of Wisdom."}
 t[95359]={o="Find a master engineer willing to teach you how to craft this legendary ritual component."}
+t[95374]={o="Bring Hexxed Cloth to Geenia Sunshadow in Nighthaven."}
 t[95378]={o="Retrieve the bones of Frezzlie Popwhiz, Tyaeha Darkoath and Dazka Shadowsleep."}
 t[95379]={o="Slay Brashann Grimdark and search his body for his soulstone."}
 t[95380]={o="Gather 8 Fel-Slime Ooze."}
@@ -3245,7 +3232,6 @@ t[97279]={c="Thank you for returning these weapons, $N. I will get to work repai
 t[97281]={o="Bring the Dull Stormy Orb to Rezlak near Drygulch Ravine."}
 t[97282]={o="Bring 5 Charged Thunder Lizard Organs to Rezlak near Drygulch Ravine."}
 t[97284]={o="Slay Burning Blade orcs at Thunder Axe Fortress in the Desolace, then return to Vahlarriel Demonslayer at Nijel's Point."}
-t[97286]={o="Speak with the librarian to be granted research access to the library."}
 t[97287]={o="Speak with the Image of Archmage Modera near Dalaran."}
 t[97288]={c="Oho! I believe I know this head. A cruel joke by our Dark Lady. A delicious one at that.\n\nI think I have a use for this.",d="<As the creature falls, its head comes toppling off. It seems as if it has been reattached several times, and the connection gets weaker with each reconnection.\n\nSomeone in the Undercity would know more about this unique abomination.>",o="Deliver the Abominable Head to Master Apothecary Faranell within the Undercity.",p="What have we here?",rec=1}
 t[97289]={c="<The body twitches to life, panicking as it relives its final moments.>\n\nYou...",d="We craft abomination heads all the time, but this one is special. It belonged to a Grand Marshal of the Alliance once. A particularly unpleasant one. Othmar, I believe its name was. The Dark Lady had the pleasure of dispatching this one herself.\n\nOoh the secrets it could tell if it could talk. And it can! If we reattach it to an appropriate host.\n\nGo ahead and place it next to the available body in the next room. But don't attach it. Not yet.",o="Bring the Head of the Baron to the body of Othmar in the Undercity.",p="<The abomination remains lifeless without a head to control it.>",rec=1}
@@ -3435,7 +3421,6 @@ t[98340]={o="Speak with Dendrite Starblaze in the village of Nighthaven, Moongla
 t[98341]={o="Seek out the Avatar of Saeyleenan in the southern part Moonglade and learn what it has to share with you about the nature of the windborne cat."}
 t[98342]={o="Recover the Relic of the Fang, Relic of the Claw, and Relic of the Silent Shadow from the Stormrage Barrow Den, and return them to the Great Cat Spirit."}
 t[98362]={o="Return to Thunder Bluff and speak with Turak Runetotem on the Elder Rise."}
-t[98372]={o="Examine the body of the fallen Night Watch Guard in Duskwood."}
 t[98386]={o="Slay 12 Greater Tarantulas and destroy 6 Tarantula Eggs in Alther's Mill for Foreman Oslow in Redridge."}
 t[98387]={o="Bring 8 Stolen Weapons and 10 Blackrock Supplies to Marshal Marris in Lakeshire."}
 t[98389]={c="May this help Executor Arren and so many others see our true nature. Much like in our past lives, we live to serve our people--to protect them with the gifts the Light provides us.\n\nThey will see in time that we are just as valuable to the Dark Lady's plans as any other.\n\nLight be with you.",d="Greetings, $c. Yes, I am a paladin. Not even death can stop the Light.\n\nThis is something my kind have in common with all Forsaken--we have overcome what the living view as their end. However, some even among our own fear us; they suspect we will smite them as some monstrosity.\n\nIn truth, our relationship with undeath is complex, but I am not here to hurt our own. Help me show the others this. Venture to Night's Web Hollow to the northwest and free the freshly raised fools trapped by the spiders there.",o="Free 6 Webbed Victims in Night's Web Hollow for Aramis Hammerhand in Deathknell.",rec=1}
@@ -3573,7 +3558,6 @@ t[99234]={o="Speak with Griniblix the Spectator above the Maul in Dire Maul."}
 t[99257]={o="Slay a Decrepit Pylon Protector for their Depleted Crystal Heart and bring it to Historian Biraxas within the temple of Shen'dralas."}
 t[99258]={o="Throw the Depleted Crystal Heart into an Unstable Mana Rift. Return to Historian Biraxas within the temple of Shen'dralas with proof of success or failure."}
 t[99260]={o="Speak with Elaadrin Evengale in Valanaar."}
-t[99267]={o="Examine the body of the fallen Night Watch Guard in Duskwood once more."}
 t[99326]={o="Inspect the riding horses to choose your first mount."}
 t[99366]={o="Inspect the armored riding horses to choose your epic mount."}
 t[99367]={o="Inspect the armored riding horses to choose your epic mount."}
@@ -3630,6 +3614,7 @@ t["c1239"]="If you're willing to endure tales that will shiver your timbers and 
 t["c1254"]="Troggs! I swear the gods put them in this land only to torment me! Four inches deeper into the mines, then two feet back from the troggs!"
 t["c1267"]="Welcome to the Thunderbrew Distillery, founded by dear ol' pappy, Arkilus Thunderbrew.  I've been keeping the place running ever since my older brother, Grimbooze, disappeared in a drunken haze a few harvests ago."
 t["c1284"]="My blessings go to you, $c, and I pray they may guide and protect you during these times of trouble.  Be vigilant, but remain hopeful for peace, for hope is our greatest weapon against the darkness."
+t["c13417"]="The spirits have guided you to me. How may I be of service?"
 t["c13418"]="Be sure to tell Greatfather Winter what secret surprise you'd like to get this Winter Veil!"
 t["c13429"]="Don't let the jingle of the bells take away from the jingle in your pocket!  Buy Smokywood Pastures treats for your Winter Veil festivities!"
 t["c1343"]="Well, if it isn't a young, bristling $c, no doubt drawn here by talk of my exploits in fields of battle!$B$BNo time for stories now, for there are great, important deeds that need doing!  So if you're looking for glory, then luck shines on you today..."
@@ -10017,6 +10002,7 @@ t[256389]="v"
 t[256400]="v"
 t[256571]="v"
 t[256575]="v"
+t[256629]="vr"
 t[256655]="t"
 t[256657]="vr"
 t[256658]="t"
@@ -11525,7 +11511,7 @@ t["2>43"]=508
 t["2>45"]=176
 t["2>5"]=114
 t["2>6"]=259
-t["2>66"]=506
+t["2>66"]=507
 t["2>67"]=563
 t["2>7"]=343
 t["2>71"]=157
@@ -11959,7 +11945,7 @@ t["65>73"]=817
 t["65>79"]=776
 t["65>80"]=417
 t["66>12"]=481
-t["66>14"]=85
+t["66>14"]=86
 t["66>16"]=138
 t["66>19"]=662
 t["66>2"]=432

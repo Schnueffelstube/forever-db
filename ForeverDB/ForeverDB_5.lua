@@ -100,9 +100,9 @@ t[79]={6,6,6,2}
 t[80]={3,3,3,2}
 t[92]={0,nil,nil,16}
 t[94]={3,1,7,97}
-t[95]={11,3,24,573}
+t[95]={11,3,24,576}
 t[97]={7,2,14,136}
-t[98]={31,7,54,114}
+t[98]={26,7,54,142}
 t[99]={2,2,2,1}
 t[100]={8,17,17,3}
 t[103]={3,3,3,1}
@@ -115,7 +115,7 @@ t[118]={0,nil,nil,2}
 t[121]={19,5,38,208}
 t[122]={26,7,54,435}
 t[123]={7,7,7,1}
-t[124]={17,5,38,316}
+t[124]={17,5,38,324}
 t[125]={44,39,46,3}
 t[126]={0,nil,nil,3}
 t[127]={36,12,59,2}
@@ -168,8 +168,8 @@ t[446]={35,17,49,7}
 t[448]={15,8,42,34}
 t[449]={31,12,47,3}
 t[450]={42,22,59,8}
-t[452]={26,7,49,582}
-t[453]={33,8,58,48}
+t[452]={21,7,49,242}
+t[453]={32,8,58,50}
 t[454]={0,nil,nil,4}
 t[456]={15,4,29,96}
 t[458]={23,7,49,148}
@@ -186,7 +186,7 @@ t[486]={109,107,303,13}
 t[500]={13,3,27,223}
 t[501]={17,5,34,67}
 t[502]={14,14,38,51}
-t[504]={10,3,27,571}
+t[504]={10,3,27,572}
 t[505]={0,nil,nil,13}
 t[511]={55,20,132,22}
 t[513]={17,4,33,56}
@@ -424,7 +424,7 @@ t[1120]={6,1,9,5}
 t[1121]={3,9,9,3}
 t[1122]={2,2,2,1}
 t[1123]={8,6,11,2}
-t[1124]={8,3,12,6}
+t[1124]={8,3,15,8}
 t[1125]={0,nil,nil,2}
 t[1127]={0,nil,nil,1}
 t[1128]={0,nil,nil,1}
@@ -474,7 +474,7 @@ t[1251]={80,35,156,29}
 t[1259]={45,16,88,22}
 t[1260]={9,9,9,1}
 t[1270]={83,24,169,199}
-t[1271]={20,20,20,2}
+t[1271]={24,20,27,3}
 t[1364]={70,270,572,15}
 t[1380]={6,2,17,14}
 t[1388]={8,18,20,8}
@@ -610,12 +610,12 @@ t[1821]={0,nil,nil,1}
 t[1822]={0,nil,nil,6}
 t[1824]={0,nil,nil,1}
 t[1826]={428,285,608,3}
-t[1827]={1527,1306,1748,2}
+t[1827]={1419,1030,1748,4}
 t[1831]={54,108,108,2}
 t[1833]={363,363,363,1}
 t[1834]={1284,458,2441,70}
 t[1835]={334,668,668,2}
-t[1836]={2399,2399,2399,1}
+t[1836]={1654,909,2399,2}
 t[1840]={1562,1387,1738,2}
 t[1841]={2089,2089,2089,1}
 t[1845]={418,835,835,2}
@@ -1094,6 +1094,7 @@ t[3244]={0,nil,nil,9}
 t[3245]={0,nil,nil,8}
 t[3246]={0,nil,nil,10}
 t[3247]={0,nil,nil,2}
+t[3248]={0,nil,nil,1}
 t[3249]={0,nil,nil,3}
 t[3250]={0,nil,nil,1}
 t[3251]={0,nil,nil,4}
@@ -1112,9 +1113,9 @@ t[3269]={14,3,27,363}
 t[3270]={48,35,112,4}
 t[3271]={12,4,28,79}
 t[3272]={13,3,24,30}
-t[3273]={13,6,27,16}
-t[3274]={17,4,33,150}
-t[3275]={22,17,26,2}
+t[3273]={14,6,27,20}
+t[3274]={14,8,24,3}
+t[3275]={21,7,37,9}
 t[3276]={2,5,18,12}
 t[3277]={2,5,20,11}
 t[3278]={18,8,47,54}
@@ -1142,12 +1143,12 @@ t[3386]={34,21,49,5}
 t[3392]={36,43,64,3}
 t[3393]={23,12,64,20}
 t[3394]={49,49,49,1}
-t[3395]={23,8,57,35}
+t[3395]={47,47,47,1}
 t[3396]={0,nil,nil,1}
-t[3397]={5,15,15,3}
+t[3397]={17,5,30,17}
 t[3414]={66,38,159,11}
 t[3415]={0,nil,nil,5}
-t[3425]={0,nil,nil,7}
+t[3425]={0,nil,nil,8}
 t[3426]={0,nil,nil,1}
 t[3434]={47,37,64,3}
 t[3435]={51,51,51,1}
@@ -1366,7 +1367,7 @@ t[4113]={69,25,187,110}
 t[4114]={72,24,140,56}
 t[4116]={84,35,161,31}
 t[4124]={0,nil,nil,1}
-t[4127]={0,nil,nil,2}
+t[4127]={0,nil,nil,3}
 t[4128]={0,nil,nil,4}
 t[4129]={0,nil,nil,2}
 t[4130]={0,nil,nil,2}
@@ -1417,6 +1418,7 @@ t[4303]={273,74,1017,4}
 t[4304]={0,nil,nil,6}
 t[4306]={190,87,455,10}
 t[4308]={97,44,195,19}
+t[4316]={0,nil,nil,1}
 t[4323]={244,55,370,20}
 t[4324]={214,59,393,14}
 t[4328]={384,384,384,1}
@@ -1551,18 +1553,18 @@ t[4664]={90,27,182,112}
 t[4665]={100,30,190,92}
 t[4666]={89,29,194,212}
 t[4667]={107,38,190,15}
-t[4668]={153,52,306,52}
+t[4668]={151,52,306,53}
 t[4670]={80,29,197,137}
 t[4671]={92,28,194,138}
 t[4672]={86,28,197,148}
 t[4673]={102,30,213,204}
 t[4674]={92,31,211,185}
 t[4675]={100,35,213,176}
-t[4677]={141,70,289,18}
+t[4677]={155,70,289,19}
 t[4679]={95,47,300,23}
 t[4680]={153,52,290,47}
 t[4682]={157,52,313,14}
-t[4684]={169,56,317,27}
+t[4684]={171,56,317,31}
 t[4687]={133,72,282,4}
 t[4689]={0,nil,nil,3}
 t[4696]={0,nil,nil,1}
@@ -1709,7 +1711,7 @@ t[5363]={268,88,551,78}
 t[5364]={295,96,605,116}
 t[5366]={307,91,605,120}
 t[5401]={1233,1233,1233,1}
-t[5402]={264,527,528,6}
+t[5402]={377,527,1101,8}
 t[5419]={0,nil,nil,2}
 t[5420]={0,nil,nil,5}
 t[5422]={0,nil,nil,3}
@@ -1738,7 +1740,7 @@ t[5490]={401,207,543,11}
 t[5600]={76,57,250,10}
 t[5601]={153,75,202,5}
 t[5602]={149,149,149,7}
-t[5615]={216,62,426,536}
+t[5615]={216,62,426,538}
 t[5616]={135,64,351,12}
 t[5617]={298,221,348,4}
 t[5618]={185,127,316,7}
@@ -1749,8 +1751,8 @@ t[5645]={525,211,950,31}
 t[5646]={1170,1170,1170,1}
 t[5647]={1261,1261,1261,1}
 t[5648]={571,203,1281,11}
-t[5649]={496,122,1121,31}
-t[5650]={591,196,1166,20}
+t[5649]={501,122,1121,32}
+t[5650]={582,196,1166,21}
 t[5708]={0,nil,nil,2}
 t[5709]={376,1091,1165,6}
 t[5710]={0,nil,nil,3}
@@ -1788,7 +1790,7 @@ t[5833]={0,nil,nil,1}
 t[5835]={36,52,60,6}
 t[5836]={56,56,56,2}
 t[5837]={3,6,6,2}
-t[5838]={34,18,51,3}
+t[5838]={29,29,29,1}
 t[5839]={256,73,428,11}
 t[5840]={305,118,494,18}
 t[5841]={105,88,122,6}
@@ -1837,10 +1839,10 @@ t[6010]={0,nil,nil,3}
 t[6011]={370,370,370,1}
 t[6020]={0,nil,nil,1}
 t[6035]={217,217,217,1}
-t[6069]={143,54,333,32}
-t[6070]={244,87,316,13}
+t[6069]={135,54,333,43}
+t[6070]={210,87,316,16}
 t[6093]={24,24,24,1}
-t[6113]={16,13,18,2}
+t[6113]={13,9,18,3}
 t[6115]={90,24,161,11}
 t[6116]={154,100,208,2}
 t[6117]={266,143,408,4}
@@ -1857,7 +1859,7 @@ t[6135]={76,302,302,8}
 t[6136]={41,123,175,11}
 t[6144]={534,1069,1069,2}
 t[6146]={1962,1552,2372,2}
-t[6147]={1233,329,2258,24}
+t[6147]={1101,1101,1101,1}
 t[6148]={1134,417,1930,4}
 t[6168]={0,nil,nil,4}
 t[6170]={105,28,196,114}
@@ -1946,7 +1948,7 @@ t[6555]={0,nil,nil,3}
 t[6556]={229,150,308,2}
 t[6557]={253,199,380,4}
 t[6559]={150,72,243,7}
-t[6560]={1622,473,3170,237}
+t[6560]={1639,473,3170,242}
 t[6570]={41,41,41,3}
 t[6575]={15,4,30,30}
 t[6606]={21,42,42,2}
@@ -2022,21 +2024,21 @@ t[7139]={0,nil,nil,1}
 t[7153]={251,83,572,365}
 t[7154]={287,84,573,285}
 t[7155]={298,88,603,242}
-t[7156]={313,108,749,321}
-t[7157]={0,nil,nil,1}
-t[7158]={140,558,558,4}
+t[7156]={342,314,370,2}
+t[7157]={273,387,431,3}
+t[7158]={241,178,558,7}
 t[7175]={171,78,238,6}
 t[7206]={0,nil,nil,4}
 t[7228]={72,216,216,3}
 t[7234]={6,5,14,15}
 t[7235]={4,1,12,45}
-t[7246]={699,311,1195,23}
-t[7247]={514,202,816,4}
-t[7267]={544,1633,1633,3}
+t[7246]={672,238,1300,29}
+t[7247]={657,202,1230,5}
+t[7267]={539,413,1633,5}
 t[7269]={0,nil,nil,11}
-t[7271]={653,463,1529,9}
-t[7272]={668,681,1307,6}
-t[7273]={0,nil,nil,6}
+t[7271]={721,257,1529,14}
+t[7272]={784,574,1359,12}
+t[7273]={0,nil,nil,11}
 t[7274]={546,498,1499,14}
 t[7275]={0,nil,nil,2}
 t[7276]={452,139,1388,31}
@@ -2110,8 +2112,8 @@ t[7454]={744,630,858,2}
 t[7455]={0,nil,nil,25}
 t[7456]={0,nil,nil,8}
 t[7457]={184,184,184,1}
-t[7458]={242,220,265,2}
-t[7459]={414,124,870,171}
+t[7458]={344,186,662,8}
+t[7459]={792,792,792,1}
 t[7460]={422,133,916,197}
 t[7461]={1348,2696,2696,2}
 t[7463]={1095,1179,2107,3}
@@ -2130,9 +2132,9 @@ t[7671]={440,146,826,8}
 t[7725]={229,122,375,7}
 t[7726]={167,58,373,5}
 t[7727]={274,84,423,7}
-t[7795]={582,300,1045,5}
+t[7795]={713,300,1416,10}
 t[7796]={0,nil,nil,3}
-t[7797]={198,790,790,4}
+t[7797]={308,309,790,6}
 t[7800]={0,nil,nil,2}
 t[7803]={0,nil,nil,4}
 t[7805]={68,68,68,1}
@@ -2162,7 +2164,7 @@ t[7997]={322,286,384,3}
 t[8075]={507,418,1682,12}
 t[8095]={0,nil,nil,3}
 t[8120]={0,nil,nil,1}
-t[8127]={1254,848,1517,4}
+t[8127]={1295,848,1517,6}
 t[8136]={91,284,444,8}
 t[8196]={852,1393,1446,5}
 t[8197]={268,2147,2147,10}
@@ -2414,9 +2416,9 @@ t[9938]={0,nil,nil,11}
 t[9956]={204,185,222,2}
 t[10043]={382,438,709,3}
 t[10078]={438,438,438,2}
-t[10080]={555,352,1275,11}
+t[10080]={290,290,290,1}
 t[10081]={698,419,1342,13}
-t[10082]={656,1311,1311,2}
+t[10082]={757,960,1311,3}
 t[10083]={743,639,1557,6}
 t[10157]={15,4,29,18}
 t[10158]={13,3,27,116}
@@ -2447,47 +2449,47 @@ t[10373]={39,50,55,6}
 t[10374]={0,nil,nil,7}
 t[10375]={0,nil,nil,33}
 t[10376]={0,nil,nil,1}
-t[10381]={618,400,2615,26}
-t[10382]={642,958,2154,31}
+t[10381]={706,400,2615,30}
+t[10382]={734,443,2225,35}
 t[10384]={0,nil,nil,1}
-t[10385]={1961,1961,1961,1}
-t[10390]={321,106,753,49}
-t[10391]={218,101,832,39}
+t[10385]={1918,1876,1961,2}
+t[10390]={370,106,830,64}
+t[10391]={263,101,832,48}
 t[10393]={0,nil,nil,2}
 t[10394]={1294,1575,2786,8}
-t[10398]={1358,1034,2375,6}
-t[10399]={878,639,2450,18}
-t[10400]={1070,597,2304,12}
-t[10405]={742,482,2670,30}
-t[10406]={762,662,2287,16}
+t[10398]={1239,523,2375,7}
+t[10399]={863,583,2450,19}
+t[10400]={1143,597,2304,13}
+t[10405]={731,482,2670,36}
+t[10406]={781,662,2287,19}
 t[10407]={632,942,2217,5}
-t[10408]={0,nil,nil,2}
-t[10409]={0,nil,nil,3}
+t[10408]={0,nil,nil,3}
+t[10409]={0,nil,nil,5}
 t[10411]={479,414,544,2}
-t[10412]={0,nil,nil,6}
+t[10412]={0,nil,nil,7}
 t[10413]={0,nil,nil,8}
 t[10414]={707,2473,2479,7}
-t[10416]={921,1224,2728,11}
-t[10417]={328,1198,2836,26}
-t[10418]={741,1284,2508,24}
-t[10419]={868,1448,2603,16}
-t[10420]={622,636,2624,9}
-t[10421]={243,493,1242,14}
-t[10422]={834,601,2454,9}
-t[10423]={422,1686,1686,4}
-t[10424]={1110,943,2879,23}
-t[10425]={95,477,477,5}
-t[10426]={621,690,1789,6}
+t[10416]={985,1224,2728,12}
+t[10417]={392,494,2836,28}
+t[10418]={824,437,2508,30}
+t[10419]={804,479,2603,23}
+t[10420]={656,636,2624,11}
+t[10421]={478,493,2164,16}
+t[10422]={826,601,2454,11}
+t[10423]={938,1613,2327,6}
+t[10424]={991,517,2879,29}
+t[10425]={388,477,1853,6}
+t[10426]={939,690,2512,8}
 t[10429]={0,nil,nil,26}
 t[10430]={0,nil,nil,25}
 t[10432]={0,nil,nil,3}
 t[10433]={0,nil,nil,4}
-t[10435]={0,nil,nil,15}
-t[10436]={0,nil,nil,13}
-t[10437]={0,nil,nil,12}
-t[10438]={0,nil,nil,11}
+t[10435]={0,nil,nil,16}
+t[10436]={0,nil,nil,14}
+t[10437]={0,nil,nil,13}
+t[10438]={0,nil,nil,12}
 t[10439]={0,nil,nil,16}
-t[10440]={0,nil,nil,14}
+t[10440]={0,nil,nil,15}
 t[10442]={349,160,882,22}
 t[10447]={292,640,2636,20}
 t[10463]={481,880,2008,9}
@@ -2519,7 +2521,7 @@ t[10506]={0,nil,nil,13}
 t[10507]={0,nil,nil,17}
 t[10508]={0,nil,nil,14}
 t[10509]={0,nil,nil,1}
-t[10516]={0,nil,nil,7}
+t[10516]={0,nil,nil,8}
 t[10558]={0,nil,nil,5}
 t[10580]={465,225,790,6}
 t[10584]={117,585,585,5}
@@ -2546,10 +2548,10 @@ t[10762]={610,556,665,2}
 t[10801]={422,199,652,8}
 t[10802]={538,1076,1076,2}
 t[10806]={0,nil,nil,1}
-t[10808]={0,nil,nil,14}
+t[10808]={0,nil,nil,15}
 t[10809]={0,nil,nil,4}
-t[10811]={0,nil,nil,11}
-t[10812]={0,nil,nil,13}
+t[10811]={0,nil,nil,12}
+t[10812]={0,nil,nil,15}
 t[10814]={174,522,522,3}
 t[10816]={111,445,445,4}
 t[10822]={817,817,817,1}
@@ -2562,13 +2564,13 @@ t[10882]={0,nil,nil,1}
 t[10896]={74,74,74,1}
 t[10899]={40,686,686,17}
 t[10901]={0,nil,nil,15}
-t[10916]={289,131,908,161}
+t[10916]={605,605,605,1}
 t[10946]={1010,2021,2021,2}
 t[10992]={0,nil,nil,1}
 t[10996]={2366,2366,2366,1}
-t[10997]={0,nil,nil,14}
-t[11032]={0,nil,nil,13}
-t[11043]={229,2290,2290,10}
+t[10997]={0,nil,nil,16}
+t[11032]={0,nil,nil,14}
+t[11043]={439,700,2290,14}
 t[11058]={253,1774,1774,7}
 t[11075]={0,nil,nil,2}
 t[11076]={0,nil,nil,1}
@@ -2899,24 +2901,24 @@ t[249051]={0,nil,nil,1}
 t[249053]={0,nil,nil,20}
 t[249218]={190,381,381,2}
 t[249219]={180,160,195,4}
-t[249220]={565,425,800,4}
-t[249221]={370,152,790,10}
-t[249222]={333,326,340,2}
+t[249220]={479,190,800,9}
+t[249221]={389,152,790,19}
+t[249222]={486,326,793,3}
 t[249223]={227,259,539,15}
 t[249224]={0,nil,nil,3}
 t[249225]={0,nil,nil,1}
-t[249228]={557,180,978,13}
-t[249229]={414,358,470,2}
-t[249230]={0,nil,nil,1}
+t[249228]={511,180,978,25}
+t[249229]={405,171,830,14}
+t[249230]={0,nil,nil,10}
 t[249236]={648,209,1122,8}
-t[249237]={535,161,1060,133}
+t[249237]={630,348,913,2}
 t[249238]={940,940,940,1}
-t[249247]={615,544,774,4}
+t[249247]={681,283,1004,12}
 t[249474]={0,nil,nil,12}
 t[249490]={0,nil,nil,9}
 t[249491]={0,nil,nil,5}
 t[249493]={0,nil,nil,4}
-t[249551]={496,407,584,2}
+t[249551]={406,111,584,5}
 t[249787]={0,nil,nil,2}
 t[249790]={0,nil,nil,5}
 t[250023]={737,446,2361,64}
@@ -2964,10 +2966,10 @@ t[251661]={0,nil,nil,2}
 t[251676]={0,nil,nil,2}
 t[251918]={19,15,24,5}
 t[251966]={14,8,30,16}
-t[252063]={224,80,391,20}
+t[252063]={232,80,396,24}
 t[252068]={8,8,8,1}
-t[252096]={184,165,270,6}
-t[252116]={266,129,392,15}
+t[252096]={180,146,270,8}
+t[252116]={260,78,392,24}
 t[252457]={346,259,641,8}
 t[252664]={0,nil,nil,15}
 t[252665]={0,nil,nil,4}
@@ -3085,10 +3087,10 @@ t[258038]={377,246,521,6}
 t[258040]={315,88,546,3}
 t[258042]={257,84,541,40}
 t[258100]={250,97,536,16}
-t[258102]={308,227,539,10}
-t[258104]={233,94,558,11}
 end)()
 ;(function() local t = D.gold
+t[258102]={308,227,539,10}
+t[258104]={233,94,558,11}
 t[258152]={1070,1226,2428,10}
 t[258443]={13,4,26,11}
 t[258508]={579,572,2357,17}
@@ -3142,7 +3144,7 @@ t[259981]={329,482,805,6}
 t[259987]={574,384,1074,6}
 t[260023]={285,230,335,4}
 t[260042]={0,nil,nil,3}
-t[260148]={206,80,326,13}
+t[260148]={322,322,322,1}
 t[260152]={0,nil,nil,13}
 t[260154]={0,nil,nil,2}
 t[260157]={0,nil,nil,6}
@@ -3182,7 +3184,7 @@ t[260808]={0,nil,nil,3}
 t[260810]={0,nil,nil,1}
 t[260818]={56,112,112,2}
 t[260822]={188,81,309,58}
-t[260826]={506,174,746,3}
+t[260826]={456,174,746,4}
 t[260931]={178,87,260,5}
 t[260968]={231,101,354,11}
 t[260969]={189,97,288,5}
@@ -3240,7 +3242,7 @@ t[263886]={0,nil,nil,2}
 t[263899]={458,916,916,2}
 t[264081]={0,nil,nil,1}
 t[264508]={195,132,484,7}
-t[264570]={531,438,604,3}
+t[264570]={426,97,605,8}
 t[264773]={0,nil,nil,5}
 t[265271]={5357,6461,9611,3}
 t[265272]={1819,6145,6590,7}
@@ -3394,10 +3396,10 @@ t[3067]={["Boiled Clams"]={100,0,"Cooking",50},["Coyote Steak"]={100,0,"Cooking"
 t[3069]={["Embossed Leather Boots"]={100,0,"Leatherworking",50},["Embossed Leather Pants"]={200,0,"Leatherworking",50},["Light Leather Bracers"]={150,0,"Leatherworking",45}}
 t[3156]={Corruption={100,4,nil,0},["Curse of Weakness"]={100,4,nil,0}}
 t[3332]={["Fish Bowl"]={90,0,"Fishing",20},["Journeyman Fishing"]={450,10,"Fishing",50}}
-t[3344]={["Ancestral Spirit"]={29700,60,nil,0},["Chain Lightning"]={25200,56,nil,0},["Earth Shock"]={29700,60,nil,0},["Fire Resistance Totem"]={28800,58,nil,0},["Flametongue Totem"]={28800,58,nil,0},["Flametongue Weapon"]={25200,56,nil,0},["Frost Shock"]={28800,58,nil,0},["Frostbrand Weapon"]={28800,58,nil,0},["Grace of Air Totem"]={25200,56,nil,0},["Healing Stream Totem"]={29700,60,nil,0},["Healing Wave"]={25200,56,nil,0},["Lesser Healing Wave"]={29700,60,nil,0},["Lightning Bolt"]={25200,56,nil,0},["Lightning Shield"]={25200,56,nil,0},["Magma Totem"]={25200,56,nil,0},["Mana Spring Totem"]={25200,56,nil,0},["Mana Tide Totem"]={28800,58,nil,0},["Nature Resistance Totem"]={29700,60,nil,0},Riptide={29700,60,nil,0},["Searing Totem"]={29700,60,nil,0},["Stoneclaw Totem"]={28800,58,nil,0},["Windfury Weapon"]={29700,60,nil,0},["Windwall Totem"]={25200,56,nil,0}}
+t[3344]={["Ancestral Spirit"]={29700,60,nil,0},["Astral Recall"]={5130,0,nil,0},["Call of the Ancestors"]={5130,0,nil,0},["Call of the Elements"]={2070,0,nil,0},["Call of the Spirits"]={10800,0,nil,0},["Chain Heal"]={24300,0,nil,0},["Chain Lightning"]={25200,56,nil,0},["Cure Disease"]={2970,0,nil,0},["Cure Poison"]={990,0,nil,0},["Disease Cleansing Totem"]={9000,0,nil,0},["Earth Shock"]={29700,60,nil,0},["Earthbind Totem"]={90,0,nil,0},["Far Sight"]={3870,0,nil,0},["Fire Nova"]={23400,0,nil,0},["Fire Resistance Totem"]={28800,58,nil,0},["Flame Shock"]={23400,0,nil,0},["Flametongue Totem"]={28800,58,nil,0},["Flametongue Weapon"]={25200,56,nil,0},["Frost Resistance Totem"]={24300,0,nil,0},["Frost Shock"]={28800,58,nil,0},["Frostbrand Weapon"]={28800,58,nil,0},["Ghost Wolf"]={2070,0,nil,0},["Grace of Air Totem"]={25200,56,nil,0},["Grounding Totem"]={5130,0,nil,0},["Healing Stream Totem"]={29700,60,nil,0},["Healing Wave"]={25200,56,nil,0},["Lesser Healing Wave"]={29700,60,nil,0},["Lightning Bolt"]={25200,56,nil,0},["Lightning Shield"]={25200,56,nil,0},["Magma Totem"]={25200,56,nil,0},Mail={10800,40,nil,0},["Mana Spring Totem"]={25200,56,nil,0},["Mana Tide Totem"]={28800,58,nil,0},["Nature Resistance Totem"]={29700,60,nil,0},["Poison Cleansing Totem"]={2970,0,nil,0},Purge={6300,0,nil,0},Reincarnation={5130,0,nil,0},Riptide={29700,60,nil,0},["Rockbiter Weapon"]={24300,0,nil,0},["Searing Totem"]={29700,60,nil,0},["Sentry Totem"]={7200,0,nil,0},["Stoneclaw Totem"]={28800,58,nil,0},["Stoneskin Totem"]={24300,0,nil,0},["Strength of Earth Totem"]={23400,0,nil,0},["Totemic Call"]={2970,0,nil,0},["Totemic Recall"]={2070,0,nil,0},["Tremor Totem"]={1080,0,nil,0},["Water Breathing"]={2970,0,nil,0},["Water Walking"]={4500,0,nil,0},["Windfury Totem"]={23400,0,nil,0},["Windfury Weapon"]={29700,60,nil,0},["Windwall Totem"]={25200,56,nil,0}}
 t[3363]={["Azure Silk Hood"]={600,0,"Tailoring",120},["Azure Silk Pants"]={600,0,"Tailoring",115},["Azure Silk Vest"]={750,0,"Tailoring",125},["Black Slippers"]={1450,0,"Tailoring",150},["Bolt of Silk Cloth"]={500,0,"Tailoring",100},["Bolt of Woolen Cloth"]={100,0,"Tailoring",55},["Double-Stitched Woolen Shoulders"]={500,0,"Tailoring",85},["Fiery Slippers"]={1450,0,"Tailoring",150},["Frothing Slippers"]={1450,0,"Tailoring",150},["Gilded Slippers"]={1450,0,"Tailoring",150},["Gloves of Meditation"]={750,0,"Tailoring",105},["Golden Slippers"]={1450,0,"Tailoring",150},["Gray Woolen Shirt"]={200,0,"Tailoring",80},["Green Woolen Vest"]={300,0,"Tailoring",60},["Heavy Woolen Gloves"]={400,0,"Tailoring",60},["Heavy Woolen Pants"]={500,0,"Tailoring",85},["Journeyman Tailoring"]={500,10,"Tailoring",50},["Lesser Wizard's Robe"]={1000,0,"Tailoring",110},["Pearl-clasped Cloak"]={400,0,"Tailoring",70},["Radiant Slippers"]={1450,0,"Tailoring",150},["Small Silk Pack"]={800,0,"Tailoring",125},["Soft-soled Linen Boots"]={300,0,"Tailoring",55},["Spidersilk Boots"]={750,0,"Tailoring",100},["Stylish Red Shirt"]={250,0,"Tailoring",85},["White Woolen Dress"]={250,0,"Tailoring",85},["Woolen Boots"]={300,0,"Tailoring",70},["Woolen Cape"]={250,0,"Tailoring",55}}
 t[3401]={Ambush={50000,58,nil,0},Backstab={51000,60,nil,0},Blind={14000,34,"Poisons",1},["Blinding Powder"]={14000,34,"Poisons",150},["Cheap Shot"]={7000,26,nil,0},["Crippling Poison"]={4300,20,"Poisons",1},["Crippling Poison II"]={44000,50,"Poisons",230},["Deadly Poison"]={9000,30,"Poisons",130},["Deadly Poison II"]={16000,38,"Poisons",170},["Deadly Poison III"]={25000,46,"Poisons",210},["Deadly Poison IV"]={46000,54,"Poisons",250},["Death Mark"]={51000,60,nil,0},["Detect Traps"]={6000,24,nil,0},["Disarm Trap"]={9000,30,nil,0},Eviscerate={48000,56,nil,0},["Expose Armor"]={48000,56,nil,0},Feint={45000,52,nil,0},Garrote={46000,54,nil,0},Gouge={51000,60,nil,0},["Instant Poison II"]={8000,28,"Poisons",120},["Instant Poison III"]={15000,36,"Poisons",160},["Instant Poison IV"]={23000,44,"Poisons",200},["Instant Poison V"]={45000,52,"Poisons",240},["Instant Poison VI"]={51000,60,"Poisons",280},Kick={50000,58,nil,0},["Kidney Shot"]={44000,50,nil,0},["Mind-numbing Poison"]={6000,24,"Poisons",100},["Mind-numbing Poison II"]={16000,38,"Poisons",170},["Mind-numbing Poison III"]={45000,52,"Poisons",240},Mutilate={51000,60,nil,0},Rupture={51000,60,nil,0},["Safe Fall"]={19000,40,nil,0},Sap={43000,48,nil,0},Shank={23000,44,nil,0},["Sinister Strike"]={46000,54,nil,0},["Slice and Dice"]={22000,42,nil,0},Sprint={50000,58,nil,0},Stealth={51000,60,nil,0},Vanish={22000,42,nil,0},["Wound Poison"]={13000,32,"Poisons",140},["Wound Poison II"]={19000,40,"Poisons",180},["Wound Poison III"]={43000,48,"Poisons",220},["Wound Poison IV"]={48000,56,"Poisons",260}}
-t[3403]={["Ancestral Spirit"]={29700,60,nil,0},["Chain Heal"]={24300,54,nil,0},["Chain Lightning"]={25200,56,nil,0},["Earth Shock"]={29700,60,nil,0},["Fire Resistance Totem"]={28800,58,nil,0},["Flametongue Totem"]={28800,58,nil,0},["Flametongue Weapon"]={25200,56,nil,0},["Frost Resistance Totem"]={24300,54,nil,0},["Frost Shock"]={28800,58,nil,0},["Frostbrand Weapon"]={28800,58,nil,0},["Grace of Air Totem"]={25200,56,nil,0},["Healing Stream Totem"]={29700,60,nil,0},["Healing Wave"]={25200,56,nil,0},["Lesser Healing Wave"]={29700,60,nil,0},["Lightning Bolt"]={25200,56,nil,0},["Lightning Shield"]={25200,56,nil,0},["Magma Totem"]={25200,56,nil,0},["Mana Spring Totem"]={25200,56,nil,0},["Mana Tide Totem"]={28800,58,nil,0},["Nature Resistance Totem"]={29700,60,nil,0},Riptide={29700,60,nil,0},["Rockbiter Weapon"]={24300,54,nil,0},["Searing Totem"]={29700,60,nil,0},["Stoneclaw Totem"]={28800,58,nil,0},["Stoneskin Totem"]={24300,54,nil,0},["Windfury Weapon"]={29700,60,nil,0},["Windwall Totem"]={25200,56,nil,0}}
+t[3403]={["Ancestral Spirit"]={29700,60,nil,0},["Astral Recall"]={5130,0,nil,0},["Call of the Ancestors"]={5130,0,nil,0},["Call of the Elements"]={2070,0,nil,0},["Call of the Spirits"]={10800,0,nil,0},["Chain Heal"]={24300,0,nil,0},["Chain Lightning"]={25200,56,nil,0},["Cure Disease"]={2970,0,nil,0},["Cure Poison"]={990,0,nil,0},["Disease Cleansing Totem"]={9000,0,nil,0},["Earth Shock"]={29700,60,nil,0},["Earthbind Totem"]={90,0,nil,0},["Far Sight"]={3870,0,nil,0},["Fire Nova"]={23400,0,nil,0},["Fire Resistance Totem"]={28800,58,nil,0},["Flame Shock"]={23400,0,nil,0},["Flametongue Totem"]={28800,58,nil,0},["Flametongue Weapon"]={25200,56,nil,0},["Frost Resistance Totem"]={24300,0,nil,0},["Frost Shock"]={28800,58,nil,0},["Frostbrand Weapon"]={28800,58,nil,0},["Ghost Wolf"]={2070,0,nil,0},["Grace of Air Totem"]={25200,56,nil,0},["Grounding Totem"]={5130,0,nil,0},["Healing Stream Totem"]={29700,60,nil,0},["Healing Wave"]={25200,56,nil,0},["Lesser Healing Wave"]={29700,60,nil,0},["Lightning Bolt"]={25200,56,nil,0},["Lightning Shield"]={25200,56,nil,0},["Magma Totem"]={25200,56,nil,0},Mail={10800,40,nil,0},["Mana Spring Totem"]={25200,56,nil,0},["Mana Tide Totem"]={28800,58,nil,0},["Nature Resistance Totem"]={29700,60,nil,0},["Poison Cleansing Totem"]={2970,0,nil,0},Purge={6300,0,nil,0},Reincarnation={5130,0,nil,0},Riptide={29700,60,nil,0},["Rockbiter Weapon"]={24300,0,nil,0},["Searing Totem"]={29700,60,nil,0},["Sentry Totem"]={7200,0,nil,0},["Stoneclaw Totem"]={28800,58,nil,0},["Stoneskin Totem"]={24300,0,nil,0},["Strength of Earth Totem"]={23400,0,nil,0},["Totemic Call"]={2970,0,nil,0},["Totemic Recall"]={2070,0,nil,0},["Tremor Totem"]={1080,0,nil,0},["Water Breathing"]={2970,0,nil,0},["Water Walking"]={4500,0,nil,0},["Windfury Totem"]={23400,0,nil,0},["Windfury Weapon"]={29700,60,nil,0},["Windwall Totem"]={25200,56,nil,0}}
 t[4552]={["Spider Sausage"]={4000,0,"Cooking",200}}
 t[4582]={Ambush={50000,58,nil,0},Backstab={51000,60,nil,0},Blind={14000,34,"Poisons",1},["Blinding Powder"]={14000,34,"Poisons",150},["Cheap Shot"]={7000,26,nil,0},["Crippling Poison"]={4300,20,"Poisons",1},["Crippling Poison II"]={44000,50,"Poisons",230},["Deadly Poison"]={9000,30,"Poisons",130},["Deadly Poison II"]={16000,38,"Poisons",170},["Deadly Poison III"]={25000,46,"Poisons",210},["Deadly Poison IV"]={46000,54,"Poisons",250},["Death Mark"]={51000,60,nil,0},["Detect Traps"]={6000,24,nil,0},["Disarm Trap"]={9000,30,nil,0},Distract={4500,22,nil,0},Eviscerate={48000,56,nil,0},["Expose Armor"]={48000,56,nil,0},Feint={45000,52,nil,0},Garrote={46000,54,nil,0},Gouge={51000,60,nil,0},["Instant Poison II"]={8000,28,"Poisons",120},["Instant Poison III"]={15000,36,"Poisons",160},["Instant Poison IV"]={23000,44,"Poisons",200},["Instant Poison V"]={45000,52,"Poisons",240},["Instant Poison VI"]={51000,60,"Poisons",280},Kick={50000,58,nil,0},["Kidney Shot"]={44000,50,nil,0},["Mind-numbing Poison"]={6000,24,"Poisons",100},["Mind-numbing Poison II"]={16000,38,"Poisons",170},["Mind-numbing Poison III"]={45000,52,"Poisons",240},Mutilate={51000,60,nil,0},["Pick Lock"]={1500,16,nil,0},Poised={2200,18,nil,0},Rupture={51000,60,nil,0},["Safe Fall"]={19000,40,nil,0},Sap={43000,48,nil,0},Shank={23000,44,nil,0},["Sinister Strike"]={46000,54,nil,0},["Slice and Dice"]={22000,42,nil,0},Sprint={50000,58,nil,0},Stealth={51000,60,nil,0},Vanish={22000,42,nil,0},["Wound Poison"]={13000,32,"Poisons",140},["Wound Poison II"]={19000,40,"Poisons",180},["Wound Poison III"]={43000,48,"Poisons",220},["Wound Poison IV"]={48000,56,"Poisons",260}}
 t[4614]={["Artisan Herbalism"]={50000,0,"Herbalism",200},["Expert Herbalism"]={5000,0,"Herbalism",125},["Incense Candle"]={100,0,"Herbalism",20},["Journeyman Herbalism"]={500,0,"Herbalism",50}}
@@ -3408,6 +3410,7 @@ t[11044]={["Cerulean Dye"]={150,0,"Alchemy",40},["Elixir of Minor Fortitude"]={2
 t[11066]={["Enchant Bracer - Minor Stamina"]={250,0,"Enchanting",50},["Enchant Chest - Inferior Stamina"]={50,0,"Enchanting",15},["Enchant Chest - Lesser Stamina"]={250,0,"Enchanting",60},["Enchant Chest - Minor Absorption"]={100,0,"Enchanting",40},["Enchant Cloak - Minor Protection"]={200,0,"Enchanting",70},["Enchant Cloak - Minor Resistance"]={100,0,"Enchanting",45},["Enchanted Lute"]={100,0,"Enchanting",20},["Greater Magic Wand"]={200,0,"Enchanting",70},["Lesser Magic Wand"]={50,0,"Enchanting",10}}
 t[11869]={Guns={1000,0,nil,0},["One-Handed Maces"]={1000,0,nil,0}}
 t[11870]={["One-Handed Swords"]={1000,0,nil,0}}
+t[13417]={["Ancestral Spirit"]={29700,60,nil,0},["Astral Recall"]={5130,0,nil,0},["Call of the Ancestors"]={5130,0,nil,0},["Call of the Elements"]={2070,0,nil,0},["Call of the Spirits"]={10800,0,nil,0},["Chain Heal"]={24300,0,nil,0},["Chain Lightning"]={25200,56,nil,0},["Cure Disease"]={2970,0,nil,0},["Cure Poison"]={990,0,nil,0},["Disease Cleansing Totem"]={9000,0,nil,0},["Earth Shock"]={29700,60,nil,0},["Earthbind Totem"]={90,0,nil,0},["Far Sight"]={3870,0,nil,0},["Fire Nova"]={23400,0,nil,0},["Fire Resistance Totem"]={28800,58,nil,0},["Flame Shock"]={23400,0,nil,0},["Flametongue Totem"]={28800,58,nil,0},["Flametongue Weapon"]={25200,56,nil,0},["Frost Resistance Totem"]={24300,0,nil,0},["Frost Shock"]={28800,58,nil,0},["Frostbrand Weapon"]={28800,58,nil,0},["Ghost Wolf"]={2070,0,nil,0},["Grace of Air Totem"]={25200,56,nil,0},["Grounding Totem"]={5130,0,nil,0},["Healing Stream Totem"]={29700,60,nil,0},["Healing Wave"]={25200,56,nil,0},["Lesser Healing Wave"]={29700,60,nil,0},["Lightning Bolt"]={25200,56,nil,0},["Lightning Shield"]={25200,56,nil,0},["Magma Totem"]={25200,56,nil,0},Mail={10800,40,nil,0},["Mana Spring Totem"]={25200,56,nil,0},["Mana Tide Totem"]={28800,58,nil,0},["Nature Resistance Totem"]={29700,60,nil,0},["Poison Cleansing Totem"]={2970,0,nil,0},Purge={6300,0,nil,0},Reincarnation={5130,0,nil,0},Riptide={29700,60,nil,0},["Rockbiter Weapon"]={24300,0,nil,0},["Searing Totem"]={29700,60,nil,0},["Sentry Totem"]={7200,0,nil,0},["Stoneclaw Totem"]={28800,58,nil,0},["Stoneskin Totem"]={24300,0,nil,0},["Strength of Earth Totem"]={23400,0,nil,0},["Totemic Call"]={2970,0,nil,0},["Totemic Recall"]={2070,0,nil,0},["Tremor Totem"]={1080,0,nil,0},["Water Breathing"]={2970,0,nil,0},["Water Walking"]={4500,0,nil,0},["Windfury Totem"]={23400,0,nil,0},["Windfury Weapon"]={29700,60,nil,0},["Windwall Totem"]={25200,56,nil,0}}
 t[249235]={["Advanced Target Dummy"]={1200,0,"Engineering",185},["Apprentice Engineer"]={10,1,nil,0},["Aquadynamic Fish Attractor"]={500,0,"Engineering",150},["Arclight Spanner"]={150,0,"Engineering",50},["Artisan Engineer"]={50000,35,"Engineering",200},["Big Bronze Bomb"]={600,0,"Engineering",140},["Big Iron Bomb"]={1400,0,"Engineering",190},["Bronze Framework"]={600,0,"Engineering",145},["Bronze Tube"]={450,0,"Engineering",105},["Coarse Blasting Powder"]={250,0,"Engineering",75},["Coarse Dynamite"]={250,0,"Engineering",75},["Compact Harvest Reaper Kit"]={1000,0,"Engineering",175},["Copper Modulator"]={225,0,"Engineering",65},["Copper Tube"]={150,0,"Engineering",50},["Crafted Heavy Shot"]={250,0,"Engineering",75},["Crafted Solid Shot"]={300,0,"Engineering",125},["Crude Scope"]={200,0,"Engineering",60},["Deadly Blunderbuss"]={420,0,"Engineering",105},["Dense Blasting Powder"]={4000,0,"Engineering",250},["Dense Dynamite"]={5000,0,"Engineering",250},["Expert Engineer"]={5000,20,"Engineering",125},["Explosive Sheep"]={750,0,"Engineering",150},["Fire Goggles"]={1600,0,"Engineering",205},["Flying Tiger Goggles"]={400,0,"Engineering",100},["Gold Power Core"]={1000,0,"Engineering",150},["Green Lens"]={2800,0,"Engineering",245},["Green Tinted Goggles"]={750,0,"Engineering",150},Gyrochronatom={900,0,"Engineering",170},["Gyromatic Micro-Adjustor"]={1000,0,"Engineering",175},["Handful of Copper Bolts"]={115,0,"Engineering",30},["Heavy Blasting Powder"]={500,0,"Engineering",125},["Heavy Dynamite"]={500,0,"Engineering",125},["Hi-Explosive Bomb"]={2400,0,"Engineering",235},["Hi-Impact Mithril Slugs"]={1700,0,"Engineering",210},["Iron Grenade"]={1000,0,"Engineering",175},["Iron Strut"]={800,0,"Engineering",160},["Journeyman Engineer"]={500,10,"Engineering",50},["Large Copper Bomb"]={450,0,"Engineering",105},["Mechanical Repair Kit"]={1500,0,"Engineering",200},["Mithril Blunderbuss"]={1600,0,"Engineering",205},["Mithril Casing"]={1800,0,"Engineering",215},["Mithril Frag Bomb"]={1800,0,"Engineering",215},["Mithril Gyro-Shot"]={2800,0,"Engineering",245},["Mithril Tube"]={1300,0,"Engineering",195},["Ornate Spyglass"]={400,0,"Engineering",135},["Practice Lock"]={300,0,"Engineering",100},["Reagent Bot"]={100,0,"Engineering",20},["Rose Colored Goggles"]={2200,0,"Engineering",230},["Rough Boomstick"]={150,0,"Engineering",50},["Rough Copper Bomb"]={130,0,"Engineering",30},["Salt Shaker"]={4000,0,"Engineering",250},Sandpaper={500,0,"Engineering",120},["Silver Contact"]={300,0,"Engineering",90},["Silver-plated Shotgun"]={550,0,"Engineering",130},["Small Bronze Bomb"]={500,0,"Engineering",120},["Solid Blasting Powder"]={1000,0,"Engineering",175},["Solid Dynamite"]={1000,0,"Engineering",175},["Standard Scope"]={475,0,"Engineering",110},["Target Dummy"]={300,0,"Engineering",85},["Unstable Trigger"]={1500,0,"Engineering",200},["Whirring Bronze Gizmo"]={500,0,"Engineering",125}}
 t[251376]={["Arcane Shot"]={100,6,nil,0},["Aspect of the Monkey"]={100,4,nil,0},["Hunter's Mark"]={100,6,nil,0},["Serpent Sting"]={100,4,nil,0},["Track Beasts"]={10,0,nil,0}}
 t[265944]={["Apprentice Cook"]={100,0,nil,0},["Basic Campfire Kit"]={100,0,"Cooking",20},["Boiled Clams"]={100,0,"Cooking",50},["Coyote Steak"]={100,0,"Cooking",50},["Crab Cake"]={200,0,"Cooking",75},["Dry Pork Ribs"]={150,0,"Cooking",80},["Goblin Deviled Clams"]={300,0,"Cooking",125},["Journeyman Cook"]={500,0,"Cooking",50},["Spiced Wolf Meat"]={50,0,"Cooking",10},["Spider Sausage"]={4000,0,"Cooking",200}}
@@ -4004,6 +4007,7 @@ D.qmiss = D.qmiss or {}
 t[4903]={[9077]=57}
 t[6131]={[11554]=54}
 t[6221]={[11554]=54}
+t[8259]={[13417]=60}
 t[8354]={[6741]=10}
 t[60860]={[6741]=10,[6929]=57}
 t[84155]={[230317]=58}
@@ -7731,7 +7735,7 @@ t[1448]={["Bloodvenom Falls"]={419,504,408,452,408,484},["Bloodvenom Post "]={33
 t[1449]={["Fire Plume Ridge"]={503,594},["Fungal Rock"]={618,203},["Golakka Hot Springs"]={328,446,387,514},["Ironstone Plateau"]={837,446,775,417},["Lakkari Tar Pits"]={621,342,460,130,450,240,433,269,621,361,578,378,430,135,406,229,613,190,490,91,499,70},["Marshal's Refuge"]={459,129,454,61,430,135,486,88},["The Marshlands"]={838,446,803,502,817,447,729,446,705,757}}
 t[1451]={["Cenarion Hold"]={565,365,509,405,461,403,484,405},["Hive'Ashi"]={418,376,351,76},["The Swarming Pillar"]={498,407,546,425,480,408},["Twilight Base Camp"]={432,434},["Valor's Rest"]={834,147}}
 t[1452]={["Darkwhisper Gorge"]={678,754,601,740,676,866},["Dun Mandarr"]={607,567},Everlook={613,389,612,350},["Frostfire Hot Springs"]={280,391},["Frostwhisper Gorge"]={663,663,590,635,627,672,676,739},["Ice Thistle Hills"]={633,389,650,547,643,563},["Lake Kel'Theril"]={497,431},Mazthoril={623,473},["Owl Wing Thicket"]={654,571,657,661},["Starfall Village"]={523,349},["Timbermaw Post"]={458,410,403,416},Winterspring={624,676}}
-t[1454]={["Cleft of Shadow"]={531,410,512,499,467,504,500,518,463,527,509,468,420,571},["Grommash Hold"]={404,370,378,372},["Hall of Legends"]={403,685},Orgrimmar={153,612,399,618,403,453,525,851,492,952,419,570,526,491,339,711,166,638,144,628,336,737,115,671},["The Drag"]={527,573,497,366,530,406,657,397,501,392,625,505},["Valley of Honor"]={658,399},["Valley of Spirits"]={339,729,375,722,345,708,338,751,386,859,385,742},["Valley of Strength"]={387,735,401,621,526,577,539,688,525,844,463,651,529,658,494,689,394,753,521,682,501,709,404,684,376,714,551,650},["Valley of Wisdom"]={408,449,405,370,495,363}}
+t[1454]={["Cleft of Shadow"]={531,410,512,499,467,504,500,518,463,527,509,468,420,571},["Grommash Hold"]={404,370,378,372},["Hall of Legends"]={403,685},Orgrimmar={153,612,399,618,403,453,525,851,492,952,419,570,526,491,339,711,166,638,144,628,336,737,115,671},["The Drag"]={527,573,497,366,530,406,657,397,501,392,625,505},["Valley of Honor"]={658,399},["Valley of Spirits"]={339,729,375,722,345,708,338,751,386,859,385,742},["Valley of Strength"]={387,735,401,621,526,577,539,688,525,844,463,651,529,658,494,689,394,753,521,682,501,709,404,684,376,714,551,650},["Valley of Wisdom"]={408,449,405,370,495,363,498,382}}
 t[1456]={["Elder Rise"]={656,296,673,359},["Hunter Rise"]={528,704},["Spirit Rise"]={298,314},["The Pools of Vision"]={222,169}}
 t[1458]={Canals={619,646,632,536,661,312,602,215,629,487,656,570,573,438,522,378,591,183,607,241,699,237,691,396,481,362,595,399,699,361,682,363,524,498,595,480,698,646,688,547,744,438,630,394,690,489,841,366,725,402,721,480,796,502,705,380,709,714,608,710,712,202,460,438,838,518,622,518,795,385},["Magic Quarter"]={701,235,804,227,793,382,848,161,840,189,839,364},["Rogues' Quarter"]={699,641,710,710,795,504},["Royal Quarter"]={515,658,554,911},["Ruins of Lordaeron"]={660,1,593,440,727,441,632,440,663,429,683,441,659,541,717,114,679,153,662,72,643,249},Sewers={478,279,152,318},["The Apothecarium"]={617,642,526,500,606,709,513,652,480,517},["Trade Quarter"]={659,542,629,485,661,367,728,441,667,383,690,397,631,397,591,440,689,487,622,445,659,500,659,458,661,423,644,441},Undercity={656,565,660,361,660,321,635,537,590,480,577,435,724,404,607,409,686,541,722,479,840,188,847,162,744,439,638,520,729,116},["War Quarter"]={594,219,483,283,524,377,589,183,559,187,605,242}}
 t[2482]={["Felblood Scar"]={473,850},["Mount Hyjal"]={732,810},["Mourning's Rest"]={216,578},["Summit of Eternity"]={709,491,814,400},["Tainted Foothills"]={544,851,719,775,575,851}}
@@ -9407,7 +9411,7 @@ t["DRUID"]={["Abolish Poison"]={4400,26},Barkskin={14000,44},Bash={16000,46},["C
 t["HUNTER"]={["Arcane Shot"]={100,6},["Aspect of the Monkey"]={100,4},["Hunter's Mark"]={100,6},["Serpent Sting"]={100,4},["Track Beasts"]={10,0}}
 t["MAGE"]={["Conjure Food"]={100,6},["Conjure Water"]={100,4},["Fire Blast"]={100,6},Fireball={100,6},Frostbolt={100,4}}
 t["ROGUE"]={Ambush={50000,58},Backstab={51000,60},Blind={14000,34},["Blinding Powder"]={14000,34},["Cheap Shot"]={7000,26},["Crippling Poison"]={4300,20},["Crippling Poison II"]={44000,50},["Deadly Poison"]={9000,30},["Deadly Poison II"]={16000,38},["Deadly Poison III"]={25000,46},["Deadly Poison IV"]={46000,54},["Death Mark"]={51000,60},["Detect Traps"]={6000,24},["Disarm Trap"]={9000,30},Distract={4500,22},Eviscerate={48000,56},["Expose Armor"]={48000,56},Feint={45000,52},Garrote={46000,54},Gouge={51000,60},["Instant Poison II"]={8000,28},["Instant Poison III"]={15000,36},["Instant Poison IV"]={23000,44},["Instant Poison V"]={45000,52},["Instant Poison VI"]={51000,60},Kick={50000,58},["Kidney Shot"]={44000,50},["Mind-numbing Poison"]={6000,24},["Mind-numbing Poison II"]={16000,38},["Mind-numbing Poison III"]={45000,52},Mutilate={51000,60},["One-Handed Swords"]={1000,0},["Pick Lock"]={1500,16},["Pick Pocket"]={100,4},Poised={1980,18},Rupture={51000,60},["Safe Fall"]={19000,40},Sap={43000,48},Shank={23000,44},["Sinister Strike"]={46000,54},["Slice and Dice"]={22000,42},Sprint={50000,58},Stealth={51000,60},Vanish={22000,42},["Wound Poison"]={13000,32},["Wound Poison II"]={19000,40},["Wound Poison III"]={43000,48},["Wound Poison IV"]={48000,56}}
-t["SHAMAN"]={["Ancestral Spirit"]={29700,60},["Chain Heal"]={24300,54},["Chain Lightning"]={25200,56},["Earth Shock"]={29700,60},["Fire Resistance Totem"]={28800,58},["Flametongue Totem"]={28800,58},["Flametongue Weapon"]={25200,56},["Frost Resistance Totem"]={24300,54},["Frost Shock"]={28800,58},["Frostbrand Weapon"]={28800,58},["Grace of Air Totem"]={25200,56},["Healing Stream Totem"]={29700,60},["Healing Wave"]={25200,56},["Lesser Healing Wave"]={29700,60},["Lightning Bolt"]={25200,56},["Lightning Shield"]={25200,56},["Magma Totem"]={25200,56},["Mana Spring Totem"]={25200,56},["Mana Tide Totem"]={28800,58},["Nature Resistance Totem"]={29700,60},Riptide={29700,60},["Rockbiter Weapon"]={24300,54},["Searing Totem"]={29700,60},["Stoneclaw Totem"]={28800,58},["Stoneskin Totem"]={24300,54},["Windfury Weapon"]={29700,60},["Windwall Totem"]={25200,56}}
+t["SHAMAN"]={["Ancestral Spirit"]={29700,60},["Astral Recall"]={5130,0},["Call of the Ancestors"]={5130,0},["Call of the Elements"]={2070,0},["Call of the Spirits"]={10800,0},["Chain Heal"]={24300,0},["Chain Lightning"]={25200,56},["Cure Disease"]={2970,0},["Cure Poison"]={990,0},["Disease Cleansing Totem"]={9000,0},["Earth Shock"]={29700,60},["Earthbind Totem"]={90,0},["Far Sight"]={3870,0},["Fire Nova"]={23400,0},["Fire Resistance Totem"]={28800,58},["Flame Shock"]={23400,0},["Flametongue Totem"]={28800,58},["Flametongue Weapon"]={25200,56},["Frost Resistance Totem"]={24300,0},["Frost Shock"]={28800,58},["Frostbrand Weapon"]={28800,58},["Ghost Wolf"]={2070,0},["Grace of Air Totem"]={25200,56},["Grounding Totem"]={5130,0},["Healing Stream Totem"]={29700,60},["Healing Wave"]={25200,56},["Lesser Healing Wave"]={29700,60},["Lightning Bolt"]={25200,56},["Lightning Shield"]={25200,56},["Magma Totem"]={25200,56},Mail={10800,40},["Mana Spring Totem"]={25200,56},["Mana Tide Totem"]={28800,58},["Nature Resistance Totem"]={29700,60},["Poison Cleansing Totem"]={2970,0},Purge={6300,0},Reincarnation={5130,0},Riptide={29700,60},["Rockbiter Weapon"]={24300,0},["Searing Totem"]={29700,60},["Sentry Totem"]={7200,0},["Stoneclaw Totem"]={28800,58},["Stoneskin Totem"]={24300,0},["Strength of Earth Totem"]={23400,0},["Totemic Call"]={2970,0},["Totemic Recall"]={2070,0},["Tremor Totem"]={1080,0},["Water Breathing"]={2970,0},["Water Walking"]={4500,0},["Windfury Totem"]={23400,0},["Windfury Weapon"]={29700,60},["Windwall Totem"]={25200,56}}
 t["WARLOCK"]={["Bane of Agony"]={26000,58},["Bane of Doom"]={27000,60},Banish={21000,48},Conflagrate={27000,60},Corruption={24000,54},["Create Firestone"]={25000,56},["Create Healthstone"]={26000,58},["Create Soulstone"]={27000,60},["Create Spellstone"]={27000,60},["Curse of Recklessness"]={25000,56},["Curse of Tongues"]={22000,50},["Curse of Weakness"]={23000,52},["Curse of the Elements"]={22000,50},["Death Coil"]={26000,58},["Demon Armor"]={27000,60},["Detect Invisibility"]={22000,50},["Drain Life"]={24000,54},["Drain Mana"]={24000,54},["Drain Soul"]={23000,52},["Eye of Kilrogg"]={3800,22},Fear={25000,56},["Health Funnel"]={27000,60},Hellfire={24000,54},["Howl of Terror"]={24000,54},Immolate={27000,60},Incinerate={27000,60},["Life Tap"]={25000,56},["Rain of Fire"]={26000,58},["Ritual of Summoning"]={2500,20},["Searing Pain"]={26000,58},["Sense Demons"]={4800,24},["Shadow Bolt"]={27000,60},["Shadow Ward"]={23000,52},Shadowburn={25000,56},["Siphon Life"]={26000,58},["Soul Fire"]={25000,56},["Subjugate Demon"]={26000,58},["Unending Breath"]={1600,16}}
 end)()
 D.vendx = D.vendx or {}
@@ -15682,6 +15686,7 @@ t[256389]="v"
 t[256400]="v"
 t[256571]="v"
 t[256575]="v"
+t[256629]="vr"
 t[256655]="t"
 t[256657]="vr"
 t[256658]="t"
@@ -17190,7 +17195,7 @@ t["2>43"]=508
 t["2>45"]=176
 t["2>5"]=114
 t["2>6"]=259
-t["2>66"]=506
+t["2>66"]=507
 t["2>67"]=563
 t["2>7"]=343
 t["2>71"]=157
@@ -17624,7 +17629,7 @@ t["65>73"]=817
 t["65>79"]=776
 t["65>80"]=417
 t["66>12"]=481
-t["66>14"]=85
+t["66>14"]=86
 t["66>16"]=138
 t["66>19"]=662
 t["66>2"]=432
@@ -20523,6 +20528,7 @@ t[13483]={15000,0,1}
 t[13484]={15000,3000,1}
 t[13485]={15000,0,1}
 t[13501]={30000,7500,1}
+t[13517]={40000,0,1}
 t[13724]={6000,300,5}
 t[13810]={6000,300,5}
 t[13813]={6000,300,5}
@@ -21961,6 +21967,7 @@ t[254118]={5875,1175,1}
 t[254124]={100000,25000,1}
 t[254682]={6875,1375,1}
 t[255729]={80000,20000,1}
+t[256036]={430,86,1}
 t[260629]={50,12,1}
 t[260631]={150,37,1}
 t[260632]={120,30,1}
@@ -45413,6 +45420,7 @@ t[99195]=1
 t[99200]=1
 t[99267]=1
 t[100282]=1
+t[100298]=1
 end)()
 D.qgone = D.qgone or {}
 ;(function() local t = D.qgone
@@ -49406,12 +49414,12 @@ t[70]={boss={[547]={6,6.8},[548]={2,5},[549]={5,12.6},[551]={6,20.5},[552]={6,26
 t[109]={boss={[3582]={6,21.5},[3583]={5,50.9},[3584]={9,47.7},[3586]={9,46.4},[3587]={6,44.5},[3588]={6,44.3},[3589]={6,42.6}},bylv={[50]={cp=0,k=239,qc=0,qxp=0,runs=1,ta=70.9,vv=77786,xp=21777},[51]={cp=4264,k=195,qc=0,qxp=0,runs=1,t=54.4,ta=55.7,vv=162949,xp=23351},[52]={cp=0,k=0,qc=0,qxp=0,runs=1,ta=52.5,vv=309902,xp=0},[54]={cp=30593,k=261.5,qc=4594,qxp=13853,runs=2,t=80.3,ta=65.4,vv=233191.5,xp=23095.5},[55]={cp=0,k=74,qc=4594,qxp=13853,runs=2,t=60.7,ta=214.5,vv=169554,xp=6382},[60]={cp=0,k=0,qc=0,qxp=0,runs=4,t=102.8,ta=19.3,vv=25345.5,xp=0}},clr=4,cp=0,dd=0.73,g=5,k=0,last="3584",lv=55,most=7,n="Sunken Temple",qc=0,qxp=0,runs=11,t=70.5,ta=55.7,vv=162949,xp=0}
 t[129]={boss={[2780]={5,12.5},[2781]={5,53.6},[2782]={5,25.8},[2783]={1,34.5},[2784]={5,23.2},[2785]={5,33.1}},bylv={[36]={cp=0,k=312,qc=0,qxp=10775,runs=1,ta=93.3,vv=91420,xp=48200},[38]={cp=0,k=275,qc=0,qxp=0,runs=1,ta=63.3,vv=34032,xp=20277},[39]={cp=0,k=314,qc=0,qxp=11098,runs=1,ta=91.8,vv=83887,xp=22466},[45]={cp=695,k=135,qc=0,qxp=0,runs=1,t=41.4,ta=46.7,vv=44169,xp=6436},[46]={cp=0,k=104,qc=0,qxp=5390,runs=1,ta=34.8,vv=24782,xp=4310}},clr=1,cp=0,dd=0.2,g=5,k=275,last="2785",lv=39,most=6,n="Razorfen Downs",qc=0,qxp=5390,runs=5,t=41.4,ta=63.3,vv=44169,xp=20277}
 t[189]={boss={[444]={16,4},[446]={14,13},[447]={13,26.4},[448]={13,18.4},[449]={10,31.1},[450]={9,28.7},[2779]={14,12.2}},bylv={[30]={cp=4029.5,k=71,qc=0,qxp=0,runs=2,ta=18.1,vv=4515,xp=9868},[31]={cp=3633.5,k=67,qc=0,qxp=0,runs=4,ta=19.3,vv=12420.5,xp=5998.5},[32]={cp=5461,k=81,qc=0,qxp=0,runs=5,ta=16.8,vv=11366,xp=7036},[34]={cp=11592,k=76,qc=0,qxp=0,runs=1,ta=33.6,vv=200,xp=9313},[35]={cp=2582,k=103.5,qc=0,qxp=0,runs=4,ta=33.9,vv=27030.5,xp=16999},[37]={cp=0,k=132,qc=0,qxp=0,runs=1,ta=37.4,vv=26218,xp=27770},[39]={cp=146,k=6,qc=0,qxp=0,runs=4,ta=30.4,vv=990.5,xp=1815},[40]={cp=0,k=132,qc=0,qxp=0,runs=3,ta=37.1,vv=39449,xp=11112},[41]={cp=97.5,k=2,qc=0,qxp=0,runs=2,ta=64.6,vv=22515,xp=655},[42]={cp=230,k=38.5,qc=0,qxp=0,runs=2,ta=36,vv=16981.5,xp=6176.5},[43]={cp=60,k=0,qc=0,qxp=0,runs=1,ta=31.9,vv=7360,xp=0},[45]={cp=463.5,k=11.5,qc=0,qxp=0,runs=2,ta=34.1,vv=6242,xp=2361},[49]={cp=19323,k=7,qc=0,qxp=0,runs=1,t=71.3,ta=86.9,vv=65949,xp=1704},[57]={cp=2674,k=0,qc=0,qxp=0,runs=1,ta=48.8,vv=60801,xp=0},[60]={cp=532,k=0,qc=0,qxp=0,runs=1,t=41.5,ta=40.5,vv=146137,xp=0}},clr=2,cp=767.5,dd=0.29,g=5,k=75.5,last="447",lv=38,most=7,n="Scarlet Monastery",qc=0,qxp=0,runs=34,t=56.4,ta=29.9,vv=13049,xp=7400}
-t[209]={boss={[593]={7,46.8},[594]={5,53.1},[595]={7,23.1},[596]={9,10.5},[597]={7,23.9},[598]={5,42.3},[599]={5,42.9},[600]={5,48.6}},bylv={[45]={cp=0,k=1,qc=0,qxp=0,runs=1,ta=6.2,vv=0,xp=145},[46]={cp=0,k=248,qc=0,qxp=0,runs=1,ta=59.2,vv=70688,xp=25675},[47]={cp=1507,k=226,qc=0,qxp=0,runs=3,t=60.7,ta=56.8,vv=70836,xp=20556},[48]={cp=90,k=7,qc=0,qxp=0,runs=1,ta=60.1,vv=100,xp=1618},[51]={cp=0,k=0,qc=0,qxp=0,runs=1,ta=66.1,vv=117142,xp=0},[52]={cp=18987,k=304,qc=0,qxp=0,runs=1,t=65.9,ta=77,vv=93580,xp=21189},[60]={cp=3512,k=0,qc=0,qxp=0,runs=4,ta=16.8,vv=51142.5,xp=0}},clr=3,cp=45,dd=0.67,g=1,k=1,last="594",lv=49.5,most=8,n="Zul'Farrak",qc=0,qxp=0,runs=12,t=63.7,ta=56.1,vv=70762,xp=488.5}
+t[209]={boss={[593]={9,45.6},[594]={7,23.6},[595]={9,18.6},[596]={11,9},[597]={9,18.5},[598]={5,42.3},[599]={5,42.9},[600]={7,43}},bylv={[45]={cp=0,k=1,qc=0,qxp=0,runs=1,ta=6.2,vv=0,xp=145},[46]={cp=0,k=248,qc=0,qxp=0,runs=1,ta=59.2,vv=70688,xp=25675},[47]={cp=1507,k=226,qc=0,qxp=0,runs=3,t=60.7,ta=56.8,vv=70836,xp=20556},[48]={cp=90,k=7,qc=0,qxp=0,runs=1,ta=60.1,vv=100,xp=1618},[51]={cp=0,k=0,qc=0,qxp=0,runs=1,ta=66.1,vv=117142,xp=0},[52]={cp=18987,k=304,qc=0,qxp=0,runs=1,t=65.9,ta=77,vv=93580,xp=21189},[60]={cp=8128.5,k=0,qc=0,qxp=0,runs=6,ta=31.7,vv=107081,xp=0}},clr=3,cp=798.5,dd=0.57,g=1,k=0.5,last="594",lv=51.5,most=8,n="Zul'Farrak",qc=0,qxp=0,runs=14,t=63.7,ta=56.1,vv=76748.5,xp=72.5}
 t[229]={boss={[267]={10,17},[268]={10,22.4},[269]={10,18.2},[270]={10,30.6},[271]={4,58.7},[272]={10,48.9},[273]={10,49.4},[274]={10,48.7},[275]={12,51.4},[3062]={29,15.2},[3063]={29,33.4},[3068]={25,44.4},[3069]={25,58.8},[3070]={9,54.8}},bylv={[57]={cp=2322,k=400,qc=18400,qxp=11850,runs=1,ta=111.5,vv=798895,xp=110238},[59]={cp=0,k=216,qc=0,qxp=0,runs=3,ta=76.3,vv=192622,xp=13450},[60]={cp=0,k=0,qc=0,qxp=0,runs=35,t=145.7,ta=62.9,vv=242442,xp=0}},clr=3,cp=0,dd=1.67,g=10,k=0,last="3069",lv=60,most=13,n="Blackrock Spire",qc=0,qxp=0,runs=39,t=145.7,ta=65.5,vv=242442,xp=0}
 t[230]={boss={[227]={9,12.2},[228]={8,22.6},[229]={8,25.2},[230]={16,31.5},[231]={11,45.5},[232]={14,38.8},[233]={10,51},[234]={12,45.6},[235]={10,46.8},[236]={15,46.4},[237]={15,56.2},[238]={14,67},[239]={11,63.7},[240]={14,67.9},[241]={9,76.3},[242]={13,82},[243]={11,95.5},[244]={15,76.2},[2790]={15,88.6},[2791]={7,75.5}},bylv={[53]={cp=8634,k=172,qc=0,qxp=0,runs=3,ta=56.7,vv=114634,xp=19816},[54]={cp=6910,k=216,qc=0,qxp=0,runs=1,ta=68.1,vv=120073,xp=23651},[55]={cp=5076.5,k=197,qc=15481.5,qxp=9192.5,runs=4,ta=123.4,vv=307172.5,xp=22763.5},[56]={cp=10000,k=0,qc=31000,qxp=20960,runs=1,ta=141.6,vv=561179,xp=0},[57]={cp=11358,k=383,qc=0,qxp=0,runs=1,ta=119.2,vv=174433,xp=32883},[58]={cp=10000,k=0,qc=35882,qxp=23998,runs=1,t=110,ta=111,vv=527646,xp=0},[59]={cp=0,k=271,qc=0,qxp=0,runs=1,ta=83.7,vv=363817,xp=23260},[60]={cp=2150,k=0,qc=0,qxp=0,runs=9,t=165.2,ta=57.4,vv=279808,xp=0}},clr=2,cp=6910,dd=1.33,g=5,k=0,last="2790",lv=58,most=20,n="Blackrock Depths",qc=0,qxp=0,runs=21,t=137.6,ta=83.7,vv=235173,xp=0}
-t[249]={boss={[1084]={8,39.6}},bylv={[60]={cp=0,k=0,qc=0,qxp=0,runs=8,t=39.6,ta=42.8,vv=90062.5,xp=0}},clr=8,cp=0,dd=1.88,g=38.5,k=0,last="1084",lv=60,most=1,n="Onyxia's Lair",qc=0,qxp=0,runs=8,t=39.6,ta=42.8,vv=90062.5,xp=0}
+t[249]={boss={[1084]={9,57.3}},bylv={[60]={cp=0,k=0,qc=0,qxp=0,runs=9,t=57.3,ta=55.4,vv=81134,xp=0}},clr=9,cp=0,dd=2.33,g=40,k=0,last="1084",lv=60,most=1,n="Onyxia's Lair",qc=0,qxp=0,runs=9,t=57.3,ta=55.4,vv=81134,xp=0}
 t[289]={boss={[2801]={22,43.2},[2802]={22,33.1},[2803]={22,36.9},[2804]={3,52.1},[2805]={17,8.8},[2806]={22,36.9},[2807]={22,38.5},[2808]={22,31.3},[2809]={6,41.8},[2810]={20,24.8},[2811]={22,17},[2812]={22,38.1},[2813]={6,41.7},[3055]={3,22}},bylv={[58]={cp=0,k=157,qc=0,qxp=0,runs=1,ta=57.8,vv=345849,xp=29317},[59]={cp=5730,k=229,qc=0,qxp=0,runs=1,ta=58.4,vv=182382,xp=47394},[60]={cp=0,k=0,qc=0,qxp=0,runs=21,t=107,ta=46,vv=344493,xp=0}},clr=1,cp=0,dd=1.48,g=5,k=0,last="2801",lv=60,most=14,n="Scholomance",qc=0,qxp=0,runs=23,t=107,ta=47.4,vv=344493,xp=0}
-t[329]={boss={[472]={15,15},[473]={14,14.1},[474]={21,19.7},[475]={21,32.1},[476]={21,24.1},[477]={20,39.8},[478]={20,41.4},[479]={22,18.6},[480]={21,16.6},[481]={21,27.6},[482]={22,33.6},[483]={21,39.7},[484]={21,43},[2795]={15,18.1},[2796]={18,28.3},[2797]={10,16.5},[2799]={1,55.4},[2800]={2,34.1}},bylv={[59]={cp=0,k=182,qc=0,qxp=0,runs=2,ta=47.5,vv=355584.5,xp=24316.5},[60]={cp=0,k=0,qc=0,qxp=0,runs=34,t=97.8,ta=48.6,vv=234484,xp=0}},clr=1,cp=0,dd=0.83,g=5,k=0,last="478",lv=60,most=17,n="Stratholme",qc=0,qxp=0,runs=36,t=97.8,ta=48.6,vv=258900,xp=0}
+t[329]={boss={[472]={16,14.7},[473]={15,13.9},[474]={23,18.8},[475]={23,31.9},[476]={23,24.1},[477]={22,38.6},[478]={22,39.9},[479]={22,18.6},[480]={21,16.6},[481]={21,27.6},[482]={22,33.6},[483]={21,39.7},[484]={21,43},[2795]={15,18.1},[2796]={19,28},[2797]={10,16.5},[2799]={1,55.4},[2800]={2,34.1}},bylv={[59]={cp=0,k=182,qc=0,qxp=0,runs=2,ta=47.5,vv=355584.5,xp=24316.5},[60]={cp=1439.5,k=0,qc=0,qxp=0,runs=36,t=97.8,ta=48.4,vv=234484,xp=0}},clr=1,cp=0,dd=0.79,g=5,k=0,last="478",lv=60,most=17,n="Stratholme",qc=0,qxp=0,runs=38,t=97.8,ta=48.4,vv=253436.5,xp=0}
 t[349]={boss={[422]={5,29.6},[423]={5,25.1},[424]={5,30.6},[425]={5,44.2},[426]={5,65.2},[427]={4,70.1},[428]={5,77.5},[429]={6,70.5}},bylv={[48]={cp=0,k=308,qc=0,qxp=0,runs=1,ta=102.2,vv=138539,xp=26317},[49]={cp=0,k=49,qc=0,qxp=0,runs=1,ta=18.7,vv=10539,xp=8119},[50]={cp=5013,k=304,qc=0,qxp=0,runs=1,t=78,ta=80.2,vv=187219,xp=23202},[51]={cp=2131,k=142,qc=2762.5,qxp=8875,runs=2,t=69.9,ta=82.2,vv=160408,xp=9807.5},[52]={cp=14974,k=362,qc=5525,qxp=17927,runs=1,t=128.6,ta=130,vv=298494,xp=27754}},clr=4,cp=2131,dd=0.67,g=5,k=294,last="427",lv=50.5,most=8,n="Maraudon",qc=0,qxp=0,runs=6,t=77.8,ta=82.2,vv=162879,xp=21408.5}
 t[389]={boss={[2732]={9,8.5},[2733]={7,17.6},[2734]={7,21.6},[2735]={7,25}},bylv={[13]={cp=623.5,k=101.5,qc=0,qxp=1800,runs=2,t=19.6,ta=22.3,vv=5069,xp=4982},[14]={cp=0,k=107,qc=0,qxp=0,runs=5,t=29.1,ta=29.3,vv=3858,xp=4936},[17]={cp=0,k=105,qc=0,qxp=1800,runs=1,t=25,ta=28.2,vv=4420,xp=5085},[60]={cp=0,k=0,qc=0,qxp=0,runs=1,ta=10.3,vv=0,xp=0}},clr=7,cp=0,dd=0.11,g=5,k=105,last="2735",lv=14,most=4,n="Ragefire Chasm",qc=0,qxp=1800,runs=9,t=25,ta=24.4,vv=3858,xp=4936}
 t[429]={boss={[343]={3,29.3},[344]={6,23.9},[345]={2,40.3},[346]={2,55.8},[347]={6,36.1},[348]={5,41.6},[349]={5,42.2},[350]={6,16.2},[361]={5,44.5},[362]={2,24.8},[363]={1,28.3},[364]={2,33.9},[365]={2,39.7},[366]={2,49.4},[368]={2,54.3},[2792]={3,30.8},[2794]={1,13.2}},bylv={[60]={cp=0,k=0,qc=0,qxp=0,runs=14,t=150.3,ta=38.3,vv=115163,xp=0}},clr=1,cp=0,dd=1.93,g=5,k=0,last="361",lv=60,most=10,n="Dire Maul",qc=0,qxp=0,runs=14,t=150.3,ta=38.3,vv=115163,xp=0}
@@ -50609,8 +50617,8 @@ t[7153]={[55]=174}
 t[7154]={[55]=176}
 t[7155]={[55]=192}
 t[7156]={[56]=285}
-t[7157]={[56]=298}
-t[7158]={[56]=298}
+t[7157]={[56]=298,[59]=239}
+t[7158]={[56]=298,[59]=227}
 t[7307]={[22]=163}
 t[7308]={[22]=155}
 t[7310]={[22]=178}
@@ -50637,8 +50645,8 @@ t[7454]={[56]=716,[57]=731}
 t[7455]={[56]=300,[57]=282,[58]=268}
 t[7456]={[57]=374,[58]=337}
 t[7457]={[55]=366,[56]=297}
-t[7458]={[55]=658,[56]=319,[58]=531}
-t[7459]={[58]=599}
+t[7458]={[55]=658,[56]=319,[58]=531,[59]=272}
+t[7459]={[58]=599,[59]=302}
 t[7460]={[58]=548}
 t[7524]={[53]=682,[58]=317}
 t[7584]={[44]=270}
@@ -50767,6 +50775,7 @@ t[10802]={[54]=1380}
 t[10816]={[56]=618,[57]=560}
 t[10824]={[59]=1275}
 t[10896]={[30]=174,[33]=142}
+t[10916]={[59]=302}
 t[10928]={[24]=100,[43]=136,[49]=68}
 t[10979]={[51]=391,[57]=251}
 t[10992]={[30]=390,[33]=293}
@@ -50896,21 +50905,21 @@ t[248464]={[9]=112,[11]=74}
 t[248709]={[57]=30,[58]=28}
 t[249051]={[57]=746,[58]=677}
 t[249053]={[58]=636,[59]=281}
-t[249220]={[57]=352,[59]=305}
-t[249221]={[57]=350,[59]=321}
-t[249222]={[57]=352,[59]=301}
+t[249220]={[57]=352,[59]=298}
+t[249221]={[57]=350,[59]=319}
+t[249222]={[57]=352,[59]=305}
 t[249223]={[57]=301}
 t[249224]={[59]=314}
-t[249228]={[58]=329,[59]=312}
+t[249228]={[58]=329,[59]=309}
 t[249229]={[57]=748,[58]=384}
 t[249230]={[57]=712,[58]=428,[59]=340}
-t[249237]={[57]=680}
-t[249247]={[57]=712,[58]=345,[59]=302}
+t[249237]={[57]=680,[59]=301}
+t[249247]={[57]=712,[58]=345,[59]=301}
 t[249474]={[58]=301}
 t[249490]={[57]=726,[59]=323}
-t[249491]={[58]=358,[59]=265}
+t[249491]={[58]=358,[59]=277}
 t[249493]={[57]=712,[58]=330,[59]=323}
-t[249551]={[58]=370}
+t[249551]={[58]=370,[59]=357}
 t[250282]={[12]=71}
 t[250868]={[7]=60,[8]=51,[9]=37}
 t[250873]={[2]=68,[3]=30,[4]=20}
@@ -50941,8 +50950,8 @@ t[251918]={[7]=80}
 t[251966]={[9]=71}
 t[252063]={[58]=309,[59]=279}
 t[252068]={[9]=64}
-t[252096]={[58]=292,[59]=286}
-t[252116]={[58]=318,[59]=248}
+t[252096]={[58]=292,[59]=285}
+t[252116]={[58]=318,[59]=271}
 t[252711]={[43]=242,[45]=414,[46]=284}
 t[252820]={[10]=69}
 t[253272]={[45]=414,[46]=376}
