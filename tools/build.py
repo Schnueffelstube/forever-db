@@ -3020,6 +3020,37 @@ def fix_spf(db, fx):
     return n
 
 
+def fix_portals(db, fx):
+    """fixes.json "portal": {instance map id: {"at": [x, y], "z": height, "names": [...]}} completes a row of spf.Entrances (R-27,
+    2026-12-29): the height only where the source has none and the portal still stands within 5 yd of "at", where the height was
+    checked; other names of the same portal as `names`. "gate": {dungeon area id: instance map id, "spots": [...]} marks a dng row
+    whose spots are only the gates of the mountain around it: its 4th value says whose portal in spf.Entrances is the real way in.
+    Not marked once the row's spots are other ones. Each needs its "_about_portal_<id>" / "_about_gate" line. -> how many"""
+    n, num = 0, lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
+    ent = (db.get("spf") or {}).get("Entrances")
+    ent = ent if isinstance(ent, dict) else {}
+    for k, f in (fx.get("portal") or {}).items():
+        e = ent.get(str(k))
+        if not isinstance(e, dict) or not fx.get("_about_portal_%s" % k):
+            continue
+        at = f.get("at")
+        if num(f.get("z")) and e.get("z") is None and at and num(e.get("x")) and num(e.get("y")) \
+                and (e["x"] - at[0]) ** 2 + (e["y"] - at[1]) ** 2 <= 25:
+            e["z"] = f["z"]
+            n += 1
+        if f.get("names"):
+            e["names"] = list(f["names"])
+            n += 1
+    gate = fx.get("gate") or {}
+    dng = db.get("dng") or {}
+    for a, inst in gate.items() if fx.get("_about_gate") else ():
+        r = dng.get(a) or (dng.get(int(a)) if a.isdigit() else None)
+        if a != "spots" and isinstance(r, list) and len(r) == 3 and r[2] == gate.get("spots") and str(inst) in ent:
+            r.append(inst)
+            n += 1
+    return n
+
+
 def apply_fixes(db, path, recorded_sp=None, removed=None):
     """fixes.json: hand-checked corrections that win over the sources. Spots recorded in game stay (unless a player
     removed them in game)."""
@@ -3049,6 +3080,7 @@ def apply_fixes(db, path, recorded_sp=None, removed=None):
         n += 1
     n += drop_spots(db, fx, recorded_sp)
     n += fix_spf(db, fx)
+    n += fix_portals(db, fx)
     for t in ("qg", "qe"):
         tbl = db.setdefault(t, {})
         for q, keys in (fx.get(t) or {}).items():

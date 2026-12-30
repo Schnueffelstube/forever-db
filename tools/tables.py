@@ -47,7 +47,7 @@ COLUMNS = {
     "taxi": ("flight node id", ["name", "continent", "world x", "world y", "height", "flags", "Horde mount", "Alliance mount"]),
     "area": ("area id", ["name", "continent / instance map", "parent area", "level", "side (2 Alliance, 4 Horde)", "flags"]),
     "umap": ("uiMap id", ["name", "parent uiMap", "type", "flags"]),
-    "dng": ("area id", ["name", "area around it", "entrances [uiMap, x, y, ...]"]),
+    "dng": ("area id", ["name", "area around it", "entrances [uiMap, x, y, ...]", "only when those are just the gates of the mountain around it: the instance map id whose portal in spf.Entrances is the real way in"]),
     "enc": ("encounter id", ["name", "instance map id"]),
     "skt": (SPELL, ["skill line", "learnable at", "yellow at", "green at", "grey at"]),
     "sla": (SPELL, ["* [skill line, lowest rank, yellow, grey, acquire method, class mask, skill-ups, supersedes]"]),

@@ -237,12 +237,12 @@ Tables:
 | (recordings) `nspawn` | Questicus: quest mobs / objects seen standing (out of combat, next to the player) more than 30 yards from every known spawn - merged into `spw` (or `spm` when only map spots are known), 30 yards apart |
 | `skin` | `{item: {npc, chance per 10000, npc, chance, ...}}` (flat like drop) what skinning a mob gives (Drop Tables, 3+ skinned corpses) |
 | `gold` | `{npc: [average copper per kill, smallest pile, largest pile, kills]}` (Drop Tables) |
-| `spf` | Shortest Path Forever travel data (TaxiNodes, TaxiPaths, Docks, Routes, Portals, Teleports, Entrances, trainers, Food, Drink, TownAreas, Zones, Walks) |
+| `spf` | Shortest Path Forever travel data (TaxiNodes, TaxiPaths, Docks, Routes, Portals, Teleports, Entrances (`[instance map id] = {name, names = its other names, map, x, y, z}`; no `z`: not known), trainers, Food, Drink, TownAreas, Zones, Walks) |
 | `spw` | spawn world coordinates per map. Convert in game with `C_Map.GetMapPosFromWorldPos` |
 | `qe` | quest enders (same keys as `qg`) |
 | `qx` | quest details from QuestieDB, per quest: 1 races mask, 2 classes mask, 3 preQuestSingle (any one of them; a source's own, or proven: the quest before hands out the item that starts this one - never worked out from "next in chain" alone), 4 preQuestGroup, 5 exclusiveTo, 6 breadcrumbFor, 7 nextInChain, 8 creature objectives, 9 object objectives, 10 item objectives, 11 zoneOrSort, 12 questFlags, 13 specialFlags, 14 requiredSkill {id, value}, 15 reputation rewards {faction, value, ...}, 16 exploration spots {[uiMap] = {x, y, ...}}, 17 parentQuest, 18 sourceItem, 19 requiredMinRep, 20 breadcrumbs, 21 requiredSourceItems, 22 extra objective spots {[uiMap] = {x, y, ...}}, 23 extra objective targets {"c123", "o45"} |
 | `nfac` | NPC friendly to: "A", "H" or "AH" |
-| `dng` | dungeon entrances (QuestieDB): [areaId] = {name, parentArea, {uiMap, x, y, ...}} (also under alternative area ids) |
+| `dng` | dungeon entrances (QuestieDB): [areaId] = {name, parentArea, {uiMap, x, y, ...}} (also under alternative area ids). A 4th value (Blackrock Mountain's dungeons and raids) says the spots are only the mountain's gates: the real portal is `spf.Entrances[4th value]` |
 | `ind` | npcs / objects that live inside a dungeon: ["c123"] = {areaId, ...} (route to its `dng` entrance); QuestieDB, then who AllTheThings lists inside |
 | `ptl` | patrol paths of moving mobs, recorded in game with Questicus `/qc patrol` (the longest recording wins): ["c123"] = {[uiMap] = {x, y, ...} in walking order} |
 | (recordings) `removed` | spots players Ctrl-clicked away in Questicus ("nothing here"): the matching `spw` / `spm` points of that npc / object are deleted at build time (12 yd / 15 map units); fixes.json still wins |

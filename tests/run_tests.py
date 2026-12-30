@@ -1659,6 +1659,16 @@ def feature_checks(tmp, check):
     check("R-8: fixes.json spf replaces a sourced row spf has; not without a source line, not a new key or table",
           d13["spf"]["Entrances"]["3001"]["x"] == -6114.7 and d13["spf"]["Entrances"]["36"]["x"] == -11208
           and "999" not in d13["spf"]["Entrances"] and "Portals" not in d13["spf"])
+    # R-27 (EverArrow): portals' heights and names, dungeons whose spots are only the gates around them
+    fx27 = json.load(open(os.path.join(ROOT, "fixes.json"), encoding="utf-8"))
+    g27 = [1427, 348, 853, 1428, 294, 383]
+    d27 = lambda: {"spf": {"Entrances": {"469": {"map": 0, "x": -7663.4, "y": -1218.7}, "48": {"map": 1, "x": 4300, "y": 748}, "109": {"map": 0, "x": -10170.1, "y": -3996, "z": -112}, "229": {"map": 0, "name": "Blackrock Spire", "x": 1, "y": 1, "z": 287}, "230": {}}},
+                   "dng": {"7307": ["Upper Blackrock Spire", 51, list(g27)], 1583: ["Blackrock Spire", 51, list(g27)], "1584": ["Blackrock Depths", 51, [1427, 300, 800]], "2677": ["Blackwing Lair", 46, list(g27)], "2717": ["Molten Core", 46, list(g27)]}}
+    a27 = d27(); n27 = B.fix_portals(a27, fx27); e27 = a27["spf"]["Entrances"]
+    check("R-27: a height only where none is known and the portal stands where it was checked; other names; gates marked, not once the spots change or without a portal",
+          e27["469"]["z"] == 288.5 and "z" not in e27["48"] and e27["109"]["z"] == -112 and e27["229"]["z"] == 287 and e27["229"]["names"] == ["Lower Blackrock Spire", "Upper Blackrock Spire"]
+          and [a27["dng"][k][3:] for k in ("7307", 1583, "1584", "2677", "2717")] == [[229], [229], [], [469], []] and n27 == 5)
+    b27 = d27(); check("R-27: nothing without a source line", B.fix_portals(b27, {k: v for k, v in fx27.items() if not k.startswith("_about")}) == 0 and b27 == d27())
     d14 = {"umaa": {"1": [1449, 1, 490, 0, 0, 1, 1, -8433.33, -3166.67, -1000000, -5966.67, 533.33, 1000000],
                     "2": [1436, 0, 40, 0, 0, 1, 1, -12000, 0, -1e6, -10000, 2000, 1e6]},
            "dng": {"16667": ["The Shaper's Terrace", 490, [1449, 480, 60]], "1581": ["The Deadmines", 40, [1436, 425, 717]]},
