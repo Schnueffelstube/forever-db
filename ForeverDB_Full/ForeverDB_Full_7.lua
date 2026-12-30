@@ -3056,6 +3056,7 @@ t[96334]={o="Enter Alcaz Prison and collect 8 Blood Red Bandanas from the human 
 t[96335]={o="Recover the Alcaz Shackle Key from The Questioner in Alcaz Prison."}
 t[96337]={o="Use the note provided by Mason Connery to find his hidden treasure."}
 t[96351]={o="Attain 300 Skill in either Blacksmithing, Leatherworking, or Tailoring, then speak with Aisarra Nightmeadow atop Mount Hyjal."}
+t[96366]={o="Speak with Aisarra Nightmeadow to choose which slot of armor you wish to focus your crafting efforts toward."}
 t[96369]={o="Report back to Commander Folkar."}
 t[96381]={o="Enter the Alcaz Prison and slay 15  Strashasz Soldiers, 8 Strashaz Enchantresses, and bring the head of Tidemistress Ca'zass to Sully McCleary."}
 t[96390]={o="Slay 10 Dark Iron Spies in Dun Morogh."}
