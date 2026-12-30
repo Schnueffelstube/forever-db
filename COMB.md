@@ -1,13 +1,13 @@
 # Checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-30 03:46 UTC against the published database (data ba05c7d6156f4ac5). Only what passed goes into the next release; held entries are checked again every 30 minutes, nothing in incoming/ is ever deleted.
+Checked 2026-12-30 11:51 UTC against the published database (data 2f34b57317e5e223). Only what passed goes into the next release; held entries are checked again every 30 minutes, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 71236 |
-| held (unusual ones wait for 2 players; other names and hand-drawn things are only taken from the maintainer) | 16220 |
-| removed (junk / fake) | 64 |
-| recordings checked | 87 |
+| kept | 71979 |
+| held (unusual ones wait for 2 players; other names and hand-drawn things are only taken from the maintainer) | 16295 |
+| removed (junk / fake) | 67 |
+| recordings checked | 88 |
 
 ## Senders
 
@@ -27,33 +27,33 @@ Checked 2026-12-30 03:46 UTC against the published database (data ba05c7d6156f4a
 | relay-z7lstn | 5 | 2 | 0 |  |
 | u13260d0f8fca | 39 | 0 | 0 |  |
 | u291dfdc68f12 | 999 | 33 | 0 |  |
-| u3f88c0b30b7f | 284 | 4 | 0 |  |
-| u4d75d9779c1b | 5499 | 124 | 0 |  |
-| u4f815cc1a4b6 | 2704 | 89 | 0 |  |
-| u526e7d695fad | 5570 | 488 | 2 |  |
+| u3f88c0b30b7f | 500 | 9 | 0 |  |
+| u4d75d9779c1b | 5643 | 125 | 0 |  |
+| u4f815cc1a4b6 | 2712 | 89 | 0 |  |
+| u526e7d695fad | 5570 | 487 | 2 |  |
 | u61d6b1f8015a | 1133 | 24 | 0 |  |
-| u673856c8f840 | 3633 | 400 | 1 |  |
+| u673856c8f840 | 3649 | 419 | 1 |  |
 | u6dc422ef42ba | 874 | 21 | 0 |  |
 | u6f984c61879d | 1643 | 66 | 1 |  |
 | u84d7aaace3be | 7217 | 269 | 1 |  |
 | u8c967cb1ffe0 | 1202 | 1950 | 0 |  |
-| u93a104862cce | 5672 | 4 | 8 |  |
+| u93a104862cce | 5888 | 5 | 11 |  |
 | u9d49447a6009 | 5039 | 2965 | 0 |  |
 | ua33bbe570418 | 2534 | 57 | 0 |  |
-| uaa16cc386245 | 595 | 32 | 0 |  |
+| uaa16cc386245 | 600 | 35 | 0 |  |
 | uae51eaa1f37e | 913 | 1209 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
 | ucf7276ec3c14 | 7635 | 156 | 0 |  |
-| ud00fd4d74618 | 1426 | 219 | 0 |  |
+| ud00fd4d74618 | 1426 | 218 | 0 |  |
 | ud6ffba990f0b | 3343 | 2038 | 0 |  |
 | udee98454002d | 1276 | 32 | 0 |  |
 | ue5e94c147cc3 | 1610 | 78 | 0 |  |
-| uec45d392afb6 | 0 | 0 | 0 |  |
-| uf32e8563464f | 4888 | 4517 | 1 |  |
+| uec45d392afb6 | 81 | 0 | 0 |  |
+| uf32e8563464f | 4945 | 4565 | 1 |  |
 | uf501b02fd5d1 | 8 | 30 | 0 |  |
 | ufd99585026ee | 449 | 167 | 50 |  |
 
-## Removed (64)
+## Removed (67)
 
 - `u526e7d695fad` dg 90 - 4 entries that aren't room names / landmarks / counts
 - `u526e7d695fad` drun 1798312699-90 - impossible run: qc
@@ -65,6 +65,9 @@ Checked 2026-12-30 03:46 UTC against the published database (data ba05c7d6156f4a
 - `u93a104862cce` cfact 250079 - 1 impossible facts
 - `u93a104862cce` cfact 250080 - 2 impossible facts
 - `u93a104862cce` cfact 250082 - 1 impossible facts
+- `u93a104862cce` cstat 10372 - 1 impossible numbers
+- `u93a104862cce` cstat 10762 - 1 impossible numbers
+- `u93a104862cce` cstat 9818 - 1 impossible numbers
 - `u93a104862cce` dg 289 - 3 entries that aren't room names / landmarks / counts
 - `u93a104862cce` dg 2999 - 1 entries that aren't room names / landmarks / counts
 - `u93a104862cce` drun 1798091225-389 - impossible run: time inside
@@ -120,7 +123,7 @@ Checked 2026-12-30 03:46 UTC against the published database (data ba05c7d6156f4a
 - `ufd99585026ee` clog 257521 - 1 impossible places
 - `ufd99585026ee` clog 271712 - 1 impossible places
 
-## Held (16220)
+## Held (16295)
 
 - `relay-5dmfb49rvidg` item 10290 - name 'Teinture rose', the database says 'Pink Dye'
 - `relay-5dmfb49rvidg` item 10647 - name "Encre d'ingénieur", the database says "Engineer's Ink"
@@ -422,4 +425,4 @@ Checked 2026-12-30 03:46 UTC against the published database (data ba05c7d6156f4a
 - `relay-5dmfb49rvidg` obj 170044 - another name, the database says 'Wooden Chair'
 - `relay-5dmfb49rvidg` obj 170045 - another name, the database says 'Wooden Chair'
 - `relay-5dmfb49rvidg` obj 175030 - another name, the database says 'Wooden Chair'
-- ... and 15920 more (comb.json has them all)
+- ... and 15995 more (comb.json has them all)
