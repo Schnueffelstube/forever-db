@@ -135,6 +135,7 @@
   "qx": 6151,
   "rare": 12,
   "rarenpc": 414,
+  "rback": 0,
   "rdisc": 4,
   "recipe": 2255,
   "repitem": 43,
@@ -177,6 +178,7 @@
   "taxi": 101,
   "tcost": 313,
   "tgrid": 6,
+  "todo": 54,
   "toy": 22,
   "train": 6,
   "trainer": 507,
@@ -207,14 +209,14 @@
   "mobs": 3890,
   "submissions": 391
  },
- "fixes": 122,
+ "fixes": 138,
  "gaps": {
   "items without a name that turn up": 11,
   "npcs with a gap": 68,
   "objects with a gap": 6,
   "quests with a gap": 97
  },
- "hash": "cfefb9a33eeae4db",
+ "hash": "b7c5ac177a0b97f1",
  "ownQuiet": null,
  "recorded": {
   "newSpawns": 4,
