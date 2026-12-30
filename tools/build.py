@@ -40,7 +40,7 @@ SPOT_NEAR = 15
 SPOT_MAX = 400            # recorded spots per map (deduplicated SPOT_NEAR apart)
 
 
-DBC_TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "gift", "lootw", "lootq", "corpse", "clog", "cfact", "lpick", "cstat", "cdead", "cproc", "skup", "pick")   # DBCollectorData
+DBC_TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "gift", "lootw", "lootq", "corpse", "clog", "cfact", "lpick", "cstat", "cdead", "cproc", "skup", "pick", "trn", "rback")   # DBCollectorData
 SCHEMA = 1              # meta.schema: tables addons read only gain fields within one schema (API.md)
 QUEST_LOOT_MIN = 20     # corpses looted while a quest item was needed before its rate is published (seenq, drop)
 RECENT_WEEKS = 4        # seenr: loot from the current week and the 3 before it (about the last 30 days)
@@ -743,7 +743,7 @@ def merge_extra(recs, agg):
     quest details, offers, reputation, subzones, encounters, rares, gathering skills, items, creature types."""
     x = {k: {} for k in ("gold", "skinl", "fishl", "fcost", "trn", "qinfo", "qoff", "qmiss", "qrep", "zsub", "enc",
                          "rare", "oskill", "itemx", "ctype", "resp", "vendx", "osummon", "zcross", "nspawn", "fpath", "froute", "zcrossDel", "zbord", "walls",
-                         "qtext", "qgreet", "de", "floors", "links", "hz", "dg", "ship", "npcok", "npcmiss", "clog", "cfact", "lpick", "cstat", "cdead", "cproc", "skup", "pick")}
+                         "qtext", "qgreet", "de", "floors", "links", "hz", "dg", "ship", "npcok", "npcmiss", "clog", "cfact", "lpick", "cstat", "cdead", "cproc", "skup", "pick", "rback")}
     from comb import sender_of, ship_ride
     hand = {"clog": {}, "cfact": {}}         # the owner's logs read by hand: his app reads the same files, so never added up with it
     lp_, su_, most = {}, {}, {}
@@ -888,8 +888,17 @@ def merge_extra(recs, agg):
         for npc, e in as_dict(r.get("trn")).items():
             e = as_dict(e)
             cur = x["trn"].get(int(npc))
-            if cur is None or (e.get("t") or 0) >= (cur.get("t") or 0):
-                x["trn"][int(npc)] = e
+            # (Questicus' own reading says whose class trainer it is, and some of the collector's lines may wait at the checkup: added, not lost)
+            if cur is None:
+                x["trn"][int(npc)] = dict(e, s=dict(as_dict(e.get("s"))))
+            elif (e.get("t") or 0) >= (cur.get("t") or 0):
+                cur.update({k: v for k, v in e.items() if k != "s"}, s={**as_dict(cur.get("s")), **as_dict(e.get("s"))})
+            else:
+                cur["s"] = {**as_dict(e.get("s")), **as_dict(cur.get("s"))}
+                cur.setdefault("cls", e.get("cls"))
+        for npc, e in as_dict(r.get("rback")).items():       # rares seen alive again: the shortest time anybody had
+            e, a = as_dict(e), x["rback"].setdefault(int(npc), [int(as_dict(e).get("hi") or 86400), 0])
+            a[0], a[1] = min(a[0], int(e.get("hi") or 86400)), a[1] + int(e.get("n") or 0)
         # quest dialog as the game showed it (Questicus Record.lua): newest text per quest and field
         for qid, e in as_dict(r.get("qtext")).items():
             e = as_dict(e)
@@ -3241,7 +3250,9 @@ def main():
     print("combat log: armor of %d creatures, attack power %d, melee damage %d, swing time %d, resistances %d, outcomes %d / %d, ability timing %d, debuffs %d, own buffs %d, "
           "players killed by %d; deaths on %d maps, %d things that proc" % features.log_stats(db, agg.get("x") or {}))
     print("skill points: %d tries at %d things; pockets of %d creatures" % features.skill_ups(db, agg.get("x") or {}))
+    db["rback"] = {n: v for n, v in sorted(((agg.get("x") or {}).get("rback") or {}).items())}
     report = features.build_all(db, ui_place)
+    print("still to collect: %d places on %d maps, %d without a place" % features.todo(db))
     out_dir = os.path.dirname(a.out) or "."
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "coverage.json"), "w", encoding="utf-8") as f:

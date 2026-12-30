@@ -18,4 +18,5 @@ DBCollector.lua
 LockData.lua
 Lockpicking.lua
 Skillups.lua
+Rounds.lua
 BugReport.lua

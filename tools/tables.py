@@ -38,6 +38,7 @@ COLUMNS = {
     "nmelee": (NPC, ["* [level, attack power, hits, average, least, most]"]), "nswing": (NPC, ["seconds between two swings", "swings that far apart", "swings looked at", "has a second weapon"]),
     "nres": (NPC, None), "navoid": (NPC, None), "nhits": (NPC, None), "ncd": (NPC, None), "ndebuff": (NPC, None), "nbuff": (NPC, None), "nkills": (NPC, None),
     "died": ("continent / instance map", ["* [x, y, players that died there]"]), "proc": ("i<item> / e<enchant>", ["boss fights", "seconds", "melee swings that hit", "{spell: procs}"]),
+    "todo": ("uiMap id (0 = no known place)", ["* [c<npc> / q<quest>, what is missing (v vendor, t trainer, r respawn, e enemy numbers, g gap), x, y, spots]"]), "rback": (NPC, ["seen alive again after so many seconds at the latest", "times"]),
     "skillup": ("r<recipe spell> / o<object> / c<npc> / f", None), "pocket": (NPC, ["pockets picked", "with coin", "copper in all", "[item, pockets that had it], ..."]), "ench": ("enchant id", ["name", "* [1 chance on hit / 3 while worn / 7 on use, spell]"]),
     "empty": (NPC, ["empty corpses", "kills looked at"]), "qclass": (QUEST, None), "inst": ("instance map id", None),
     "hotfix": ("1, 2, 3 ... by date", ["date", "what changed", "what it is about [c<npc> / i<item> / q<quest>, ...]"]),
