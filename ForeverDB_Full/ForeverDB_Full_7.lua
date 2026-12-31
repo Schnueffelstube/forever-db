@@ -2198,7 +2198,7 @@ t[92343]={o="Gather 10 Nordrassil Root Caps inside Blackmaw Hold for Nara Wildma
 t[92344]={o="Gather 10 Nordrassil Root Caps inside Blackmaw Hold for Mathrengyl Bearwalker in Darnassus."}
 t[92345]={o="Speak to Mathrengyl Bearwalker at the Cenarion Enclave in Darnassus."}
 t[92346]={o="Speak to Nara Wildmane at Elder Rise in Thunder Bluff."}
-t[92401]={d="It's my husband Edward...\n\nHe has not returned from his weekly journey to the graveyard in the Lordaeron ruins. Our son was lost when Arthas razed the city, and my dear Edward is still filled with guilt and sorrow that we never found his body. I've tried to warn him against searching those overrun ruins, but he refuses to give up. I try not to worry, but it's been days.\n\nThere are things there I cannot contend with but if you are willing, I need to know the fate of my husband.",o="Investigate the disappearance of Edward Heartweaver in the Ruins of Lordaeron.",rec=1}
+t[92401]={c="What I asked of you was not fair, nor would it have been unjust for you to simply walk away. Thank you stranger. I am unable to repay you in kind but I hope one of these is acceptable.\n\nI hope our paths cross again without such sorrow.",d="It's my husband Edward...\n\nHe has not returned from his weekly journey to the graveyard in the Lordaeron ruins. Our son was lost when Arthas razed the city, and my dear Edward is still filled with guilt and sorrow that we never found his body. I've tried to warn him against searching those overrun ruins, but he refuses to give up. I try not to worry, but it's been days.\n\nThere are things there I cannot contend with but if you are willing, I need to know the fate of my husband.",o="Investigate the disappearance of Edward Heartweaver in the Ruins of Lordaeron.",rec=1}
 t[92415]={o="Bring the Blood-Stained Letter to Orphan Matron Nightingale in Stormwind City."}
 t[92421]={c="Let those who fall from the Banshee Queen's grace meet our justice!\n\nWith these parts, our brothers and sisters have hope to see another day. You do Captain Bandarion proud.",d="As a paladin of the Forsaken, it is my duty to exact the will of our Dark Lady while tending to our people's needs. We are fortunate with an opportunity to accomplish both.\n\nAbove the Undercity, the scourge still roam unchecked in great numbers. Our forces dwindle trying to reclaim our land, and decaying flesh cannot be reknit. Not without replacements.\n\nWould that our glorious captain Garek Bandarion still be with us, I know what he would wish. To finish what he started and heal our kin. For Lordaeron!",o="Collect 25 Intact Limbs within The Ruins of Lordaeron for Morbin Lightbane in the Undercity.",p="What remains of the invading scourge? Have you managed to find suitable replacement parts?",rec=1}
 t[92422]={c="While I have no doubt something of his kind will be replaced, we can only hope their ranks thin in the meantime.\n\nThank you $N.",d="Reports have come in from the Lordamere Overlook deep within the Ruins of Lordaeron. An unholy fog has taken over the streets and graveyard, affording the scourge up there some measure of stealth. \n\nOur scouts indicate they're being conjured by a new power within their ranks, a necromancer known as Rath'mael. We do not have the luxury of waiting this one out, $N.\n\nIf you have allies, summon them and their aid to the Forsaken. Drive this creature out of our lands.",o="Kill Rath'mael in the Ruins of Lordaeron for Deathguard Kristof in Brill.",rec=1}
@@ -3684,6 +3684,7 @@ t["c235"]="Welcome to our humble abode! It's always nice to see a friendly face.
 t["c237"]="Nothing but trouble in these parts.  I tried to tell that fool Saldean to get out while he still could but he won't hear of it.  But I ain't no fool.  Verna and I are gonna mosey on out as soon as we get this wagon fixed."
 t["c238"]="Sometimes I think there's a big gray cloud in the sky, just raining down bad luck upon us. First, we're driven off our land, and now we can't even get out of Westfall. Everything's a mess. Something needs to be done."
 t["c239"]="Adventure from lands far and near $bMeeting with folks both odd and queer $bBut if of me a question you ask $bYou must first complete a simple task!"
+t["c2391"]="Another interruption. How am I supposed to get any work done like this? Don't answer that; do I look as if I care what you have to say? Why don't you go bother Mr. High-And-Mighty instead?"
 t["c240"]="Ach, it's hard enough keeping order around here without all these new troubles popping up!  I hope you have good news, $N..."
 t["c241"]="Hey there, friend.  My name's Remy.$BI'm from Redridge to the east, and came here looking for business, looking for business.  You got any...got any??"
 t["c2425"]="Do not presume to speak to me as though you are my equal, $c. Sylvanas is my queen, and I will do as she bids.\n\nIf you do not show the proper respect, I assure you, we can find a more than suitable place for you in the Nether.\n\nBut there is no reason we cannot have words if you wish to aid the Dark Lady..."
@@ -4284,7 +4285,7 @@ t[6299]={s={[2020]={9,0,0,5},[2743]={50,164,1,0},[2744]={90,164,35,0},[2746]={90
 t[6306]={s={[8615]={10,0,0,0},[8619]={500,393,50,0},[8620]={5000,393,125,0},[10769]={50000,393,200,35}},t=2}
 t[6387]={s={[8615]={10,0,0,0},[8619]={500,393,50,0},[8620]={5000,393,125,0},[10769]={50000,393,200,35}},t=2}
 t[6707]={cl=4,s={[652]={300,0,0,10},[1424]={300,0,0,10},[1728]={4000,0,0,22},[1762]={100,0,0,6},[1763]={1200,0,0,14},[1764]={4000,0,0,22},[1765]={10000,0,0,30},[1771]={800,0,0,12},[1772]={6000,0,0,26},[1773]={27000,0,0,42},[1774]={52000,0,0,58},[1780]={100,0,0,6},[1781]={2900,0,0,18},[1789]={10,0,0,1},[1790]={3000,0,0,20},[1791]={20000,0,0,40},[1792]={54000,0,0,60},[1838]={6000,0,0,26},[1845]={10000,0,0,30},[1846]={5000,0,0,24},[1858]={4000,0,0,22},[1859]={27000,0,0,42},[1862]={20000,0,0,40},[2592]={100,0,0,4},[2593]={800,0,0,12},[2594]={3000,0,0,20},[2595]={8000,0,0,28},[2843]={10000,40,130,30},[2844]={18000,40,170,38},[2984]={300,0,0,10},[3128]={800,0,0,12},[3422]={3000,40,1,20},[3423]={35000,40,230,50},[5167]={100,0,0,4},[5175]={300,0,0,10},[5278]={200,0,0,8},[5768]={5000,40,100,24},[6185]={7750,0,0,46},[6480]={1800,0,0,16},[6505]={14000,40,1,34},[6511]={14000,40,150,34},[6734]={1800,0,0,16},[6735]={10000,0,0,30},[6736]={3000,0,0,20},[6737]={1200,0,0,14},[6763]={200,0,0,8},[6764]={1800,0,0,16},[6765]={5000,0,0,24},[6769]={8000,0,0,28},[6771]={8000,0,0,28},[6775]={27000,0,0,42},[8622]={18000,0,0,38},[8625]={12000,0,0,32},[8626]={20000,0,0,40},[8630]={12000,0,0,32},[8634]={4000,0,0,22},[8635]={10000,0,0,30},[8636]={18000,0,0,38},[8638]={20000,0,0,40},[8641]={8000,0,0,28},[8642]={16000,0,0,36},[8644]={35000,0,0,50},[8648]={1200,0,0,14},[8651]={6000,0,0,26},[8652]={16000,0,0,36},[8678]={2900,0,0,18},[8695]={18000,40,170,38},[8697]={14000,0,0,34},[8701]={8000,40,120,28},[8723]={16000,0,0,36},[8727]={6000,0,0,26},[8728]={14000,0,0,34},[8810]={16000,40,160,36},[11199]={31000,0,0,46},[11200]={50000,0,0,56},[11270]={27000,0,0,42},[11271]={35000,0,0,50},[11272]={52000,0,0,58},[11276]={29000,0,0,44},[11277]={46000,0,0,52},[11278]={54000,0,0,60},[11282]={29000,0,0,44},[11283]={46000,0,0,52},[11284]={54000,0,0,60},[11287]={31000,0,0,46},[11288]={54000,0,0,60},[11291]={31000,0,0,46},[11292]={48000,0,0,54},[11295]={31000,0,0,46},[11296]={48000,0,0,54},[11298]={33000,0,0,48},[11301]={33000,0,0,48},[11302]={50000,0,0,56},[11304]={46000,0,0,52},[11318]={52000,0,0,58},[11344]={29000,40,200,44},[11345]={46000,40,240,52},[11346]={54000,40,280,60},[11360]={31000,40,210,46},[11361]={48000,40,250,54},[11401]={46000,40,240,52},[13027]={13000,0,0,58},[13221]={12000,40,140,32},[13231]={20000,40,180,40},[13232]={33000,40,220,48},[13233]={50000,40,260,56}},t=0}
-t[7087]={s={[8615]={10,0,0,0},[8619]={500,393,50,0},[8620]={5000,393,125,0},[10769]={50000,393,200,35},[1229517]={100,393,20,0}},t=2}
+t[7087]={s={[8615]={10,0,0,0},[8619]={500,393,50,0},[8620]={5000,393,125,0},[10769]={50000,393,200,35},[1229517]={90,393,20,0}},t=2}
 t[7088]={s={[8615]={10,0,0,0},[8619]={500,393,50,0},[8620]={5000,393,125,0},[10769]={50000,393,200,35}},t=2}
 t[7089]={s={[8615]={10,0,0,0},[8619]={500,393,50,0},[8620]={5000,393,125,0},[10769]={50000,393,200,35}},t=2}
 t[7230]={need=9788,s={[9955]={10000,164,220,0},[9978]={10000,164,240,0}},t=2}
@@ -6471,7 +6472,7 @@ t[4561]={[16217]={1,7200}}
 t[4574]={[6365]={1,7200},[6533]={1,43200}}
 t[4577]={[5772]={1,7200},[6275]={1,3600},[10321]={1,3600},[10323]={1,3600},[10326]={1,3600}}
 t[4581]={[954]={3,7200},[955]={3,7200},[1180]={3,7200},[1181]={3,7200},[1478]={2,7200},[1711]={2,7200},[1712]={2,7200},[2290]={2,7200},[3012]={3,7200},[3013]={3,7200}}
-t[4587]={[4357]={4,7200},[4361]={2,10800},[4363]={2,10800},[4364]={4,10800},[4371]={2,10800},[4382]={1,10800},[4389]={1,10800},[4404]={1,10800}}
+t[4587]={[4357]={3,7200},[4361]={2,10800},[4363]={1,10800},[4364]={4,10800},[4371]={2,10800},[4382]={1,10800},[4389]={1,10800},[4404]={1,10800}}
 t[4589]={[7451]={1,7200},[18949]={1,3600}}
 t[4602]={[7371]={1,10800}}
 t[4604]={[11303]={2,10800},[11306]={1,10800},[11307]={1,10800}}
@@ -10752,7 +10753,7 @@ t[6297]={[1]={10,0,0},[2]={500,50,10},[3]={4500,125,20},[4]={50000,200,35}}
 t[6299]={[1]={9,0,5}}
 t[6306]={[1]={10,0,0},[2]={500,50,0},[3]={5000,125,0},[4]={50000,200,35}}
 t[6387]={[1]={10,0,0},[2]={500,50,0},[3]={5000,125,0},[4]={50000,200,35}}
-t[7087]={[1]={10,0,0},[2]={500,50,0},[3]={5000,125,0},[4]={50000,200,35}}
+t[7087]={[1]={9,0,0},[2]={450,50,0},[3]={4500,125,0},[4]={45000,200,35}}
 t[7088]={[1]={10,0,0},[2]={500,50,0},[3]={5000,125,0},[4]={50000,200,35}}
 t[7089]={[1]={10,0,0},[2]={500,50,0},[3]={5000,125,0},[4]={50000,200,35}}
 t[7946]={[1]={100,0,0},[2]={500,50,0}}
@@ -11249,7 +11250,7 @@ end)()
 D.ftime = D.ftime or {}
 ;(function() local t = D.ftime
 t["10>11"]=112
-t["10>13"]=74
+t["10>13"]=75
 t["10>17"]=212
 t["10>18"]=863
 t["10>20"]=782
@@ -12219,7 +12220,7 @@ t["8>74"]=152
 end)()
 D.ftimeEst = D.ftimeEst or {}
 ;(function() local t = D.ftimeEst
-t["10>3203"]=538
+t["10>3203"]=518
 t["12>67"]=708
 t["14>45"]=616
 t["14>5"]=486
