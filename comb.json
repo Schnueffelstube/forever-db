@@ -1,7 +1,7 @@
 {
  "blocked": [],
- "checked": 88,
- "combed": 79,
+ "checked": 89,
+ "combed": 80,
  "log": [
   [
    "held",
@@ -11116,13 +11116,6 @@
    "held",
    "u526e7d695fad",
    "cfact",
-   "1909",
-   "3 facts nobody else saw yet (needs 2 players)"
-  ],
-  [
-   "held",
-   "u526e7d695fad",
-   "cfact",
    "1933",
    "1 facts nobody else saw yet (needs 2 players)"
   ],
@@ -14035,22 +14028,15 @@
    "held",
    "u526e7d695fad",
    "cstat",
-   "1889",
-   "4 numbers nobody else saw yet (needs 2 players)"
-  ],
-  [
-   "held",
-   "u526e7d695fad",
-   "cstat",
    "1908",
-   "17 numbers nobody else saw yet (needs 2 players)"
+   "5 numbers nobody else saw yet (needs 2 players)"
   ],
   [
    "held",
    "u526e7d695fad",
    "cstat",
    "1909",
-   "15 numbers nobody else saw yet (needs 2 players)"
+   "2 numbers nobody else saw yet (needs 2 players)"
   ],
   [
    "held",
@@ -17207,7 +17193,7 @@
    "u673856c8f840",
    "cfact",
    "10184",
-   "6 facts nobody else saw yet (needs 2 players)"
+   "7 facts nobody else saw yet (needs 2 players)"
   ],
   [
    "held",
@@ -17304,6 +17290,13 @@
    "held",
    "u673856c8f840",
    "cfact",
+   "11262",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "cfact",
    "11440",
    "1 facts nobody else saw yet (needs 2 players)"
   ],
@@ -17389,7 +17382,7 @@
    "u673856c8f840",
    "cfact",
    "12129",
-   "4 facts nobody else saw yet (needs 2 players)"
+   "5 facts nobody else saw yet (needs 2 players)"
   ],
   [
    "held",
@@ -17452,6 +17445,13 @@
    "u673856c8f840",
    "cfact",
    "14326",
+   "1 facts nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "cfact",
+   "14376",
    "1 facts nobody else saw yet (needs 2 players)"
   ],
   [
@@ -18005,7 +18005,7 @@
    "u673856c8f840",
    "cfact",
    "267197",
-   "4 facts nobody else saw yet (needs 2 players)"
+   "6 facts nobody else saw yet (needs 2 players)"
   ],
   [
    "held",
@@ -18551,7 +18551,7 @@
    "u673856c8f840",
    "clog",
    "11262",
-   "42 places on map 249 over 60 yd from every known spawn (needs 2 players)"
+   "90 places on map 249 over 60 yd from every known spawn (needs 2 players)"
   ],
   [
    "held",
@@ -18636,6 +18636,13 @@
    "clog",
    "14321",
    "1 places on map 429 over 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "clog",
+   "14376",
+   "1 places on map 1 over 60 yd from every known spawn (needs 2 players)"
   ],
   [
    "held",
@@ -19502,6 +19509,13 @@
    "held",
    "u673856c8f840",
    "cstat",
+   "10184",
+   "2 numbers nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "cstat",
    "11024",
    "1 numbers nobody else saw yet (needs 2 players)"
   ],
@@ -19511,6 +19525,13 @@
    "cstat",
    "11736",
    "1 numbers nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "cstat",
+   "12129",
+   "9 numbers nobody else saw yet (needs 2 players)"
   ],
   [
    "held",
@@ -19859,6 +19880,13 @@
    "held",
    "u673856c8f840",
    "cstat",
+   "267197",
+   "2 numbers nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "cstat",
    "268831",
    "13 numbers nobody else saw yet (needs 2 players)"
   ],
@@ -19895,7 +19923,28 @@
    "u673856c8f840",
    "cstat",
    "4328",
-   "3 numbers nobody else saw yet (needs 2 players)"
+   "4 numbers nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "cstat",
+   "4342",
+   "1 numbers nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "cstat",
+   "4343",
+   "1 numbers nobody else saw yet (needs 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "cstat",
+   "4355",
+   "1 numbers nobody else saw yet (needs 2 players)"
   ],
   [
    "held",
@@ -22254,7 +22303,7 @@
    "u84d7aaace3be",
    "item",
    "15265",
-   "name 'Painbringer of Nature Protection', the database says 'Painbringer'"
+   "name 'Painbringer of the Bear', the database says 'Painbringer'"
   ],
   [
    "held",
@@ -23109,20 +23158,6 @@
    "resp",
    "c2265",
    "22 s from 1 timing(s) (needs 3, or 2 players)"
-  ],
-  [
-   "held",
-   "u84d7aaace3be",
-   "resp",
-   "c2266",
-   "29 s from 1 timing(s) (needs 3, or 2 players)"
-  ],
-  [
-   "held",
-   "u84d7aaace3be",
-   "resp",
-   "c2267",
-   "26 s from 1 timing(s) (needs 3, or 2 players)"
   ],
   [
    "held",
@@ -38577,6 +38612,13 @@
    "removed",
    "u93a104862cce",
    "cstat",
+   "1888",
+   "1 impossible numbers"
+  ],
+  [
+   "removed",
+   "u93a104862cce",
+   "cstat",
    "250027",
    "1 impossible numbers"
   ],
@@ -48855,20 +48897,6 @@
    "item",
    "9974",
    "a name from a client in another language"
-  ],
-  [
-   "held",
-   "u9d49447a6009",
-   "loot",
-   "c:8440/10846",
-   "item level 54 from a level 1 creature (needs 2 players)"
-  ],
-  [
-   "held",
-   "u9d49447a6009",
-   "lootw",
-   "c:8440/10846",
-   "item level 54 from a level 1 creature (needs 2 players)"
   ],
   [
    "held",
@@ -60382,6 +60410,20 @@
    "held",
    "uae51eaa1f37e",
    "item",
+   "10358",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "item",
+   "10359",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "item",
    "10593",
    "a name from a client in another language"
   ],
@@ -61663,7 +61705,42 @@
    "held",
    "uae51eaa1f37e",
    "item",
+   "270055",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "item",
+   "270059",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "item",
+   "270060",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "item",
    "270078",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "item",
+   "270088",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "item",
+   "270089",
    "a name from a client in another language"
   ],
   [
@@ -62398,6 +62475,20 @@
    "held",
    "uae51eaa1f37e",
    "item",
+   "4980",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "item",
+   "4987",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "item",
    "5120",
    "a name from a client in another language"
   ],
@@ -62559,6 +62650,13 @@
    "held",
    "uae51eaa1f37e",
    "item",
+   "7440",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "item",
    "7451",
    "a name from a client in another language"
   ],
@@ -62574,6 +62672,13 @@
    "uae51eaa1f37e",
    "item",
    "7472",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "item",
+   "7611",
    "a name from a client in another language"
   ],
   [
@@ -63154,6 +63259,13 @@
    "held",
    "uae51eaa1f37e",
    "item",
+   "9428",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "item",
    "9470",
    "a name from a client in another language"
   ],
@@ -63162,6 +63274,13 @@
    "uae51eaa1f37e",
    "item",
    "9478",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "item",
+   "9522",
    "a name from a client in another language"
   ],
   [
@@ -63218,6 +63337,13 @@
    "uae51eaa1f37e",
    "item",
    "9905",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "item",
+   "9922",
    "a name from a client in another language"
   ],
   [
@@ -63281,6 +63407,13 @@
    "uae51eaa1f37e",
    "npc",
    "1114",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "npc",
+   "1116",
    "a name from a client in another language"
   ],
   [
@@ -63449,6 +63582,13 @@
    "uae51eaa1f37e",
    "npc",
    "1191",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "npc",
+   "1195",
    "a name from a client in another language"
   ],
   [
@@ -64519,6 +64659,13 @@
    "held",
    "uae51eaa1f37e",
    "npc",
+   "2723",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "npc",
    "272386",
    "a name from a client in another language"
   ],
@@ -64618,6 +64765,13 @@
    "uae51eaa1f37e",
    "npc",
    "274334",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "npc",
+   "2745",
    "a name from a client in another language"
   ],
   [
@@ -67291,6 +67445,20 @@
    "held",
    "uae51eaa1f37e",
    "obj",
+   "179490",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "obj",
+   "179492",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "obj",
    "179778",
    "a name from a client in another language"
   ],
@@ -67403,6 +67571,13 @@
    "held",
    "uae51eaa1f37e",
    "obj",
+   "29155",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "obj",
    "29759",
    "a name from a client in another language"
   ],
@@ -67509,6 +67684,20 @@
    "uae51eaa1f37e",
    "obj",
    "48533",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "obj",
+   "48536",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "obj",
+   "48538",
    "a name from a client in another language"
   ],
   [
@@ -67697,7 +67886,21 @@
    "held",
    "uae51eaa1f37e",
    "obj",
+   "61055",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "obj",
    "61062",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "obj",
+   "61063",
    "a name from a client in another language"
   ],
   [
@@ -67746,6 +67949,62 @@
    "held",
    "uae51eaa1f37e",
    "obj",
+   "61077",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "obj",
+   "61078",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "obj",
+   "61079",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "obj",
+   "61080",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "obj",
+   "61081",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "obj",
+   "61082",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "obj",
+   "61083",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "obj",
+   "61084",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "obj",
    "61087",
    "a name from a client in another language"
   ],
@@ -67754,6 +68013,13 @@
    "uae51eaa1f37e",
    "obj",
    "61090",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "obj",
+   "61093",
    "a name from a client in another language"
   ],
   [
@@ -68110,6 +68376,13 @@
    "held",
    "uae51eaa1f37e",
    "qst",
+   "1139",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "qst",
    "1360",
    "a title from a client in another language"
   ],
@@ -68383,6 +68656,13 @@
    "held",
    "uae51eaa1f37e",
    "qst",
+   "298",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "qst",
    "2988",
    "a title from a client in another language"
   ],
@@ -68398,6 +68678,13 @@
    "uae51eaa1f37e",
    "qst",
    "2991",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uae51eaa1f37e",
+   "qst",
+   "301",
    "a title from a client in another language"
   ],
   [
@@ -86815,7 +87102,7 @@
    "uec45d392afb6",
    "npc",
    "1860",
-   "name 'Hathgrave', the database says 'Sartaz'"
+   "name 'Hukrath', the database says 'Sartaz'"
   ],
   [
    "held",
@@ -87206,6 +87493,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "10455",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "10620",
    "a name from a client in another language"
   ],
@@ -87248,6 +87542,69 @@
    "held",
    "uf32e8563464f",
    "item",
+   "10749",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "10750",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "10751",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "10773",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "10780",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "10781",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "10798",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "10805",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "10807",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "1081",
    "a name from a client in another language"
   ],
@@ -87263,6 +87620,34 @@
    "uf32e8563464f",
    "item",
    "10827",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "10829",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "10837",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "10838",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "10846",
    "a name from a client in another language"
   ],
   [
@@ -87613,6 +87998,13 @@
    "uf32e8563464f",
    "item",
    "1197",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "11975",
    "a name from a client in another language"
   ],
   [
@@ -88984,6 +89376,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "14945",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "14973",
    "a name from a client in another language"
   ],
@@ -89006,6 +89405,13 @@
    "uf32e8563464f",
    "item",
    "15133",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "15172",
    "a name from a client in another language"
   ],
   [
@@ -91889,6 +92295,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "2291",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "2295",
    "a name from a client in another language"
   ],
@@ -92813,6 +93226,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "254098",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "254432",
    "a name from a client in another language"
   ],
@@ -93156,6 +93576,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "270117",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "270225",
    "a name from a client in another language"
   ],
@@ -93290,6 +93717,27 @@
    "uf32e8563464f",
    "item",
    "272395",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "272396",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "272398",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "272401",
    "a name from a client in another language"
   ],
   [
@@ -95676,6 +96124,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "3941",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "3945",
    "a name from a client in another language"
   ],
@@ -95747,6 +96202,13 @@
    "uf32e8563464f",
    "item",
    "3999",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "4007",
    "a name from a client in another language"
   ],
   [
@@ -96923,6 +97385,13 @@
    "uf32e8563464f",
    "item",
    "6149",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "6212",
    "a name from a client in another language"
   ],
   [
@@ -98385,6 +98854,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "9469",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "9479",
    "a name from a client in another language"
   ],
@@ -98484,6 +98960,20 @@
    "uf32e8563464f",
    "item",
    "9625",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "9636",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "9637",
    "a name from a client in another language"
   ],
   [
@@ -98646,6 +99136,27 @@
    "item",
    "9929",
    "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "9963",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "loot",
+   "c:8440/254098",
+   "item level 55 from a level 1 creature (needs 2 players)"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "lootw",
+   "c:8440/254098",
+   "item level 55 from a level 1 creature (needs 2 players)"
   ],
   [
    "held",
@@ -98876,6 +99387,13 @@
    "uf32e8563464f",
    "npc",
    "1046",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "10460",
    "a name from a client in another language"
   ],
   [
@@ -100282,6 +100800,13 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "12807",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "12836",
    "a name from a client in another language"
   ],
@@ -100583,6 +101108,13 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "1386",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "1387",
    "a name from a client in another language"
   ],
@@ -100724,6 +101256,13 @@
    "uf32e8563464f",
    "npc",
    "14426",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "1443",
    "a name from a client in another language"
   ],
   [
@@ -101137,6 +101676,13 @@
    "uf32e8563464f",
    "npc",
    "15760",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "16014",
    "a name from a client in another language"
   ],
   [
@@ -102439,6 +102985,13 @@
    "uf32e8563464f",
    "npc",
    "2500",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "2501",
    "a name from a client in another language"
   ],
   [
@@ -103894,6 +104447,13 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "262306",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "262399",
    "a name from a client in another language"
   ],
@@ -103915,7 +104475,21 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "262492",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "2625",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "262502",
    "a name from a client in another language"
   ],
   [
@@ -105560,6 +106134,13 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "3015",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "3016",
    "a name from a client in another language"
   ],
@@ -105589,6 +106170,13 @@
    "uf32e8563464f",
    "npc",
    "3029",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "3032",
    "a name from a client in another language"
   ],
   [
@@ -105743,6 +106331,13 @@
    "uf32e8563464f",
    "npc",
    "3189",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "3216",
    "a name from a client in another language"
   ],
   [
@@ -106121,6 +106716,13 @@
    "uf32e8563464f",
    "npc",
    "3346",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "3347",
    "a name from a client in another language"
   ],
   [
@@ -109340,6 +109942,13 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "5263",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "5268",
    "a name from a client in another language"
   ],
@@ -109928,6 +110537,13 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "5645",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "5646",
    "a name from a client in another language"
   ],
@@ -110118,6 +110734,20 @@
    "uf32e8563464f",
    "npc",
    "5881",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "5883",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "5885",
    "a name from a client in another language"
   ],
   [
@@ -111034,6 +111664,13 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "7311",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "736",
    "a name from a client in another language"
   ],
@@ -111161,6 +111798,13 @@
    "uf32e8563464f",
    "npc",
    "7416",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "742",
    "a name from a client in another language"
   ],
   [
@@ -111497,6 +112141,13 @@
    "uf32e8563464f",
    "npc",
    "764",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "7643",
    "a name from a client in another language"
   ],
   [
@@ -112175,6 +112826,13 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "8659",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "866",
    "a name from a client in another language"
   ],
@@ -112379,6 +113037,13 @@
    "uf32e8563464f",
    "npc",
    "905",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "9076",
    "a name from a client in another language"
   ],
   [
@@ -112750,6 +113415,13 @@
    "uf32e8563464f",
    "npc",
    "9856",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "988",
    "a name from a client in another language"
   ],
   [
@@ -113715,6 +114387,20 @@
    "held",
    "uf32e8563464f",
    "obj",
+   "175742",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "obj",
+   "175745",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "obj",
    "175757",
    "a name from a client in another language"
   ],
@@ -113737,6 +114423,13 @@
    "uf32e8563464f",
    "obj",
    "175854",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "obj",
+   "175889",
    "a name from a client in another language"
   ],
   [
@@ -114486,6 +115179,27 @@
    "uf32e8563464f",
    "obj",
    "2866",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "obj",
+   "30854",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "obj",
+   "30855",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "obj",
+   "30856",
    "a name from a client in another language"
   ],
   [
@@ -115570,6 +116284,13 @@
    "held",
    "uf32e8563464f",
    "obj",
+   "656734",
+   "a name from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "obj",
    "656735",
    "a name from a client in another language"
   ],
@@ -116557,6 +117278,20 @@
    "held",
    "uf32e8563464f",
    "qst",
+   "1424",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "1429",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
    "1431",
    "a title from a client in another language"
   ],
@@ -116977,6 +117712,13 @@
    "held",
    "uf32e8563464f",
    "qst",
+   "2861",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
    "2865",
    "a title from a client in another language"
   ],
@@ -117054,6 +117796,13 @@
    "held",
    "uf32e8563464f",
    "qst",
+   "3122",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
    "3161",
    "a title from a client in another language"
   ],
@@ -117069,6 +117818,13 @@
    "uf32e8563464f",
    "qst",
    "3362",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "3373",
    "a title from a client in another language"
   ],
   [
@@ -117138,7 +117894,35 @@
    "held",
    "uf32e8563464f",
    "qst",
+   "351",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
    "3520",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "3527",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "3528",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "3761",
    "a title from a client in another language"
   ],
   [
@@ -117153,6 +117937,20 @@
    "uf32e8563464f",
    "qst",
    "421",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "4300",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "4324",
    "a title from a client in another language"
   ],
   [
@@ -117202,6 +118000,13 @@
    "uf32e8563464f",
    "qst",
    "4770",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "4787",
    "a title from a client in another language"
   ],
   [
@@ -117279,6 +118084,13 @@
    "uf32e8563464f",
    "qst",
    "5064",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "5065",
    "a title from a client in another language"
   ],
   [
@@ -117622,6 +118434,13 @@
    "uf32e8563464f",
    "qst",
    "605",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "606",
    "a title from a client in another language"
   ],
   [
@@ -117986,6 +118805,13 @@
    "uf32e8563464f",
    "qst",
    "7061",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "7068",
    "a title from a client in another language"
   ],
   [
@@ -118483,6 +119309,13 @@
    "uf32e8563464f",
    "qst",
    "8998",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "91735",
    "a title from a client in another language"
   ],
   [
@@ -119000,6 +119833,13 @@
    "held",
    "uf32e8563464f",
    "qst",
+   "95322",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
    "95383",
    "a title from a client in another language"
   ],
@@ -119294,6 +120134,20 @@
    "held",
    "uf32e8563464f",
    "qst",
+   "96774",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "96775",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
    "96986",
    "a title from a client in another language"
   ],
@@ -119323,6 +120177,13 @@
    "uf32e8563464f",
    "qst",
    "97049",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "97197",
    "a title from a client in another language"
   ],
   [
@@ -119491,6 +120352,13 @@
    "uf32e8563464f",
    "qst",
    "98251",
+   "a title from a client in another language"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "98477",
    "a title from a client in another language"
   ],
   [
@@ -121469,7 +122337,7 @@
   },
   "u4d75d9779c1b": {
    "held": 126,
-   "ok": 5813,
+   "ok": 5815,
    "removed": 0
   },
   "u4f815cc1a4b6": {
@@ -121478,8 +122346,8 @@
    "removed": 0
   },
   "u526e7d695fad": {
-   "held": 923,
-   "ok": 6353,
+   "held": 921,
+   "ok": 6354,
    "removed": 4
   },
   "u61d6b1f8015a": {
@@ -121488,8 +122356,8 @@
    "removed": 0
   },
   "u673856c8f840": {
-   "held": 583,
-   "ok": 3922,
+   "held": 592,
+   "ok": 3946,
    "removed": 1
   },
   "u6dc422ef42ba": {
@@ -121503,8 +122371,8 @@
    "removed": 1
   },
   "u84d7aaace3be": {
-   "held": 271,
-   "ok": 7619,
+   "held": 269,
+   "ok": 7679,
    "removed": 1
   },
   "u8c967cb1ffe0": {
@@ -121514,12 +122382,12 @@
   },
   "u93a104862cce": {
    "held": 5,
-   "ok": 6973,
-   "removed": 59
+   "ok": 7501,
+   "removed": 60
   },
   "u9d49447a6009": {
-   "held": 2966,
-   "ok": 5038,
+   "held": 2964,
+   "ok": 5040,
    "removed": 0
   },
   "ua33bbe570418": {
@@ -121533,8 +122401,8 @@
    "removed": 0
   },
   "uae51eaa1f37e": {
-   "held": 1259,
-   "ok": 960,
+   "held": 1296,
+   "ok": 978,
    "removed": 0
   },
   "ubd6262608c0c": {
@@ -121569,12 +122437,12 @@
   },
   "uec45d392afb6": {
    "held": 8,
-   "ok": 574,
+   "ok": 629,
    "removed": 0
   },
   "uf32e8563464f": {
-   "held": 4668,
-   "ok": 5061,
+   "held": 4751,
+   "ok": 5142,
    "removed": 1
   },
   "uf501b02fd5d1": {
