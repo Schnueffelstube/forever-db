@@ -194,7 +194,7 @@ const addonTests = (async () => {
   const r5 = await addon.update(w, "9999.01.01.1", { get: fakeGet });
   check("optional: a test build from the Dev portal is left alone", !r5.folders.includes("DBBuilder") && addon.optional(w).DBBuilder.dev === true && fs.existsSync(path.join(dbb, ".fdbsync-dev.json")));
   fs.rmSync(dbb, { recursive: true });
-  const oldGet = async (u) => (u.endsWith("DBBuilder.toc") ? { status: 200, ok: true, text: async () => toc.replace(/^## X-Extra-Files.*\n/m, "") } : fakeGet(u));
+  const oldGet = async (u) => (u.endsWith("DBBuilder.toc") ? { status: 200, ok: true, text: async () => toc.replace(/^## X-Extra-Files[^\n]*\n/m, "") } : fakeGet(u));
   const r6 = await addon.update(w, "9999.01.01.1", { get: oldGet, only: ["DBBuilder"] });
   check("optional: a version from before it had its picture list isn't installed half", !r6.folders.length && !fs.existsSync(dbb));
   let bad = false; try { addon.filesOf("..\\evil.lua\n"); } catch (e) { bad = true; }
