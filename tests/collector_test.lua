@@ -460,12 +460,15 @@ check("off: nothing recorded", DBCollectorData.npc[888] == nil)
 C:SetEnabled(true)
 
 -- another recorder present: stand down, then take over
-CommandCenterCollect = {}
-C_AddOns = { IsAddOnLoaded = function(n) return n == "CommandCenter" end }
-fire("PLAYER_TARGET_CHANGED")
-check("Command Center records: collector stands down", DBCollectorData.npc[888] == nil)
-C:TakeOver("cc"); fire("PLAYER_TARGET_CHANGED")
-check("after hand-over it records", DBCollectorData.npc[888] ~= nil)
+do
+  local was = Questicus
+  Questicus = { Record = {} }
+  fire("PLAYER_TARGET_CHANGED")
+  check("Questicus records: collector stands down", DBCollectorData.npc[888] == nil)
+  C:TakeOver("questicus"); fire("PLAYER_TARGET_CHANGED")
+  check("after hand-over it records", DBCollectorData.npc[888] ~= nil)
+  C.takeover.questicus = nil; Questicus = was
+end
 
 -- auction house: ruleset in the house key, every auction detail, scans kept with their time, sold auctions from mail
 do

@@ -33,6 +33,10 @@ def _k(v):
     return int(v) if isinstance(v, str) and v.lstrip("-").isdigit() else v
 
 
+TRAINER_CLASS = {"%s Trainer" % c: i for c, i in (("Warrior", 1), ("Paladin", 2), ("Hunter", 3), ("Rogue", 4), ("Priest", 5),
+                                                   ("Shaman", 7), ("Mage", 8), ("Warlock", 9), ("Druid", 11))}
+
+
 def _get(t, k):
     if not isinstance(t, dict):
         return None
@@ -529,8 +533,10 @@ def todo(db):
         for i in l if isinstance(l, list) else ():
             if not has("vendx", i) and not has("vp", i):
                 add(i, "v")
-    for i in db.get("trainer") or {}:
-        if not has("trn", i):
+    # (a class trainer until his window was read whole: older readings have one rank of each spell, R-28)
+    cls = lambda i: str((_get(npcs, i) or [None, None])[1] or "") in TRAINER_CLASS
+    for i in {str(k) for k in db.get("trainer") or {}} | {str(k) for k in npcs if cls(k)}:
+        if not (_get(db.get("trainer") or {}, i) or {}).get("own") if cls(i) else not has("trn", i):
             add(i, "t")
     for i in db.get("rarenpc") or {}:
         if not has("rback", i) and _get(db.get("resp") or {}, "c%s" % i) is None:
