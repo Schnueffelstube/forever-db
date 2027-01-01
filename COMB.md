@@ -1,13 +1,13 @@
 # Checkup of other players' data (DBCollector + relays)
 
-Checked 2027-01-01 10:58 UTC against the published database (data 9fb643278f0bf26c). Only what passed goes into the next release; held entries are checked again every 30 minutes, nothing in incoming/ is ever deleted.
+Checked 2027-01-01 18:52 UTC against the published database (data 122311bbc9112272). Only what passed goes into the next release; held entries are checked again every 30 minutes, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 81040 |
-| held (unusual ones wait for 2 players; other names and hand-drawn things are only taken from the maintainer) | 19025 |
-| removed (junk / fake) | 137 |
-| recordings checked | 93 |
+| kept | 82192 |
+| held (unusual ones wait for 2 players; other names and hand-drawn things are only taken from the maintainer) | 19534 |
+| removed (junk / fake) | 138 |
+| recordings checked | 95 |
 
 ## Senders
 
@@ -27,35 +27,36 @@ Checked 2027-01-01 10:58 UTC against the published database (data 9fb643278f0bf2
 | relay-vtim2y | 7 | 3 | 0 |  |
 | relay-z7lstn | 5 | 2 | 0 |  |
 | u13260d0f8fca | 39 | 0 | 0 |  |
-| u1966d23b7a56 | 179 | 13 | 0 |  |
+| u1966d23b7a56 | 507 | 45 | 0 |  |
 | u291dfdc68f12 | 999 | 33 | 0 |  |
 | u3f88c0b30b7f | 500 | 9 | 0 |  |
 | u4d75d9779c1b | 5906 | 135 | 0 |  |
 | u4f815cc1a4b6 | 2763 | 92 | 0 |  |
-| u526e7d695fad | 6662 | 1053 | 7 |  |
+| u526e7d695fad | 6686 | 1041 | 7 |  |
 | u61d6b1f8015a | 1133 | 24 | 0 |  |
-| u673856c8f840 | 4583 | 720 | 15 |  |
+| u673856c8f840 | 4713 | 775 | 15 |  |
 | u6dc422ef42ba | 874 | 21 | 0 |  |
 | u6f984c61879d | 1643 | 66 | 1 |  |
-| u84d7aaace3be | 7682 | 268 | 1 |  |
+| u84d7aaace3be | 7853 | 271 | 1 |  |
 | u8c967cb1ffe0 | 1265 | 2098 | 0 |  |
 | u93a104862cce | 7564 | 5 | 60 |  |
-| u9d49447a6009 | 6750 | 3609 | 0 |  |
+| u9d49447a6009 | 6750 | 3607 | 0 |  |
 | ua33bbe570418 | 2534 | 57 | 0 |  |
 | uaa16cc386245 | 602 | 33 | 0 |  |
 | uae51eaa1f37e | 978 | 1296 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
 | ucf7276ec3c14 | 7657 | 157 | 0 |  |
-| ud00fd4d74618 | 1983 | 781 | 2 |  |
+| ud00fd4d74618 | 2362 | 1023 | 3 |  |
 | ud6ffba990f0b | 3342 | 2039 | 0 |  |
 | udee98454002d | 1276 | 32 | 0 |  |
+| ue1d8885e4716 | 72 | 135 | 0 |  |
 | ue5e94c147cc3 | 1612 | 76 | 0 |  |
 | uec45d392afb6 | 1088 | 16 | 0 |  |
-| uf32e8563464f | 5181 | 4835 | 1 |  |
+| uf32e8563464f | 5229 | 4891 | 1 |  |
 | uf501b02fd5d1 | 8 | 30 | 0 |  |
 | ufd99585026ee | 453 | 163 | 50 |  |
 
-## Removed (137)
+## Removed (138)
 
 - `u526e7d695fad` cstat 1190 - 1 impossible numbers
 - `u526e7d695fad` cstat 1197 - 1 impossible numbers
@@ -143,6 +144,7 @@ Checked 2027-01-01 10:58 UTC against the published database (data 9fb643278f0bf2
 - `u93a104862cce` drun 1798091225-389 - impossible run: time inside
 - `ud00fd4d74618` cstat 2926 - 1 impossible numbers
 - `ud00fd4d74618` cstat 2927 - 1 impossible numbers
+- `ud00fd4d74618` cstat 4465 - 1 impossible numbers
 - `uf32e8563464f` drun 1797963441-90 - impossible run: qc
 - `ufd99585026ee` cfact 250868 - 1 impossible facts
 - `ufd99585026ee` cfact 250873 - 1 impossible facts
@@ -195,7 +197,7 @@ Checked 2027-01-01 10:58 UTC against the published database (data 9fb643278f0bf2
 - `ufd99585026ee` clog 257521 - 1 impossible places
 - `ufd99585026ee` clog 271712 - 1 impossible places
 
-## Held (19025)
+## Held (19534)
 
 - `relay-5dmfb49rvidg` item 10290 - name 'Teinture rose', the database says 'Pink Dye'
 - `relay-5dmfb49rvidg` item 10647 - name "Encre d'ingénieur", the database says "Engineer's Ink"
@@ -497,4 +499,4 @@ Checked 2027-01-01 10:58 UTC against the published database (data 9fb643278f0bf2
 - `relay-5dmfb49rvidg` obj 170044 - another name, the database says 'Wooden Chair'
 - `relay-5dmfb49rvidg` obj 170045 - another name, the database says 'Wooden Chair'
 - `relay-5dmfb49rvidg` obj 175030 - another name, the database says 'Wooden Chair'
-- ... and 18725 more (comb.json has them all)
+- ... and 19234 more (comb.json has them all)
