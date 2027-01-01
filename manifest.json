@@ -1,5 +1,5 @@
 {
- "build": "2026-12-31",
+ "build": "2027-01-01",
  "chainPrereqs": 3,
  "combed": 81,
  "counts": {
@@ -128,7 +128,7 @@
   "qreplaced": 17,
   "qrw": 4306,
   "qsp": 242,
-  "qsrc": 95,
+  "qsrc": 96,
   "qtext": 6086,
   "quest": 6388,
   "qwk": 196,
@@ -216,7 +216,7 @@
   "objects with a gap": 5,
   "quests with a gap": 119
  },
- "hash": "0d7187a44c576913",
+ "hash": "53f7c21fb2bfa2a2",
  "ownQuiet": null,
  "recorded": {
   "newSpawns": 4,
@@ -268,7 +268,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "f34641e",
+   "ref": "5f31f2b",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
@@ -276,7 +276,7 @@
    "forever": true,
    "licence": "GPL-3.0-or-later",
    "name": "legacy",
-   "ref": "4a23537",
+   "ref": "0829192",
    "repo": "cjber/legacy-forever",
    "title": "LegacyForever"
   },
@@ -284,7 +284,7 @@
    "forever": true,
    "licence": "GPL-3.0-or-later",
    "name": "spf",
-   "ref": "4fbd1b0",
+   "ref": "c163827",
    "repo": "cjber/shortest-path-forever",
    "title": "Shortest Path Forever"
   },
@@ -321,5 +321,5 @@
   }
  ],
  "sources": "WoW Forever client tables + AllTheThings + QuestieDB (Forever) + VMaNGOS + cMaNGOS classic-db + pfQuest + LegacyForever + Shortest Path Forever, cross-checked, + Drop Tables + Kovarel reputation reference (with permission) + WoW Forever in-game recordings",
- "waitingForComb": 91
+ "waitingForComb": 93
 }
