@@ -100,7 +100,7 @@
   "npcok": 1765,
   "nrep": 1417,
   "nres": 343,
-  "nspell": 3861,
+  "nspell": 3862,
   "nsumm": 39,
   "nsvc": 3493,
   "nswing": 175,
@@ -118,7 +118,7 @@
   "qclass": 191,
   "qe": 6117,
   "qflag": 5012,
-  "qg": 5746,
+  "qg": 5745,
   "qgone": 55,
   "qgreet": 308,
   "qinfo": 595,
@@ -150,7 +150,7 @@
   "rprice": 1517,
   "sbuild": 1,
   "secret": 0,
-  "seen": 4231,
+  "seen": 4232,
   "seenq": 6,
   "seenr": 2643,
   "seff": 4008,
@@ -169,7 +169,7 @@
   "spell": 33186,
   "spf": 36,
   "spfar": 67,
-  "spm": 9171,
+  "spm": 9172,
   "spw": 15998,
   "spwz": 15111,
   "spz": 16588,
@@ -204,10 +204,10 @@
   "zsub": 43
  },
  "dropTables": {
-  "built": 1798829042,
-  "kills": 459640,
-  "mobs": 3900,
-  "submissions": 420
+  "built": 1798845110,
+  "kills": 464214,
+  "mobs": 3901,
+  "submissions": 425
  },
  "fixes": 138,
  "gaps": {
@@ -216,7 +216,7 @@
   "objects with a gap": 5,
   "quests with a gap": 119
  },
- "hash": "8d212937f0e88f4e",
+ "hash": "8d90f699a0032c82",
  "ownQuiet": null,
  "recorded": {
   "newSpawns": 4,
@@ -237,7 +237,7 @@
   {
    "licence": "GPL-2.0-or-later",
    "name": "vmangos",
-   "ref": "1dfbc6b",
+   "ref": "62def69",
    "release": "db_latest",
    "repo": "vmangos/core",
    "title": "VMaNGOS world database"
@@ -245,7 +245,7 @@
   {
    "licence": "GPL-3.0",
    "name": "cmangos",
-   "ref": "e81f687",
+   "ref": "a5099b7",
    "repo": "cmangos/classic-db",
    "title": "cMaNGOS classic-db"
   },
@@ -268,7 +268,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "5b8e1b2",
+   "ref": "6843034",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
@@ -284,7 +284,7 @@
    "forever": true,
    "licence": "GPL-3.0-or-later",
    "name": "spf",
-   "ref": "4022639",
+   "ref": "9951162",
    "repo": "cjber/shortest-path-forever",
    "title": "Shortest Path Forever"
   },
@@ -292,7 +292,7 @@
    "forever": true,
    "licence": "CC BY-SA 4.0 (data; includes Blackthornes Farmer MIT, EG Link CC BY 4.0, Everloot CC BY-SA 4.0)",
    "name": "droptables",
-   "ref": "95d87b6",
+   "ref": "744d889",
    "repo": "valcheffnet/DropTables",
    "title": "Drop Tables (WoW Forever loot counts)"
   },
