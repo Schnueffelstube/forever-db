@@ -3147,7 +3147,7 @@ t[96979]={o="Fill Galvinquam Leafsyre's drinking gourd at the waterfall ahead."}
 t[96982]={o="Inspect the riding kodos to choose your first mount."}
 t[96983]={o="Fight your way through Dae'gun with Yashiro."}
 t[96984]={o="Collect the Arcane Mote in the City of Dalaran for Magus Wordeen Voidglare in Tarren Mill."}
-t[96986]={o="Defeat Atrexis the Grave Knight in the City of Dalaran for Melisara in Tarren Mill."}
+t[96986]={d="Within the underbelly of the mage city to the north is a traitor to our kind. A necromancer of disturbing talent. He raises an army of undeath right under the Kirin Tor's nose.\n\nI care not for the fate of the mage city, $N, but this grave knight spits in the face of everything we Forsaken stand for. Put an end to him. Show him no one is beyond the reach of the Dark Lady.",o="Defeat Atrexis the Grave Knight in the City of Dalaran for Melisara in Tarren Mill.",rec=1}
 t[96987]={o="Collect the Founding of Dalaran from the City of Dalaran for Rexxie Copperclutch near the sewer entrance."}
 t[96988]={o="Collect 6 Cracked Sentry Cores in the City of Dalaran for Doctor Martin Felben in Undercity."}
 t[96989]={o="Inspect the riding raptors to choose your first mount."}
@@ -3366,8 +3366,8 @@ t[98070]={o="Slay 5 Screeching Harpies, 5 Screeching Roguefeather Harpies and 5 
 t[98071]={o="Deliver the bottles of Fallrook Varietal to Dun Garok in southeast Hillsbrad Foothills, and bring back a sack of their Homebrew Hops."}
 t[98072]={o="Collect 8 Pristine Crimson Scales and bring them to James Halloran in Menethil Harbor."}
 t[98093]={o="Sulhasa in southern Barrens wants you to clear out 7 Stormhide lizards and 7 Hecklefang Stalkers in the area so she can leave the tree safely."}
-t[98094]={o="High Executor Darthalia wants you to deliver updated orders to Deathstalker Masoj, south of Tarren Mill, outside of Dun Garok."}
-t[98095]={o="Deathstalker Masoj needs you to place the three Apothecary Vials on peaks around Hillsbrad Foothills and return to him."}
+t[98094]={c="Quaint. A fresh face for the field work.\n\nWell, let's see what you have then.",d="Now that we can trust you to deliver critical information to our forward spies, there's an extra task for you.\n\nBring this to Deathstalker Masoj almost directly south of us. He'll have more for you to do once you get there and hand this to him. He is posted on elevated terrain north of the rotten vineyard they call Nethander Stead.\n\nOur plan to take control of these lands continues steadily.",o="High Executor Darthalia wants you to deliver updated orders to Deathstalker Masoj, south of Tarren Mill, outside of Dun Garok.",p="Timing is everything...",rec=1}
+t[98095]={d="Our high command inserts strategic troops using bat riders. Key points around the foothills have lost their signaling beacons.\n\nTake these vials. Uncork them in three locations: the hills bordering Dun Garok, the plateau overlooking Dunholde Keep, and the last on the ridge of the Headland above the town of Hillsbrad. The vapors that emanate will be like a potent tuning rod to the senses of the bat, drawing them to the desired drop-off points once more.\n\nLook for crushed empty vials and renew our marks.",o="Deathstalker Masoj needs you to place the three Apothecary Vials on peaks around Hillsbrad Foothills and return to him.",rec=1}
 t[98096]={o="Seek out Commander Truesong at Talrendis Point in Azshara for information about Keldara Sunblade's whereabouts."}
 t[98109]={o="Speak with Adon the high elf northwest of the ruins of Northdale, on the road to Quel'Thalas."}
 t[98155]={o="Bring 5 Pristine Pesterhide Pelts to Kristy Grant."}
@@ -9971,30 +9971,37 @@ t[248202]="v"
 t[248809]="v"
 t[249968]="t"
 t[251364]="vr"
+t[251365]="vr"
 t[251376]="t"
+t[251379]="t"
 t[251507]="t"
 t[251537]="vr"
 t[251684]="t"
-t[251905]="v"
+t[251905]="vt"
 t[251913]="vr"
 t[251965]="vr"
 t[251992]="t"
-t[251993]="vr"
+t[251993]="vrt"
 t[252376]="vt"
 t[252382]="t"
 t[252389]="t"
+t[252390]="v"
+t[252449]="v"
 t[252479]="vr"
 t[252691]="v"
 t[253139]="v"
 t[253140]="v"
 t[254082]="t"
+t[254084]="t"
 t[254089]="vi"
 t[254151]="v"
+t[254345]="t"
 t[254358]="v"
 t[254411]="t"
 t[254695]="vr"
 t[255703]="v"
 t[255704]="v"
+t[255705]="v"
 t[255894]="vi"
 t[255895]="v"
 t[255897]="v"
@@ -10002,6 +10009,7 @@ t[255940]="i"
 t[255993]="f"
 t[256389]="v"
 t[256400]="v"
+t[256507]="vr"
 t[256571]="v"
 t[256575]="v"
 t[256629]="vr"
@@ -10022,6 +10030,8 @@ t[257003]="t"
 t[257006]="vt"
 t[257007]="t"
 t[257008]="vt"
+t[257018]="t"
+t[257024]="vt"
 t[257037]="a"
 t[257057]="v"
 t[257087]="f"
@@ -10037,6 +10047,7 @@ t[258463]="v"
 t[258466]="v"
 t[258568]="v"
 t[258572]="v"
+t[258785]="t"
 t[258878]="a"
 t[258880]="b"
 t[259585]="t"
@@ -11152,6 +11163,7 @@ t[251955]="f"
 t[252080]="fd"
 t[252083]="f"
 t[252390]="d"
+t[252449]="f"
 t[252691]="fd"
 t[254089]="fd"
 t[254358]="d"
@@ -11693,7 +11705,7 @@ t["42>69"]=638
 t["42>72"]=132
 t["42>77"]=244
 t["42>79"]=222
-t["42>80"]=315
+t["42>80"]=316
 t["43>12"]=531
 t["43>14"]=68
 t["43>16"]=75
