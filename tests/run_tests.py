@@ -765,6 +765,9 @@ def main():
         check("dungeon entrances (dng) incl. alternative area ids",
               qs["dng"].get("1581", [None])[0] == "The Deadmines" and qs["dng"].get("10029", [None])[0] == "The Deadmines"
               and qs["dng"]["717"][2][1:] == [524, 700])
+        check("questie class and race masks: what its Forever table lacks (the classes) comes from the Classic rules' (R-29)", qs["qx"]["50001"][:2] == [8589934624, 129])
+        check("questie: classes only SEEN on a quest are no requirement, unless the quest log has it under that class and no fix says otherwise (R-29)",
+              [(qs["qx"][q] + [None] * 2)[1] or 0 for q in ("50011", "50012", "50013", "50014", "50015", "50016")] == [128, 0, 0, 0, 0, 0])
         check("questie authored fix", qs["npc"]["101"][0] == "Kobold Tunneler")
         check("questie dynamic (per character) fixes skipped", qs["npc"]["101"][0] != "SHOULD NOT APPLY")
         check("questie spawn on Forever map", qs["spz"]["c99999"] == {"1429": [255, 402]})
@@ -1693,6 +1696,33 @@ def feature_checks(tmp, check):
     cq = import_base.build({"quest_template": {"cols": qcols, "rows": [(8376, "Armaments of War", 60, 58, 0, 3960)]}})["qrw"]
     check("R-11: VMaNGOS' RewXP is the XP, not its level-60 gold; cMaNGOS keeps the formula",
           vq[8376][1] == 6600 and 5 not in vq and cq[8376][1] == 6600)
+    sq = import_base.build({"quest_template": {"cols": qcols + ["rewspell"], "rows": [(1504, "The Binding", 11, 10, 0, 0, 697), (5, "None", 60, 58, 0, 0, 0)]}})["qspell"]
+    check("R-29: the spell a quest teaches, from the server databases", sq == {1504: [697]})
+    agq = B.merge_recordings([("rec-a", "DBCollectorData", {"qst": {"7": {"n": "Q", "s": [33, 44]}, "8": {"n": "R", "s": [999]}}})])
+    dsq = B.build({"loc": {}, "src": {}, "qtext": {}, "quest": {"1": ["A", 1, 1], "2": ["B", 1, 1], "7": ["Q", 1, 1]}, "spell": {"697": {"n": "Summon Voidwalker"}, "33": {"n": "X"}}, "qspell": {"1": [697], "2": [555], "7": [697]}}, agq)
+    check("R-29: a player's recording wins, a spell the client doesn't have any more is left out", dsq["qspell"] == {1: [697], 7: [33, 44], 8: [999]})
+    two = lambda *l: B.merge_recordings([("dbc-u%sxaaaaaa-e1" % (str(i) * 12), "DBCollectorData", {"qst": {"7": {"n": "Q", "s": v}}}) for i, v in enumerate(l, 1)])["qst"][7]["s"]
+    check("R-29: recordings that differ aren't mixed: most players, then the last", two([33], [44]) == [44] and two([33], [33], [44]) == [33] and two({1: 33, 2: 5}) == [33, 5])
+    json.dump({"qspellOut": {"1": 697, "7": 1}, "_about_qspellOut": "x"}, open(os.path.join(tmp, "fx-qs.json"), "w"))
+    dxo = {"qspell": {1: [697], 7: [33]}, "npc": {}, "obj": {}, "item": {}, "quest": {}}
+    B.apply_fixes(dxo, os.path.join(tmp, "fx-qs.json"))
+    check("R-29: a wrong spell is taken out, never another one", dxo["qspell"] == {7: [33]})
+    dxo = {"qspell": {1: [697]}, "_qsrec": {1}, "npc": {}, "obj": {}, "item": {}, "quest": {}}
+    B.apply_fixes(dxo, os.path.join(tmp, "fx-qs.json"))
+    check("R-29: ... nor what a player recorded", dxo["qspell"] == {1: [697]} and "_qsrec" not in dxo)
+    dbs = {"quest": {"7": ["Q"], "8": ["R"]}, "qspell": {"8": [697]}}
+    sp_ = lambda who, t: ("dbc-u%sxaaaaaa-e1" % (who * 12), "DBCollectorData", {"build": "1.60.1-1", "qst": t})
+    def crun_(files):
+        cb = _comb.Comb(dbs, {})
+        cb.files = []
+        return cb.run(files)[0]
+    cs1 = crun_([sp_("1", {"7": {"n": "Q", "s": [33]}, "8": {"n": "R", "s": [697]}})])
+    cs2 = crun_([sp_("1", {"7": {"n": "Q", "s": [33]}}), sp_("2", {"7": {"n": "Q", "s": [33]}})])
+    cs3 = crun_([sp_("1", {"7": {"n": "Q", "s": [33, "x"]}})])
+    check("R-29, checkup: a new spell needs a second player, one the database has doesn't, rubbish goes",
+          list(cs1.values())[0]["qst"] == {"7": {"n": "Q"}, "8": {"n": "R", "s": [697]}} and all(o["qst"]["7"]["s"] == [33] for o in cs2.values()) and len(cs2) == 2 and "s" not in list(cs3.values())[0]["qst"]["7"])
+    fxr = json.load(open(os.path.join(ROOT, "fixes.json"), encoding="utf-8"))
+    check("R-29: voidwalker, Skyborne druids", fxr["races"]["1501"] == 146 and fxr["races"]["6128"] == (1 << 33) + 32 and fxr["races"]["29"] == (1 << 32) + 8 and "_about_races" in fxr)
     fxq = os.path.join(tmp, "fx-qrw.json")
     json.dump({"qrw": {"1": [350, 440, None, None], "2": [1, 1, None, None], "3": [1, 1], "4": [9, 9, None, None]}, "_about_qrw": "x"}, open(fxq, "w"))
     dq = {"quest": {1: ["a", 1, 1], 2: ["b", 1, 1], 3: ["c", 1, 1]}, "qrw": {2: [7, 70, None, None]}}

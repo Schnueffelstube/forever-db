@@ -1438,6 +1438,15 @@ class Comb:
                     self.note("removed", s, "qst", k, "bad or never-in-game reward", st)
                 if good:
                     q[f] = good
+            # the spells it teaches: believed when the database says so too, else from a second player
+            sp = [int(x) for x in as_list(e.get("s"))[:5] if good_id(x) and x == int(x)]
+            if len(sp) < len(as_list(e.get("s"))):
+                self.note("removed", s, "qst", k, "bad spell", st)
+            elif sp:
+                if sorted(sp) == sorted(as_list(self.dbrow("qspell", qid))) or self.ok_vote(self.unusual("qst", qid, ["spells"] + sorted(sp), s), s):
+                    q["s"] = sp
+                else:
+                    self.note("held", s, "qst", k, "spells %s: no second player yet" % shown(sp), st)
             if q:
                 out[str(qid)] = q
                 self.note("ok", s, "qst", k, "", st)

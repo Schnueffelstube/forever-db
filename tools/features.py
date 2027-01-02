@@ -413,8 +413,8 @@ def recipes(db):
 
 # ------------------------------------------------------------------ where creatures were, from the game's combat log
 CLOG_NEAR = 5        # yd: sightings this close are one spot
-# Questicus knows these dungeons' maps only after its start (INSTANCE_AREA, DG.Extras) and drops their `ind` lists once a creature
-# has a spot: until it's fixed there (requests-questicus R-16) their places are in cseen only
+# Questicus 0.9.061 knows these three, but names a dungeon's other creatures (`ind`) only while most of them have no spot: with these
+# places more than half would have one and the rest be gone from its list. In cseen only until it asks creature by creature (requests-questicus R-19)
 CLOG_LATER = {2974, 2999, 3001}
 CLOG_FILL = 60       # spots a creature with none on that map gets in spw
 

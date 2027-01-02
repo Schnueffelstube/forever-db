@@ -574,6 +574,10 @@ def merge_recordings(recs, others=()):
             for k in ("n", "lv"):
                 if e.get(k):
                     a[k] = e[k]
+            if e.get("s"):                                       # the spells it teaches: what most players' games say, the last one of two
+                told = a.setdefault("_s", [])
+                told.append([int(v) for v in (e["s"] if isinstance(e["s"], list) else as_dict(e["s"]).values())])
+                a["s"] = max(reversed(told), key=told.count)
             for k in ("g", "e", "r", "c"):
                 for v in (e.get(k) or []):
                     a.setdefault(k, [])
@@ -1710,7 +1714,7 @@ def build(base, agg):
     # quests never in the game (fixes.json "q<id>", e.g. 7741 "<NYI> <TXT>"): no quest row, giver, ender or chain
     nyq = {int(k[1:]) for k in (db.get("nyi") or {}) if str(k).startswith("q") and str(k)[1:].isdigit()}
     for q in nyq:
-        for t in ("quest", "qg", "qe", "qx", "qsp", "qtext", "qrw"):
+        for t in ("quest", "qg", "qe", "qx", "qsp", "qtext", "qrw", "qspell"):
             if isinstance(db.get(t), dict):
                 db[t].pop(q, None)
                 db[t].pop(str(q), None)
@@ -1872,10 +1876,18 @@ def build(base, agg):
                 lst = db[dst].setdefault(qid, [])
                 if w not in lst:
                     lst.append(w)
+        if e.get("s"):                                       # the spells it teaches, as the game's own reward window named them
+            db.setdefault("qspell", {})[qid] = [int(s) for s in e["s"]]
         for it in e.get("r", []) + e.get("c", []):
             lst = db["rew"].setdefault(int(it), [])
             if qid not in lst:
                 lst.append(qid)
+    # (the server databases' spells are Classic's: one the client doesn't have any more isn't said)
+    if db.get("spell"):
+        has = lambda s: s in db["spell"] or str(s) in db["spell"]
+        rec = {q for q, e in agg["qst"].items() if e.get("s")}
+        db["_qsrec"] = rec
+        db["qspell"] = {q: l for q, l in (db.get("qspell") or {}).items() if q in rec or all(has(s) for s in l)}
     # quest objective areas / sources seen in game (Questicus)
     db["qsp"] = {q: {m: p for m, p in maps.items() if p} for q, maps in agg["qsp"].items()}
     db["qsrc"] = {}
@@ -2871,7 +2883,7 @@ def more_tables(db, agg, recs=()):
             if q not in qx and new and q not in recorded:
                 replaced[q] = min(new, key=lambda n: (abs((db["quest"][n][1] or 0) - (db["quest"][q][1] or 0)), -n))
     for q in replaced:
-        for t in ("quest", "qg", "qe", "qtext", "qrw", "qwk"):
+        for t in ("quest", "qg", "qe", "qtext", "qrw", "qspell", "qwk"):
             (db.get(t) or {}).pop(q, None)
         for lang in (db.get("loc") or {}).values():
             for t in ("quest", "qtext"):
@@ -2907,7 +2919,7 @@ def more_tables(db, agg, recs=()):
             have = {str(q): q for q in (db.get("quest") or {})}
             gone = sorted(set(gone) | {have[q] for q in hand if q in have}, key=lambda q: int(q))
         for q in gone:
-            for t in ("quest", "qg", "qe", "qtext", "qrw", "qwk", "qx", "qsp", "qsrc", "qrep", "qnoclient"):
+            for t in ("quest", "qg", "qe", "qtext", "qrw", "qspell", "qwk", "qx", "qsp", "qsrc", "qrep", "qnoclient"):
                 (db.get(t) or {}).pop(q, None)
                 (db.get(t) or {}).pop(str(q), None)
             for lang in (db.get("loc") or {}).values():
@@ -3242,6 +3254,11 @@ def apply_fixes(db, path, recorded_sp=None, removed=None):
             row.append(None)
         row[0] = int(mask)
         n += 1
+    told = db.pop("_qsrec", None) or ()
+    for q in (fx.get("qspellOut") or {}) if fx.get("_about_qspellOut") else ():     # a spell a source has wrong: {quest: that spell}
+        if int(q) not in told and (db.get("qspell") or {}).get(int(q)) == [fx["qspellOut"][q]]:
+            del db["qspell"][int(q)]
+            n += 1
     note = db.setdefault("note", {})
     for key, text in (fx.get("note") or {}).items():
         note[key] = text
