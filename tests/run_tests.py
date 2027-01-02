@@ -1214,6 +1214,11 @@ def audit_2612(tmp, check):
     js = lambda n, v: (json.dump(v, open(os.path.join(tmp, "a2612", n), "w")), os.path.join(tmp, "a2612", n))[1]
     big = {"npc": {str(i): 1 for i in range(100)}, "spf": {"Routes": {str(i): 1 for i in range(100)}}}
     g = lambda what, new, old_, **env: subprocess.run([sys.executable, os.path.join(ROOT, "tools", "guard.py"), what, new, old_], capture_output=True, env=dict(os.environ, **env)).returncode
+    json.dump({"meta": {"counts": {"qclass": 5, "qx": 6000}}}, open(os.path.join(tmp, "g-n.json"), "w"))
+    json.dump({"counts": {"qclass": 191, "qx": 6100}}, open(os.path.join(tmp, "g-o.json"), "w"))
+    json.dump({"counts": {"qclass": 191, "qx": 9000}}, open(os.path.join(tmp, "g-p.json"), "w"))
+    check("guard: class hints may go down, quest details may not (R-29)", g("build", os.path.join(tmp, "g-n.json"), os.path.join(tmp, "g-o.json")) == 0
+          and g("build", os.path.join(tmp, "g-n.json"), os.path.join(tmp, "g-p.json")) == 1)
     o_, e_ = js("old.json", big), js("empty.json", {"npc": {}, "spf": {"Routes": {}}})
     m = lambda n, **c: js(n, {"meta": {"counts": c}, "counts": c})
     check("audit E3/E5: an empty import or a table that vanished stops, one level down too; 'force' lets it through",
